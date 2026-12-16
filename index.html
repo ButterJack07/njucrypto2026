@@ -60,7 +60,7 @@ a{color:var(--green);text-decoration:none}
 .hero-sub{max-width:680px;font-size:15px;color:#d3e0d6;line-height:1.85}
 
 /* ---------- 章节入口 ---------- */
-.chs{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);gap:8px;margin-top:26px;align-items:stretch}
+.chs{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);gap:8px;margin-top:26px;align-items:stretch}
 .ch{
   position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid #d5dfd7;border-radius:20px;
   padding:20px 18px 16px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
@@ -82,6 +82,7 @@ a{color:var(--green);text-decoration:none}
 .ch.c11 .ch-badge{background:linear-gradient(135deg,#b58f68,#96714c);box-shadow:0 10px 20px -10px rgba(166,118,79,.5)}
 .ch.c12 .ch-badge{background:linear-gradient(135deg,#ae7580,#8d5661);box-shadow:0 10px 20px -10px rgba(168,100,110,.5)}
 .ch.c13 .ch-badge{background:linear-gradient(135deg,#8695b3,#66759a);box-shadow:0 10px 20px -10px rgba(110,125,165,.5)}
+.ch.c14 .ch-badge{background:linear-gradient(135deg,#9a8fb0,#7a6f92);box-shadow:0 10px 20px -10px rgba(122,111,146,.5)}
 .ch h3{font-size:17.5px;font-weight:800;letter-spacing:.3px}
 .ch p{font-size:13.4px;color:#4f5e57;line-height:1.78;margin:8px 0 14px;flex:1}
 .ch-go{
@@ -99,12 +100,8 @@ a{color:var(--green);text-decoration:none}
 .ch.c12:hover .ch-go{background:#7a4852}
 .ch.c13 .ch-go{background:#66759a}
 .ch.c13:hover .ch-go{background:#57658a}
-/* 最新一章用横向宽卡铺满下一行 */
-.ch.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:18px;padding:18px 22px 18px 20px}
-.ch.wide .ch-badge{margin-bottom:0;flex:none}
-.ch.wide .ch-txt{flex:1;min-width:0}
-.ch.wide p{margin:6px 0 0;flex:none}
-.ch.wide .ch-go{flex:none;padding:10px 18px}
+.ch.c14 .ch-go{background:#7a6f92}
+.ch.c14:hover .ch-go{background:#6a6082}
 
 /* 章节之间的箭头：提示章节的先后顺序 */
 .ch-arrow{
@@ -113,6 +110,7 @@ a{color:var(--green);text-decoration:none}
   transition:color .25s ease,transform .25s cubic-bezier(.22,.8,.26,1);
 }
 .ch:hover + .ch-arrow{color:#5a7866;transform:translateX(4px)}
+.ch-arrow.brk{display:none}
 
 /* ---------- 页脚 ---------- */
 .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line2);color:#81918a;font-size:13px;line-height:1.9;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;animation:fadeIn .6s ease backwards;animation-delay:.62s}
@@ -156,9 +154,7 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
 @media (max-width:860px){
   .chs{grid-template-columns:1fr;gap:12px}
   .ch-arrow{height:18px;font-size:18px;transform:rotate(90deg)}
-  .ch.wide{flex-direction:column;align-items:stretch;gap:0;padding:20px 18px 16px}
-  .ch.wide .ch-badge{margin-bottom:14px}
-  .ch.wide p{margin:8px 0 14px}
+  .ch-arrow.brk{display:flex}
   .wrap{padding:22px 14px 44px}
   .hero{padding:30px 22px 28px}
 }
@@ -195,20 +191,26 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
       <p>碰撞实验、Merkle–Damgård、Hash-and-MAC、HMAC 与生日攻击。</p>
       <div class="ch-go">进入第 11 章 <i>→</i></div>
     </a>
-    <div class="ch-arrow" style="--d:5" aria-hidden="true">→</div>
+    <div class="ch-arrow brk" style="--d:5" aria-hidden="true">→</div>
     <a class="ch c12" href="ch12.html" style="--d:6">
       <div class="ch-badge">12</div>
       <h3>第 12 章 · 单向函数</h3>
       <p>求逆实验、候选困难问题、硬核谓词与 Goldreich–Levin、PRG 扩展。</p>
       <div class="ch-go">进入第 12 章 <i>→</i></div>
     </a>
-    <a class="ch c13 wide" href="ch13.html" style="--d:7">
+    <div class="ch-arrow" style="--d:7" aria-hidden="true">→</div>
+    <a class="ch c13" href="ch13.html" style="--d:8">
       <div class="ch-badge">13</div>
-      <div class="ch-txt">
-        <h3>第 13 章 · 模运算、有限群与中国剩余定理</h3>
-        <p>整除与欧几里得、模逆、快速模幂、群与费马–欧拉定理、中国剩余定理与重构。</p>
-      </div>
+      <h3>第 13 章 · 模运算与有限群</h3>
+      <p>欧几里得算法与模逆、快速模幂、群与费马–欧拉定理、中国剩余定理与重构。</p>
       <div class="ch-go">进入第 13 章 <i>→</i></div>
+    </a>
+    <div class="ch-arrow" style="--d:9" aria-hidden="true">→</div>
+    <a class="ch c14" href="ch14.html" style="--d:10">
+      <div class="ch-badge">14</div>
+      <h3>第 14 章 · 数论困难假设</h3>
+      <p>整数分解、RSA 与陷门求逆、元素阶与生成元、离散对数、CDH 与 DDH。</p>
+      <div class="ch-go">进入第 14 章 <i>→</i></div>
     </a>
   </div>
 
