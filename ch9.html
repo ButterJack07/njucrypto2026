@@ -465,6 +465,9 @@ input[type=range].rng{width:100%;accent-color:#5f7d6a;height:26px}
 .ch-switch a{flex:1;text-align:center;font:800 12px/1 var(--mono);padding:7px 0;border-radius:9px;border:1px solid var(--line);color:#5b6f63;background:#fff;letter-spacing:.5px;transition:.15s}
 .ch-switch a:hover{border-color:#8fae9b;color:#3a4f43}
 .ch-switch a.on{background:#3a4f43;border-color:#3a4f43;color:#fff}
+.sb-home{display:inline-flex;align-items:center;align-self:flex-start;margin:0 8px 10px;padding:4px 12px;border:1px solid #cdd9d0;border-radius:99px;background:#fff;color:#4a6354;font-size:12.5px;font-weight:700;letter-spacing:.3px;transition:.15s}
+.sb-home:hover{border-color:#8fae9b;color:#3a4f43;transform:translateX(-2px)}
+.top-home{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid #c3d3c8;border-radius:9px;background:#fff;color:#4a6354;font-size:13px;font-weight:700;white-space:nowrap}
 .done-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:40px;padding:22px 24px;border:1px solid #cfdcd2;border-radius:18px;background:linear-gradient(135deg,#f1f6f1,#e6efe9);box-shadow:0 18px 40px -30px rgba(40,58,47,.4)}
 .done-card .done-chip{display:inline-block;font:700 11.5px/1 var(--mono);letter-spacing:1px;color:#fff;background:#5a7866;border-radius:99px;padding:5px 11px;margin-bottom:9px}
 .done-card b{display:block;font-size:18px;color:#2f4238;letter-spacing:.3px}
@@ -521,28 +524,108 @@ input[type=range].rng{width:100%;accent-color:#5f7d6a;height:26px}
   .demo-say{flex-direction:column;gap:5px}
 }
 </style>
+
+<style id="motion">
+/* ===== 动效精修（追加在基础样式之后，只补充过渡与入场动画） ===== */
+:root{--ease:cubic-bezier(.22,.8,.26,1)}
+@keyframes mPageIn{from{opacity:0}to{opacity:1}}
+@keyframes mRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes mSayIn{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes mTagIn{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes mChoice{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mBad{0%{transform:translateX(0)}20%{transform:translateX(-4px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}100%{transform:translateX(0)}}
+@keyframes mBitFlip{0%{transform:rotateX(72deg) scale(.92);opacity:.45}60%{transform:rotateX(-8deg) scale(1.04);opacity:1}100%{transform:none;opacity:1}}
+@keyframes mHotG{0%,100%{box-shadow:0 0 0 0 rgba(95,125,106,.38),0 6px 14px -10px rgba(58,79,67,.45)}50%{box-shadow:0 0 0 6px rgba(95,125,106,.07),0 8px 18px -10px rgba(58,79,67,.5)}}
+@keyframes mHotA{0%,100%{box-shadow:0 0 0 0 rgba(166,118,79,.38),0 6px 14px -10px rgba(120,80,45,.45)}50%{box-shadow:0 0 0 6px rgba(166,118,79,.07),0 8px 18px -10px rgba(120,80,45,.5)}}
+
+/* 进入页面 */
+.wrap{animation:mPageIn .5s ease backwards}
+.hero{animation:mRise .62s var(--ease) backwards}
+.sidebar{animation:mPageIn .55s ease backwards .06s}
+
+/* 侧边栏与导航 */
+.nav-link{transition:background-color .2s ease,color .2s ease,border-color .22s ease,transform .2s var(--ease)}
+.nav-link:hover{transform:translateX(2px)}
+.sb-progress .fill{transition:width .22s var(--ease)}
+.sb-home,.top-home{transition:border-color .2s ease,color .2s ease,background-color .2s ease,transform .18s var(--ease),box-shadow .2s ease}
+.sb-home:hover,.top-home:hover{border-color:#8fae9b;color:#3a4f43;background:#f4f8f5;box-shadow:0 6px 14px -10px rgba(40,58,47,.35)}
+.top-home:active,.sb-home:active{transform:scale(.96)}
+.readbar > div{transition:width .18s var(--ease);box-shadow:0 0 10px rgba(95,125,106,.3)}
+
+/* 按钮 */
+.btn{transition:transform .18s var(--ease),box-shadow .22s ease,background-color .18s ease,border-color .18s ease,filter .18s ease,color .18s ease}
+.btn:hover{box-shadow:0 10px 20px -12px rgba(40,58,47,.55)}
+.btn:active{transform:translateY(1px) scale(.975)}
+.btn.hotbtn{animation:mHotG 2.4s ease-in-out infinite}
+.btn.amber.hotbtn{animation:mHotA 2.4s ease-in-out infinite}
+.seg button{transition:background-color .18s ease,color .18s ease,box-shadow .2s ease,transform .15s var(--ease)}
+.seg button:active{transform:scale(.96)}
+
+/* 实验台与自动演示 */
+.lab{transition:box-shadow .32s ease,border-color .32s ease}
+.lab:hover{box-shadow:0 30px 56px -34px rgba(40,58,47,.38)}
+.demo-bar{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.lab.demo-playing .demo-bar{background:linear-gradient(180deg,#ffffff,#edf4ee);border-color:#a9c4b1}
+.demo-say{transition:border-color .3s ease,background-color .3s ease}
+.demo-say.speaking .ds-txt{animation:mSayIn .45s var(--ease) backwards}
+.demo-say.speaking .ds-tag{animation:mTagIn .4s var(--ease) backwards}
+
+/* 判定框：不同状态用各自的动画名，状态一切换就重播 */
+.verdict{transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.verdict.ok{animation:mChoice .42s var(--ease) backwards}
+.verdict.warn{animation:mChoice .42s var(--ease) backwards}
+.verdict.bad{animation:mBad .42s ease backwards}
+
+/* 知识卡与公式 */
+.kp{transition:box-shadow .28s ease,border-color .28s ease}
+.kp:hover{box-shadow:0 18px 34px -26px rgba(40,58,47,.42)}
+.fxa-part{transition:transform .22s var(--ease),box-shadow .22s ease}
+.fxa-cell:hover .fxa-part{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(40,58,47,.55)}
+.fxa-note{transition:box-shadow .22s ease,transform .22s var(--ease)}
+.fxa-cell:hover .fxa-note{box-shadow:0 10px 18px -14px rgba(40,58,47,.35)}
+.fnode{transition:transform .2s var(--ease),box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,opacity .3s ease}
+
+/* 位按钮与选项 */
+.bit{transition:transform .16s var(--ease),background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
+.bit:hover{transform:translateY(-2px);box-shadow:0 6px 10px -6px rgba(40,58,47,.4)}
+.bit:active{transform:scale(.92)}
+.bit.flip,.bit.on{animation:mBitFlip .3s var(--ease) backwards}
+.opt{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .2s ease,transform .16s var(--ease)}
+.opt:not(.locked):hover{transform:translateX(2px);box-shadow:0 8px 16px -14px rgba(40,58,47,.35)}
+.opt:not(.locked):active{transform:scale(.99)}
+.opt.correct,.opt.wrong{animation:mChoice .3s var(--ease) backwards}
+.exp.show{animation:mSayIn .32s var(--ease) backwards}
+
+/* 知识清单 */
+.cl-item{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .18s var(--ease),box-shadow .2s ease}
+.cl-item:hover{transform:translateX(2px)}
+.cl-item.done{box-shadow:inset 3px 0 0 #7a9a85}
+
+/* 手机端抽屉 */
+@media (max-width:1020px){
+  .sidebar{transition:transform .36s var(--ease)}
+  .scrim{display:block;opacity:0;pointer-events:none;transition:opacity .3s ease;background:rgba(30,42,36,.42)}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+}
+</style>
 </head>
 <body>
 <div class="readbar"><div id="readbar-fill"></div></div>
 <div class="topbar">
   <button class="menu-btn" id="menu-btn" aria-label="打开目录">目录</button>
+  <a class="top-home" href="index.html">← 返回首页</a>
   <b>第九章 · 消息认证</b>
 </div>
 <div class="scrim" id="scrim"></div>
 
 <aside class="sidebar" id="sidebar">
+  <a class="sb-home" href="index.html">← 返回首页</a>
   <div class="brand">
     <div class="brand-logo">9</div>
     <div>
       <h2>消息认证</h2>
       <p>从安全定义到 CBC-MAC</p>
     </div>
-  </div>
-  <div class="ch-switch">
-    <a href="index.html" class="home" title="返回首页">首页</a>
-    <a href="ch9.html" class="on" title="第 9 章 消息认证">9</a>
-    <a href="ch10.html" title="第 10 章 认证加密">10</a>
-    <a href="ch11.html" title="第 11 章 哈希函数">11</a>
   </div>
   <div class="sb-progress">
     <div class="track"><div class="fill" id="sb-fill"></div></div>
