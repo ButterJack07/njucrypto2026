@@ -11,7 +11,6 @@
   --amber:#a6764f; --rose:#a8646e;
   --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
   --math:"Cambria Math","STIX Two Math","Times New Roman",Cambria,serif;
-  --shadow:0 20px 46px -30px rgba(40,58,47,.28);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,7 +30,7 @@ p{margin:.5em 0}
 a{color:var(--green);text-decoration:none}
 ::selection{background:#cdd9d0}
 
-.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 60px;width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 20px 60px;width:100%}
 
 /* ---------- 标题区 ---------- */
 .hero{
@@ -59,127 +58,172 @@ a{color:var(--green);text-decoration:none}
 .hero h1{font-size:clamp(26px,3.8vw,40px);font-weight:800;margin:14px 0 12px;letter-spacing:1px}
 .hero-sub{max-width:680px;font-size:15px;color:#d3e0d6;line-height:1.85}
 
-/* ---------- 章节入口 ---------- */
-.chs{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);gap:8px;margin-top:26px;align-items:stretch}
-.ch{
-  position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid #d5dfd7;border-radius:20px;
-  padding:20px 18px 16px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-  color:var(--ink);cursor:pointer;will-change:transform,opacity;
-  animation:riseIn .62s cubic-bezier(.22,.8,.26,1) both;animation-delay:calc(var(--d,0) * 95ms + 120ms);
+/* ---------- 章节群岛：一条蜿蜒的航线 ---------- */
+.isles{
+  position:relative;margin-top:36px;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:16px;row-gap:24px;
 }
-.ch.in{animation:none}
-.ch:hover,.ch:focus-visible{transform:translateY(-4px);border-color:#a9bfae;box-shadow:0 30px 56px -30px rgba(40,58,47,.42);outline:none}
-.ch:focus-visible{box-shadow:0 0 0 3px rgba(90,120,102,.32),0 30px 56px -30px rgba(40,58,47,.42)}
-.ch-badge{
-  width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
-  font:800 21px/1 var(--math);color:#fff;letter-spacing:.5px;
-  background:linear-gradient(135deg,#7a9a85,#5f7f7a);box-shadow:0 10px 20px -10px rgba(95,125,106,.55);
-  transition:transform .28s cubic-bezier(.2,.85,.3,1.15);
-  animation:badgePop .55s cubic-bezier(.2,.85,.3,1.15) backwards;animation-delay:calc(var(--d,0) * 95ms + 320ms);
-}
-.ch:hover .ch-badge{transform:scale(1.06) rotate(-3deg)}
-.ch.c10 .ch-badge{background:linear-gradient(135deg,#6f9490,#4f726d);box-shadow:0 10px 20px -10px rgba(85,118,112,.55)}
-.ch.c11 .ch-badge{background:linear-gradient(135deg,#b58f68,#96714c);box-shadow:0 10px 20px -10px rgba(166,118,79,.5)}
-.ch.c12 .ch-badge{background:linear-gradient(135deg,#ae7580,#8d5661);box-shadow:0 10px 20px -10px rgba(168,100,110,.5)}
-.ch.c13 .ch-badge{background:linear-gradient(135deg,#8695b3,#66759a);box-shadow:0 10px 20px -10px rgba(110,125,165,.5)}
-.ch.c14 .ch-badge{background:linear-gradient(135deg,#9a8fb0,#7a6f92);box-shadow:0 10px 20px -10px rgba(122,111,146,.5)}
-.ch.c15 .ch-badge{background:linear-gradient(135deg,#9a9a6c,#77784e);box-shadow:0 10px 20px -10px rgba(119,120,78,.5)}
-.ch.c16 .ch-badge{background:linear-gradient(135deg,#c08d7c,#9d6858);box-shadow:0 10px 20px -10px rgba(160,106,88,.5)}
-.ch.c17 .ch-badge{background:linear-gradient(135deg,#a8879c,#8a6880);box-shadow:0 10px 20px -10px rgba(138,104,128,.5)}
-.ch.c18 .ch-badge{background:linear-gradient(135deg,#839dab,#658290);box-shadow:0 10px 20px -10px rgba(110,138,152,.5)}
-.ch.c19 .ch-badge{background:linear-gradient(135deg,#b39d88,#927b66);box-shadow:0 10px 20px -10px rgba(146,123,102,.5)}
-.ch h3{font-size:17.5px;font-weight:800;letter-spacing:.3px}
-.ch p{font-size:13.4px;color:#4f5e57;line-height:1.78;margin:8px 0 14px;flex:1}
-.ch-go{
-  display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;
-  background:#3a4f43;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.3px;transition:.15s;
-}
-.ch-go i{font-style:normal;display:inline-block;transition:transform .2s ease}
-.ch:hover .ch-go i{transform:translateX(4px)}
-.ch:hover .ch-go{background:#2f4238}
-.ch.c10 .ch-go{background:#4f726d}
-.ch.c10:hover .ch-go{background:#40605b}
-.ch.c11 .ch-go{background:#96714c}
-.ch.c11:hover .ch-go{background:#815e3d}
-.ch.c12 .ch-go{background:#8d5661}
-.ch.c12:hover .ch-go{background:#7a4852}
-.ch.c13 .ch-go{background:#66759a}
-.ch.c13:hover .ch-go{background:#57658a}
-.ch.c14 .ch-go{background:#7a6f92}
-.ch.c14:hover .ch-go{background:#6a6082}
-.ch.c15 .ch-go{background:#70714a}
-.ch.c15:hover .ch-go{background:#5f6040}
-.ch.c16 .ch-go{background:#9d6858}
-.ch.c16:hover .ch-go{background:#875646}
-.ch.c17 .ch-go{background:#8a6880}
-.ch.c17:hover .ch-go{background:#77596e}
-.ch.c18 .ch-go{background:#658290}
-.ch.c18:hover .ch-go{background:#567382}
-.ch.c19 .ch-go{background:#927b66}
-.ch.c19:hover .ch-go{background:#7e6955}
-.ch.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:18px;padding:18px 22px}
-.ch.wide .ch-badge{margin-bottom:0;flex:none}
-.ch.wide .ch-txt{flex:1;min-width:0}
-.ch.wide p{margin:6px 0 0;flex:none}
-.ch.wide .ch-go{flex:none;padding:10px 22px}
+.route{position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px;width:calc(100% + 12px);height:calc(100% + 20px);pointer-events:none;z-index:0;opacity:.8}
+.route path{fill:none;stroke:#9db5a4;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.5 10}
 
-/* 章节之间的箭头：提示章节的先后顺序 */
-.ch-arrow{
-  display:flex;align-items:center;justify-content:center;color:#a7baad;font-size:20px;font-weight:800;
-  animation:fadeIn .5s ease backwards;animation-delay:calc(var(--d,0) * 95ms + 420ms);
-  transition:color .25s ease,transform .25s cubic-bezier(.22,.8,.26,1);
+.isl{
+  --rot:0deg;
+  --cb1:#7a9a85;--cb2:#5f7f7a;--cg:#3a4f43;
+  --soft:#eef3ef;--bd:#ccd8cf;
+  --sh:0 16px 34px -26px rgba(40,58,47,.35);
+  --shh:0 26px 44px -26px rgba(40,58,47,.45);
+  position:relative;z-index:1;display:flex;align-items:center;gap:13px;
+  padding:15px 15px 15px 16px;min-height:92px;border-radius:22px;
+  background:#fff;border:1.5px solid #d6dfd8;color:var(--ink);
+  box-shadow:var(--sh);
+  transform:rotate(var(--rot));
+  transition:transform .22s cubic-bezier(.2,.85,.3,1.12),box-shadow .22s ease,border-color .2s ease;
+  cursor:pointer;will-change:transform;
+  animation:riseIn .62s cubic-bezier(.22,.8,.26,1) backwards;
+  animation-delay:calc(var(--d,0) * 80ms + 120ms);
 }
-.ch:hover + .ch-arrow{color:#5a7866;transform:translateX(4px)}
-.ch-arrow.brk{display:none}
+.isl.in{animation:none}
+.isl:hover,.isl:focus-visible{
+  transform:rotate(var(--rot)) translateY(-5px) scale(1.015);
+  box-shadow:var(--shh);border-color:#a9bfae;outline:none;
+}
+.isl:focus-visible{box-shadow:0 0 0 3px rgba(90,120,102,.35),var(--shh)}
+
+.isl-no{
+  flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font:800 20px/1 var(--math);color:#fff;letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--cb1),var(--cb2));
+  box-shadow:0 10px 18px -10px rgba(40,58,47,.55);
+  transition:transform .28s cubic-bezier(.2,.85,.3,1.15);
+  animation:badgePop .5s cubic-bezier(.2,.85,.3,1.15) backwards;
+  animation-delay:calc(var(--d,0) * 80ms + 300ms);
+}
+.isl:hover .isl-no{transform:scale(1.08) rotate(-4deg)}
+.isl-body{flex:1;min-width:0;display:block}
+.isl-title{display:block;font-size:16.5px;font-weight:800;letter-spacing:.2px;line-height:1.42;color:#27312c}
+.isl-desc{display:block;margin-top:4px;font-size:12.8px;line-height:1.72;color:#4f5e57}
+.isl-go{
+  flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--cg);color:#fff;font-size:16px;font-weight:800;line-height:1;
+  box-shadow:0 8px 14px -10px rgba(40,58,47,.6);
+  transition:transform .2s ease;
+}
+.isl-go i{font-style:normal;display:block;transform:translateX(-1px);transition:transform .2s ease}
+.isl:hover .isl-go{transform:scale(1.08)}
+.isl:hover .isl-go i{transform:translateX(4px)}
+
+/* ---- 每一座岛的配色与航线位置 ---- */
+.isl.c9 {--cb1:#7a9a85;--cb2:#5f7f7a;--cg:#3a4f43;--soft:#eef3ef;--bd:#ccd8cf;
+  grid-column:1 / span 4;grid-row:1;--rot:-1.4deg}
+.isl.c10{--cb1:#6f9490;--cb2:#4f726d;--cg:#4f726d;--soft:#e9f1f0;--bd:#c3d6d3;
+  grid-column:5 / span 4;grid-row:1;margin-top:26px;--rot:1deg}
+.isl.c11{--cb1:#b58f68;--cb2:#96714c;--cg:#96714c;--soft:#f7f1e8;--bd:#e4d4bf;
+  grid-column:9 / span 4;grid-row:1;margin-top:56px;--rot:-.8deg}
+.isl.c12{--cb1:#ae7580;--cb2:#8d5661;--cg:#8d5661;--soft:#f5eaec;--bd:#e4cdd2;
+  grid-column:9 / span 4;grid-row:2;--rot:1.2deg}
+.isl.c13{--cb1:#8695b3;--cb2:#66759a;--cg:#66759a;--soft:#ebeff6;--bd:#cad4e5;
+  grid-column:5 / span 4;grid-row:2;margin-top:14px;--rot:-.9deg}
+.isl.c14{--cb1:#9a8fb0;--cb2:#7a6f92;--cg:#7a6f92;--soft:#f1eef6;--bd:#d8d1e4;
+  grid-column:1 / span 4;grid-row:2;margin-top:30px;--rot:1deg}
+.isl.c15{--cb1:#9a9a6c;--cb2:#77784e;--cg:#70714a;--soft:#f4f4e8;--bd:#dcdcbc;
+  grid-column:1 / span 4;grid-row:3;margin-top:8px;--rot:.9deg}
+.isl.c16{--cb1:#c08d7c;--cb2:#9d6858;--cg:#9d6858;--soft:#f8ede8;--bd:#e8cfc3;
+  grid-column:5 / span 4;grid-row:3;margin-top:30px;--rot:-1.1deg}
+.isl.c17{--cb1:#a8879c;--cb2:#8a6880;--cg:#8a6880;--soft:#f5edf2;--bd:#e2cdda;
+  grid-column:9 / span 4;grid-row:3;margin-top:56px;--rot:.8deg}
+.isl.c18{--cb1:#839dab;--cb2:#658290;--cg:#658290;--soft:#eaf2f5;--bd:#c6d8e0;
+  grid-column:8 / span 5;grid-row:4;margin-top:4px;--rot:-1deg}
+.isl.c19{--cb1:#c7b39e;--cb2:#a58e78;--cg:#5a4f42;--soft:#f4efe9;--bd:#e0cdbb;
+  grid-column:2 / span 6;grid-row:4;margin-top:26px;--rot:.8deg}
+
+/* ---- 每一座岛的形状各有不同 ---- */
+/* 10 · 叶形软岛 */
+.isl.c10{border-radius:46px 14px 46px 14px;background:var(--soft);border-color:var(--bd)}
+/* 11 · 折角书页 */
+.isl.c11{border-radius:16px;background:linear-gradient(180deg,#fff 55%,#fbf5ec);border-color:var(--bd);overflow:hidden}
+.isl.c11::before{content:'';position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 26px 26px 0;border-color:transparent #edd9bd transparent transparent}
+/* 12 · 胶囊圆岛 */
+.isl.c12{border-radius:999px;background:var(--soft);border-color:var(--bd);padding-left:18px;padding-right:18px}
+.isl.c12 .isl-no{border-radius:50%}
+/* 13 · 错位叠影 */
+.isl.c13{border-radius:18px;border-color:#c5d0e3;--sh:7px 7px 0 -1px #dbe1ee;--shh:10px 10px 0 -1px #d3daea,0 22px 34px -28px rgba(40,58,47,.35)}
+/* 14 · 书签粗边 */
+.isl.c14{border-radius:10px 32px 32px 10px;border-left:7px solid var(--cb2);background:var(--soft);border-color:var(--bd);border-left-color:var(--cb2)}
+/* 15 · 票根虚线 */
+.isl.c15{border-radius:14px;border:1.7px dashed #c3c4a0;background:#fbfbf2}
+.isl.c15 .isl-go{border-radius:10px}
+/* 16 · 拱顶岛 */
+.isl.c16{border-radius:44px 44px 14px 14px;border-color:var(--bd);background:linear-gradient(180deg,#fff 50%,var(--soft))}
+/* 17 · 双线画框 */
+.isl.c17{border-radius:20px;border-color:var(--bd);--sh:0 0 0 3px #f7f1f5,0 0 0 4.6px #e6d2de,0 16px 30px -26px rgba(40,58,47,.3);--shh:0 0 0 3px #f7f1f5,0 0 0 4.6px #d9bfd1,0 24px 38px -26px rgba(40,58,47,.4)}
+/* 18 · 双线圆章 */
+.isl.c18{border-radius:30px;border:4px double #b9cfd9;background:#fff}
+/* 19 · 收官深色岛 */
+.isl.c19{background:linear-gradient(125deg,#4d4a41 0%,#5f5648 55%,#6f6252 100%);border-color:#6f6252;--sh:0 22px 40px -26px rgba(40,50,42,.55);--shh:0 30px 48px -26px rgba(40,50,42,.65)}
+.isl.c19 .isl-title{color:#f6f1ea}
+.isl.c19 .isl-desc{color:#d9d0c4}
+.isl.c19 .isl-go{background:#f0e7db;color:#5a4f42}
 
 /* ---------- 页脚 ---------- */
-.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line2);color:#81918a;font-size:13px;line-height:1.9;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;animation:fadeIn .6s ease backwards;animation-delay:.62s}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line2);color:#81918a;font-size:13px;line-height:1.9;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;animation:fadeIn .6s ease backwards;animation-delay:.62s}
 
 /* ---------- 动画 ---------- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes riseIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px) rotate(var(--rot,0deg)) scale(.96)}to{opacity:1;transform:rotate(var(--rot,0deg)) scale(1)}}
 @keyframes badgePop{from{opacity:0;transform:scale(.55) rotate(-10deg)}to{opacity:1;transform:none}}
-@keyframes ringOut{from{opacity:.75;transform:scale(1)}to{opacity:0;transform:scale(1.13)}}
+@keyframes ringOut{from{opacity:.75;inset:-3px}to{opacity:0;inset:-15px}}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-96px,44px)}}
 @keyframes veilIn{from{opacity:0}to{opacity:1}}
 
-/* 点击某一章：这张卡片放大上浮，其余卡片和标题淡出，然后整页淡出进入该章 */
+/* 点击某一章：这座岛放大摆正，其余岛屿和标题淡出，然后整页淡出进入该章 */
 .veil{position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:40}
 body.leaving .veil{animation:veilIn .36s ease .14s forwards}
 body.leaving .hero{opacity:0;transform:translateY(-14px) scale(.985);transition:opacity .3s ease,transform .3s ease}
 body.leaving .foot{opacity:0;transition:opacity .22s ease}
-body.leaving .ch-arrow{opacity:0;transition:opacity .2s ease}
-body.leaving .ch{animation:none}
-body.leaving .ch:not(.opening){opacity:0;transform:scale(.94) translateY(8px);filter:blur(2px);transition:opacity .3s ease,transform .38s cubic-bezier(.2,.7,.2,1),filter .3s ease}
-body.leaving .ch.opening{
-  z-index:50;opacity:1;transform:scale(1.07) translateY(-8px);
+body.leaving .route{opacity:0;transition:opacity .25s ease}
+body.leaving .isl{animation:none}
+body.leaving .isl:not(.opening){opacity:0;transform:rotate(var(--rot)) scale(.93) translateY(10px);filter:blur(2px);transition:opacity .3s ease,transform .38s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+body.leaving .isl.opening{
+  z-index:50;opacity:1;transform:rotate(0deg) scale(1.06) translateY(-6px);
   box-shadow:0 40px 80px -34px rgba(30,46,38,.6);border-color:#8fae9b;
   transition:transform .46s cubic-bezier(.2,.7,.2,1),box-shadow .46s ease,border-color .3s ease;
 }
-body.leaving .ch.opening::after{
-  content:'';position:absolute;inset:-1px;border-radius:20px;border:2px solid #8fae9b;pointer-events:none;
+body.leaving .isl.opening::after{
+  content:'';position:absolute;inset:-3px;border-radius:inherit;border:2px solid #8fae9b;pointer-events:none;
   animation:ringOut .62s ease forwards;
 }
-body.leaving .ch.opening .ch-badge{transform:scale(1.12) rotate(-4deg);transition:transform .4s ease}
-body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
+body.leaving .isl.c11.opening::after{inset:4px;animation:none;opacity:0}
+body.leaving .isl.opening .isl-no{transform:scale(1.12) rotate(-4deg);transition:transform .4s ease}
+body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero,.ch,.ch-arrow,.ch-badge,.foot{animation:none}
+  .hero,.isl,.isl-no,.foot{animation:none}
   .hero::before{animation:none}
+  .isl{transform:none}
   body.leaving .veil{animation:none;opacity:0}
-  body.leaving .ch,body.leaving .ch.opening{transition:none;transform:none;filter:none;opacity:1}
+  body.leaving .isl,body.leaving .isl.opening{transition:none;transform:none;filter:none;opacity:1}
+  body.leaving .isl.opening::after{animation:none;opacity:0}
 }
 
-@media (max-width:860px){
-  .chs{grid-template-columns:1fr;gap:12px}
-  .ch-arrow{height:18px;font-size:18px;transform:rotate(90deg)}
-  .ch-arrow.brk{display:flex}
-  .ch.wide{flex-direction:column;align-items:stretch;gap:0;padding:20px 18px 16px}
-  .ch.wide .ch-badge{margin-bottom:14px}
-  .ch.wide .ch-go{padding:8px 10px}
+@media (max-width:980px){
+  .route{display:none}
+  .isles{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+  .isles .isl{grid-column:auto;grid-row:auto;margin-top:0;min-height:0;padding:14px}
+  .isles .isl:nth-child(3n+2){margin-left:16px}
+  .isles .isl:nth-child(3n){margin-left:32px}
   .wrap{padding:22px 14px 44px}
   .hero{padding:30px 22px 28px}
+}
+@media (max-width:480px){
+  .isles .isl{gap:11px;padding:12px 12px 12px 13px}
+  .isles .isl:nth-child(3n+2){margin-left:10px}
+  .isles .isl:nth-child(3n){margin-left:20px}
+  .isl-no{width:40px;height:40px;font-size:17px;border-radius:12px}
+  .isl-title{font-size:15px}
+  .isl-desc{font-size:12.2px}
+  .isl-go{width:30px;height:30px;font-size:14px}
 }
 </style>
 </head>
@@ -193,98 +237,114 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
     <p class="hero-sub">把密码学原理的知识点做成可以动手玩的网页：公式拆开讲，实验亲手做，每章配自测与知识清单。</p>
   </header>
 
-  <div class="chs" id="chs">
-    <a class="ch c9" href="ch9.html" style="--d:0">
-      <div class="ch-badge">09</div>
-      <h3>第 9 章 · 消息认证</h3>
-      <p>消息认证码 MAC、伪造实验、CBC-MAC 与变长消息。</p>
-      <div class="ch-go">进入第 9 章 <i>→</i></div>
+  <div class="isles" id="isles">
+    <svg class="route" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 28 56 C 180 36, 360 132, 520 128 S 900 50, 978 196 C 1012 268, 840 340, 620 336 S 170 246, 56 408 C 8 470, 130 528, 330 546 S 812 500, 912 620 C 960 672, 830 738, 540 724"/>
+    </svg>
+
+    <a class="isl c9" href="ch9.html" style="--d:0">
+      <span class="isl-no">09</span>
+      <span class="isl-body">
+        <span class="isl-title">第 9 章 · 消息认证</span>
+        <span class="isl-desc">消息认证码 MAC、伪造实验、CBC-MAC 与变长消息。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow" style="--d:1" aria-hidden="true">→</div>
-    <a class="ch c10" href="ch10.html" style="--d:2">
-      <div class="ch-badge">10</div>
-      <h3>第 10 章 · 认证加密</h3>
-      <p>CCA 安全、加密与认证的三种拼法、GCM。</p>
-      <div class="ch-go">进入第 10 章 <i>→</i></div>
+
+    <a class="isl c10" href="ch10.html" style="--d:1">
+      <span class="isl-no">10</span>
+      <span class="isl-body">
+        <span class="isl-title">第 10 章 · 认证加密</span>
+        <span class="isl-desc">CCA 安全、加密与认证的三种拼法、GCM。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow" style="--d:3" aria-hidden="true">→</div>
-    <a class="ch c11" href="ch11.html" style="--d:4">
-      <div class="ch-badge">11</div>
-      <h3>第 11 章 · 哈希函数</h3>
-      <p>碰撞实验、Merkle–Damgård、Hash-and-MAC、HMAC 与生日攻击。</p>
-      <div class="ch-go">进入第 11 章 <i>→</i></div>
+
+    <a class="isl c11" href="ch11.html" style="--d:2">
+      <span class="isl-no">11</span>
+      <span class="isl-body">
+        <span class="isl-title">第 11 章 · 哈希函数</span>
+        <span class="isl-desc">碰撞实验、Merkle–Damgård、Hash-and-MAC、HMAC 与生日攻击。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow brk" style="--d:5" aria-hidden="true">→</div>
-    <a class="ch c12" href="ch12.html" style="--d:6">
-      <div class="ch-badge">12</div>
-      <h3>第 12 章 · 单向函数</h3>
-      <p>求逆实验、候选困难问题、硬核谓词与 Goldreich–Levin、PRG 扩展。</p>
-      <div class="ch-go">进入第 12 章 <i>→</i></div>
+
+    <a class="isl c12" href="ch12.html" style="--d:3">
+      <span class="isl-no">12</span>
+      <span class="isl-body">
+        <span class="isl-title">第 12 章 · 单向函数</span>
+        <span class="isl-desc">求逆实验、候选困难问题、硬核谓词与 Goldreich–Levin、PRG 扩展。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow" style="--d:7" aria-hidden="true">→</div>
-    <a class="ch c13" href="ch13.html" style="--d:8">
-      <div class="ch-badge">13</div>
-      <h3>第 13 章 · 模运算与有限群</h3>
-      <p>欧几里得算法与模逆、快速模幂、群与费马–欧拉定理、中国剩余定理与重构。</p>
-      <div class="ch-go">进入第 13 章 <i>→</i></div>
+
+    <a class="isl c13" href="ch13.html" style="--d:4">
+      <span class="isl-no">13</span>
+      <span class="isl-body">
+        <span class="isl-title">第 13 章 · 模运算与有限群</span>
+        <span class="isl-desc">欧几里得算法与模逆、快速模幂、群与费马–欧拉定理、中国剩余定理与重构。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow" style="--d:9" aria-hidden="true">→</div>
-    <a class="ch c14" href="ch14.html" style="--d:10">
-      <div class="ch-badge">14</div>
-      <h3>第 14 章 · 数论困难假设</h3>
-      <p>整数分解、RSA 与陷门求逆、元素阶与生成元、离散对数、CDH 与 DDH。</p>
-      <div class="ch-go">进入第 14 章 <i>→</i></div>
+
+    <a class="isl c14" href="ch14.html" style="--d:5">
+      <span class="isl-no">14</span>
+      <span class="isl-body">
+        <span class="isl-title">第 14 章 · 数论困难假设</span>
+        <span class="isl-desc">整数分解、RSA 与陷门求逆、元素阶与生成元、离散对数、CDH 与 DDH。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow brk" style="--d:11" aria-hidden="true">→</div>
-    <a class="ch c15 wide" href="ch15.html" style="--d:12">
-      <div class="ch-badge">15</div>
-      <div class="ch-txt">
-        <h3>第 15 章 · 密钥管理与密钥交换</h3>
-        <p>两两长期密钥与在线 KDC 票据、Diffie–Hellman 交换、真实/随机密钥实验与中间人攻击。</p>
-      </div>
-      <div class="ch-go">进入第 15 章 <i>→</i></div>
+
+    <a class="isl c15" href="ch15.html" style="--d:6">
+      <span class="isl-no">15</span>
+      <span class="isl-body">
+        <span class="isl-title">第 15 章 · 密钥管理与密钥交换</span>
+        <span class="isl-desc">两两长期密钥与在线 KDC 票据、Diffie–Hellman 交换、真实/随机密钥实验与中间人攻击。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow brk" style="--d:13" aria-hidden="true">→</div>
-    <a class="ch c16 wide" href="ch16.html" style="--d:14">
-      <div class="ch-badge">16</div>
-      <div class="ch-txt">
-        <h3>第 16 章 · 公钥加密：混合范式、ElGamal 与 RSA</h3>
-        <p>公钥 EAV/CPA/CCA 实验、混合加密与 KEM/DEM、ElGamal 与 DDH 证明、RSA 乘法攻击与随机填充。</p>
-      </div>
-      <div class="ch-go">进入第 16 章 <i>→</i></div>
+
+    <a class="isl c16" href="ch16.html" style="--d:7">
+      <span class="isl-no">16</span>
+      <span class="isl-body">
+        <span class="isl-title">第 16 章 · 公钥加密：混合范式、ElGamal 与 RSA</span>
+        <span class="isl-desc">公钥 EAV/CPA/CCA 实验、混合加密与 KEM/DEM、ElGamal 与 DDH 证明、RSA 乘法攻击与随机填充。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow brk" style="--d:15" aria-hidden="true">→</div>
-    <a class="ch c17 wide" href="ch17.html" style="--d:16">
-      <div class="ch-badge">17</div>
-      <div class="ch-txt">
-        <h3>第 17 章 · 数字签名、身份证明与公钥基础设施</h3>
-        <p>签名伪造实验、先哈希后签名、RSA 签名与 FDH、Schnorr 身份证明、Fiat–Shamir 与 PKI 证书。</p>
-      </div>
-      <div class="ch-go">进入第 17 章 <i>→</i></div>
+
+    <a class="isl c17" href="ch17.html" style="--d:8">
+      <span class="isl-no">17</span>
+      <span class="isl-body">
+        <span class="isl-title">第 17 章 · 数字签名、身份证明与公钥基础设施</span>
+        <span class="isl-desc">签名伪造实验、先哈希后签名、RSA 签名与 FDH、Schnorr 身份证明、Fiat–Shamir 与 PKI 证书。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow brk" style="--d:17" aria-hidden="true">→</div>
-    <a class="ch c18 wide" href="ch18.html" style="--d:18">
-      <div class="ch-badge">18</div>
-      <div class="ch-txt">
-        <h3>第 18 章 · 承诺与秘密共享：隐藏、绑定和分布式信任</h3>
-        <p>承诺的隐藏与绑定、哈希与双生成元承诺、线性同态、Shamir 门限共享与可验证秘密共享。</p>
-      </div>
-      <div class="ch-go">进入第 18 章 <i>→</i></div>
+
+    <a class="isl c18" href="ch18.html" style="--d:9">
+      <span class="isl-no">18</span>
+      <span class="isl-body">
+        <span class="isl-title">第 18 章 · 承诺与秘密共享：隐藏、绑定和分布式信任</span>
+        <span class="isl-desc">承诺的隐藏与绑定、哈希与双生成元承诺、线性同态、Shamir 门限共享与可验证秘密共享。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
-    <div class="ch-arrow brk" style="--d:19" aria-hidden="true">→</div>
-    <a class="ch c19 wide" href="ch19.html" style="--d:20">
-      <div class="ch-badge">19</div>
-      <div class="ch-txt">
-        <h3>第 19 章 · 不经意传输与安全计算</h3>
-        <p>Rabin 不经意传输与平方根分解、二选一与多选一 OT、半诚实安全计算与模拟器、混淆电路与 OT 交付输入标签。</p>
-      </div>
-      <div class="ch-go">进入第 19 章 <i>→</i></div>
+
+    <a class="isl c19" href="ch19.html" style="--d:10">
+      <span class="isl-no">19</span>
+      <span class="isl-body">
+        <span class="isl-title">第 19 章 · 不经意传输与安全计算</span>
+        <span class="isl-desc">Rabin 不经意传输与平方根分解、二选一与多选一 OT、半诚实安全计算与模拟器、混淆电路与 OT 交付输入标签。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
   </div>
 
   <div class="foot">
     <span>开发者：<b>ButterJack</b></span>
-    <span>全部页面为单个 HTML 文件，离线可用。</span>
+    <span>使用Qoder开发</span>
   </div>
 
 </div>
@@ -294,7 +354,7 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
 (function(){
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards = Array.prototype.slice.call(document.querySelectorAll('a.ch'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.isl'));
 
   // 入场动画播完后去掉 animation，这样后面的 hover / 离场过渡才能接管 transform
   cards.forEach(function(c){
@@ -304,7 +364,7 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
     if (reduce) c.classList.add('in');
   });
 
-  // 点击某一章：播放“卡片放大 → 整页淡出”的动画，再跳转
+  // 点击某一章：播放“岛屿放大摆正 → 整页淡出”的动画，再跳转
   cards.forEach(function(c){
     c.addEventListener('click', function(e){
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
