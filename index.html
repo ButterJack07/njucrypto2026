@@ -60,10 +60,10 @@ a{color:var(--green);text-decoration:none}
 .hero-sub{max-width:680px;font-size:15px;color:#d3e0d6;line-height:1.85}
 
 /* ---------- 章节入口 ---------- */
-.chs{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:10px;margin-top:26px;align-items:stretch}
+.chs{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);gap:8px;margin-top:26px;align-items:stretch}
 .ch{
   position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid #d5dfd7;border-radius:20px;
-  padding:22px 22px 18px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  padding:20px 18px 16px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
   color:var(--ink);cursor:pointer;will-change:transform,opacity;
   animation:riseIn .62s cubic-bezier(.22,.8,.26,1) both;animation-delay:calc(var(--d,0) * 95ms + 120ms);
 }
@@ -80,11 +80,12 @@ a{color:var(--green);text-decoration:none}
 .ch:hover .ch-badge{transform:scale(1.06) rotate(-3deg)}
 .ch.c10 .ch-badge{background:linear-gradient(135deg,#6f9490,#4f726d);box-shadow:0 10px 20px -10px rgba(85,118,112,.55)}
 .ch.c11 .ch-badge{background:linear-gradient(135deg,#b58f68,#96714c);box-shadow:0 10px 20px -10px rgba(166,118,79,.5)}
-.ch h3{font-size:19px;font-weight:800;letter-spacing:.4px}
-.ch p{font-size:13.8px;color:#4f5e57;line-height:1.8;margin:8px 0 14px;flex:1}
+.ch.c12 .ch-badge{background:linear-gradient(135deg,#ae7580,#8d5661);box-shadow:0 10px 20px -10px rgba(168,100,110,.5)}
+.ch h3{font-size:17.5px;font-weight:800;letter-spacing:.3px}
+.ch p{font-size:13.4px;color:#4f5e57;line-height:1.78;margin:8px 0 14px;flex:1}
 .ch-go{
-  display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:12px;
-  background:#3a4f43;color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;transition:.15s;
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;
+  background:#3a4f43;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.3px;transition:.15s;
 }
 .ch-go i{font-style:normal;display:inline-block;transition:transform .2s ease}
 .ch:hover .ch-go i{transform:translateX(4px)}
@@ -93,8 +94,10 @@ a{color:var(--green);text-decoration:none}
 .ch.c10:hover .ch-go{background:#40605b}
 .ch.c11 .ch-go{background:#96714c}
 .ch.c11:hover .ch-go{background:#815e3d}
+.ch.c12 .ch-go{background:#8d5661}
+.ch.c12:hover .ch-go{background:#7a4852}
 
-/* 章节之间的箭头：说明 9 → 10 → 11 的先后关系 */
+/* 章节之间的箭头：提示章节的先后顺序 */
 .ch-arrow{
   display:flex;align-items:center;justify-content:center;color:#a7baad;font-size:20px;font-weight:800;
   animation:fadeIn .5s ease backwards;animation-delay:calc(var(--d,0) * 95ms + 420ms);
@@ -179,6 +182,13 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
       <h3>第 11 章 · 哈希函数</h3>
       <p>碰撞实验、Merkle–Damgård、Hash-and-MAC、HMAC 与生日攻击。</p>
       <div class="ch-go">进入第 11 章 <i>→</i></div>
+    </a>
+    <div class="ch-arrow" style="--d:5" aria-hidden="true">→</div>
+    <a class="ch c12" href="ch12.html" style="--d:6">
+      <div class="ch-badge">12</div>
+      <h3>第 12 章 · 单向函数</h3>
+      <p>求逆实验、候选困难问题、硬核谓词与 Goldreich–Levin、PRG 扩展。</p>
+      <div class="ch-go">进入第 12 章 <i>→</i></div>
     </a>
   </div>
 
