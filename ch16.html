@@ -987,7 +987,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$'
     <div class="lab" id="lab2">
       <div class="lab-head">
         <span class="lab-chip">LAB 16-2</span><h3>逐块 CCA 失败：交换两块，骗过解密接口</h3>
-        <p>长消息被切成两块、逐块独立加密成元组 (c₁, c₂)。挑战禁查 (c₁, c₂) 本身，但 (c₂, c₁) 是合法的新查询 —— 它的解密结果会把挑战里的第二块吐出来。</p>
+        <p>长消息被切成两块、逐块独立加密成元组 (c₁, c₂)。挑战禁查 (c₁, c₂) 本身，但 (c₂, c₁) 是合法的新查询 —— 它的解密结果会把挑战里的第二块 m 挪到第一块的位置返回。</p>
       </div>
       <div class="lab-body">
         <div class="how"><span class="how-tag">怎么玩</span>
@@ -1006,7 +1006,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$'
         <div class="btnrow" style="margin-bottom:10px">
           <button class="btn dark sm hotbtn" id="l2-coin">① 掷币并给出挑战 (c₁, c₂)</button>
           <button class="btn teal sm" id="l2-swap">② 调换两块，查询解密 (c₂, c₁)</button>
-          <button class="btn amber sm" id="l2-recover">③ 从解出的第二块恢复明文</button>
+          <button class="btn amber sm" id="l2-recover">③ 从解出的第一块恢复明文</button>
           <button class="btn ghost sm" id="l2-reset">重开</button>
         </div>
         <div class="btnrow" id="l2-pub" style="margin-bottom:10px"></div>
