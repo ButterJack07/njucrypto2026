@@ -132,6 +132,7 @@ details.reveal .rv-body{padding:10px 15px 12px;font-size:15px;border-top:1px sol
 
 /* ============ 数学公式 ============ */
 .m{font-family:var(--math);font-size:1.07em;letter-spacing:.2px;white-space:nowrap}
+@media (max-width:560px){.m{white-space:normal}.wrap{overflow-wrap:break-word}}
 .m i{font-family:var(--math);font-style:italic}
 .m .rm{font-style:normal}
 .m sub{font-size:.7em}
@@ -498,7 +499,7 @@ input[type=range].rng{width:100%;accent-color:#5f7d6a;height:26px}
 .fxa-cell{flex:1 1 0;min-width:132px;max-width:330px;display:flex;flex-direction:column;align-items:stretch}
 .fxa-top{display:flex;justify-content:center;align-items:center;min-height:48px;padding:2px 0 4px}
 .fxa-part.long{white-space:normal;text-align:center;line-height:1.5;max-width:100%}
-.fxa-part{display:inline-block;font:700 18px/1.35 var(--mono);color:#27312c;background:#fff;border:2px solid var(--c,#5f7d6a);border-radius:11px;padding:5px 10px;white-space:nowrap;box-shadow:0 6px 12px -10px rgba(40,58,47,.5)}
+.fxa-part{display:inline-block;box-sizing:border-box;max-width:100%;font:700 18px/1.42 var(--mono);color:#27312c;background:#fff;border:2px solid var(--c,#5f7d6a);border-radius:11px;padding:5px 10px;white-space:normal;overflow-wrap:anywhere;text-align:center;box-shadow:0 6px 12px -10px rgba(40,58,47,.5)}
 .fxa-part small{font-size:11px;font-weight:600;color:#7b8a82;font-family:"Segoe UI",system-ui,sans-serif;margin-left:4px}
 .fxa-part sub,.fxa-part sup{font-size:.6em;line-height:0}
 .fxa-op{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:54px;padding:0 2px;font:700 20px/1.35 var(--mono);color:#7b8a82;align-self:flex-start}
@@ -586,8 +587,8 @@ input[type=range].rng{width:100%;accent-color:#5f7d6a;height:26px}
 }
 
 /* ===== 公式整式（LaTeX → MathJax SVG）渲染在讲解上方 ===== */
-.fxa-tex{display:flex;justify-content:center;align-items:center;padding:6px 8px 2px;margin:0 0 10px;overflow-x:auto;overflow-y:hidden;font-size:19px;line-height:1.2;color:#27312c}
-.fxa-tex mjx-container[display="true"]{margin:0 !important}
+.fxa-tex{display:flex;justify-content:flex-start;align-items:center;padding:6px 8px 2px;margin:0 0 10px;overflow-x:auto;overflow-y:hidden;font-size:19px;line-height:1.2;color:#27312c}
+.fxa-tex mjx-container[display="true"]{margin:0 auto !important}
 .fxa.flat .fxa-tex{font-size:16.5px;margin-bottom:8px}
 @media (max-width:560px){.fxa-tex{font-size:16px;justify-content:flex-start}.fxa.flat .fxa-tex{font-size:15px}}
 
