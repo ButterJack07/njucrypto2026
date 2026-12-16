@@ -104,7 +104,7 @@ a{color:var(--green);text-decoration:none}
 }
 .isl:hover .isl-no{transform:scale(1.08) rotate(-4deg)}
 .isl-body{flex:1;min-width:0;display:block}
-.isl-title{display:block;font-size:15.2px;font-weight:800;letter-spacing:.2px;line-height:1.42;color:#27312c}
+.isl-title{display:block;font-size:14.6px;font-weight:800;letter-spacing:.2px;line-height:1.45;color:#27312c}
 .isl-desc{display:block;margin-top:2px;font-size:12.2px;line-height:1.64;color:#4f5e57}
 .isl-go{
   flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -116,31 +116,65 @@ a{color:var(--green);text-decoration:none}
 .isl:hover .isl-go{transform:scale(1.08)}
 .isl:hover .isl-go i{transform:translateX(3px)}
 
-/* ---- 每一座岛的配色与航线位置 ---- */
-.isl.c9 {--cb1:#7a9a85;--cb2:#5f7f7a;--cg:#3a4f43;--soft:#eef3ef;--bd:#ccd8cf;
-  grid-column:1 / span 4;grid-row:1;--rot:-1.3deg}
-.isl.c10{--cb1:#6f9490;--cb2:#4f726d;--cg:#4f726d;--soft:#e9f1f0;--bd:#c3d6d3;
+/* ---- 每一座岛的配色与航线位置：三座一行，蛇形折返 ---- */
+.isl.c1 {--cb1:#7fa08a;--cb2:#5e8069;--cg:#3a5546;--soft:#eef4ef;--bd:#ccdcce;
+  grid-column:1 / span 4;grid-row:1;--rot:-1.2deg}
+.isl.c2 {--cb1:#6e9a90;--cb2:#4f776f;--cg:#4f776f;--soft:#e9f2f0;--bd:#c4d8d4;
   grid-column:5 / span 4;grid-row:1;margin-top:22px;--rot:.9deg}
-.isl.c11{--cb1:#b58f68;--cb2:#96714c;--cg:#96714c;--soft:#f7f1e8;--bd:#e4d4bf;
+.isl.c3 {--cb1:#b58f68;--cb2:#96714c;--cg:#96714c;--soft:#f7f1e8;--bd:#e4d4bf;
   grid-column:9 / span 4;grid-row:1;margin-top:46px;--rot:-.8deg}
-.isl.c12{--cb1:#ae7580;--cb2:#8d5661;--cg:#8d5661;--soft:#f5eaec;--bd:#e4cdd2;
+.isl.c4 {--cb1:#ae7580;--cb2:#8d5661;--cg:#8d5661;--soft:#f5eaec;--bd:#e4cdd2;
   grid-column:9 / span 4;grid-row:2;margin-top:2px;--rot:1.1deg}
-.isl.c13{--cb1:#8695b3;--cb2:#66759a;--cg:#66759a;--soft:#ebeff6;--bd:#cad4e5;
+.isl.c5 {--cb1:#8695b3;--cb2:#66759a;--cg:#66759a;--soft:#ebeff6;--bd:#cad4e5;
   grid-column:5 / span 4;grid-row:2;margin-top:14px;--rot:-.9deg}
-.isl.c14{--cb1:#9a8fb0;--cb2:#7a6f92;--cg:#7a6f92;--soft:#f1eef6;--bd:#d8d1e4;
+.isl.c6 {--cb1:#9a8fb0;--cb2:#7a6f92;--cg:#7a6f92;--soft:#f1eef6;--bd:#d8d1e4;
   grid-column:1 / span 4;grid-row:2;margin-top:28px;--rot:1deg}
-.isl.c15{--cb1:#9a9a6c;--cb2:#77784e;--cg:#70714a;--soft:#f4f4e8;--bd:#dcdcbc;
+.isl.c7 {--cb1:#9a9a6c;--cb2:#77784e;--cg:#70714a;--soft:#f4f4e8;--bd:#dcdcbc;
   grid-column:1 / span 4;grid-row:3;margin-top:6px;--rot:.8deg}
-.isl.c16{--cb1:#c08d7c;--cb2:#9d6858;--cg:#9d6858;--soft:#f8ede8;--bd:#e8cfc3;
+.isl.c8 {--cb1:#c08d7c;--cb2:#9d6858;--cg:#9d6858;--soft:#f8ede8;--bd:#e8cfc3;
   grid-column:5 / span 4;grid-row:3;margin-top:26px;--rot:-1deg}
+.isl.c9 {--cb1:#7a9a85;--cb2:#5f7f7a;--cg:#3a4f43;--soft:#eef3ef;--bd:#ccd8cf;
+  grid-column:9 / span 4;grid-row:3;margin-top:48px;--rot:.9deg}
+.isl.c10{--cb1:#6f9490;--cb2:#4f726d;--cg:#4f726d;--soft:#e9f1f0;--bd:#c3d6d3;
+  grid-column:9 / span 4;grid-row:4;margin-top:2px;--rot:-1.1deg}
+.isl.c11{--cb1:#b58f68;--cb2:#96714c;--cg:#96714c;--soft:#f7f1e8;--bd:#e4d4bf;
+  grid-column:5 / span 4;grid-row:4;margin-top:14px;--rot:.8deg}
+.isl.c12{--cb1:#ae7580;--cb2:#8d5661;--cg:#8d5661;--soft:#f5eaec;--bd:#e4cdd2;
+  grid-column:1 / span 4;grid-row:4;margin-top:28px;--rot:-1deg}
+.isl.c13{--cb1:#8695b3;--cb2:#66759a;--cg:#66759a;--soft:#ebeff6;--bd:#cad4e5;
+  grid-column:1 / span 4;grid-row:5;margin-top:6px;--rot:.9deg}
+.isl.c14{--cb1:#9a8fb0;--cb2:#7a6f92;--cg:#7a6f92;--soft:#f1eef6;--bd:#d8d1e4;
+  grid-column:5 / span 4;grid-row:5;margin-top:26px;--rot:-1deg}
+.isl.c15{--cb1:#9a9a6c;--cb2:#77784e;--cg:#70714a;--soft:#f4f4e8;--bd:#dcdcbc;
+  grid-column:9 / span 4;grid-row:5;margin-top:48px;--rot:.8deg}
+.isl.c16{--cb1:#c08d7c;--cb2:#9d6858;--cg:#9d6858;--soft:#f8ede8;--bd:#e8cfc3;
+  grid-column:9 / span 4;grid-row:6;margin-top:2px;--rot:-1deg}
 .isl.c17{--cb1:#a8879c;--cb2:#8a6880;--cg:#8a6880;--soft:#f5edf2;--bd:#e2cdda;
-  grid-column:9 / span 4;grid-row:3;margin-top:48px;--rot:.8deg}
+  grid-column:5 / span 4;grid-row:6;margin-top:14px;--rot:.9deg}
 .isl.c18{--cb1:#839dab;--cb2:#658290;--cg:#658290;--soft:#eaf2f5;--bd:#c6d8e0;
-  grid-column:8 / span 5;grid-row:4;margin-top:2px;--rot:-1deg}
+  grid-column:1 / span 4;grid-row:6;margin-top:28px;--rot:-.9deg}
 .isl.c19{--cb1:#c7b39e;--cb2:#a58e78;--cg:#5a4f42;--soft:#f4efe9;--bd:#e0cdbb;
-  grid-column:2 / span 6;grid-row:4;margin-top:24px;--rot:.8deg}
+  grid-column:3 / span 8;grid-row:7;margin-top:22px;--rot:.8deg}
 
 /* ---- 每一座岛都是椭圆鹅卵石，边缘各有轻微的凹凸 ---- */
+/* 1 · 鼠尾草基础卵石 */
+.isl.c1{border-radius:152px 144px 150px 146px / 46px 52px 48px 50px;border-color:#ccdccf}
+/* 2 · 青绿卵石 */
+.isl.c2{border-radius:144px 152px 140px 150px / 50px 46px 52px 48px;background:var(--soft);border-color:var(--bd)}
+/* 3 · 暖沙票根，虚线边 */
+.isl.c3{border:1.6px dashed #dcc7a7;background:linear-gradient(180deg,#fff 50%,#fbf5ec)}
+/* 4 · 玫粉圆石，徽章圆形 */
+.isl.c4{border-radius:152px 138px 148px 142px / 48px 52px 46px 50px;background:var(--soft);border-color:var(--bd);padding-left:30px;padding-right:18px}
+.isl.c4 .isl-no{border-radius:50%}
+/* 5 · 靛蓝叠影 */
+.isl.c5{border-radius:142px 148px 152px 138px / 50px 46px 52px 48px;border-color:#c5d0e3;--sh:6px 6px 0 -1px #dbe1ee;--shh:9px 9px 0 -1px #d3daea,0 20px 30px -26px rgba(40,58,47,.35)}
+/* 6 · 淡紫光晕 */
+.isl.c6{border-radius:150px 142px 146px 152px / 46px 50px 54px 44px;background:var(--soft);border-color:var(--bd);--sh:0 0 0 3.5px rgba(154,143,176,.16),0 14px 28px -22px rgba(40,58,47,.35);--shh:0 0 0 3.5px rgba(154,143,176,.22),0 22px 38px -22px rgba(40,58,47,.46)}
+/* 7 · 橄榄票根，虚线边 */
+.isl.c7{border-radius:152px 138px 146px 144px / 50px 48px 52px 46px;border:1.6px dashed #c3c4a0;background:#fbfbf2}
+.isl.c7 .isl-go{border-radius:9px}
+/* 8 · 陶土拱形 */
+.isl.c8{border-radius:142px 152px 138px 148px / 48px 52px 46px 50px;border-color:var(--bd);background:linear-gradient(180deg,#fff 45%,var(--soft))}
 /* 10 · 青绿卵石 */
 .isl.c10{border-radius:138px 152px 144px 148px / 44px 54px 48px 50px;background:var(--soft);border-color:var(--bd)}
 /* 11 · 暖沙票根，虚线边 */
@@ -243,7 +277,79 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
   <div class="isles" id="isles">
     <svg class="route" id="route" aria-hidden="true"></svg>
 
-    <a class="isl c9" href="ch9.html" style="--d:0">
+    <a class="isl c1" href="ch1.html" style="--d:0">
+      <span class="isl-no">01</span>
+      <span class="isl-body">
+        <span class="isl-title">第 1 章 · 密码学的目标与工具</span>
+        <span class="isl-desc">安全目标、Kerckhoffs 原则与攻击模型。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c2" href="ch2.html" style="--d:1">
+      <span class="isl-no">02</span>
+      <span class="isl-body">
+        <span class="isl-title">第 2 章 · 古典密码及其攻击</span>
+        <span class="isl-desc">移位、单字母替换与维吉尼亚的攻破。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c3" href="ch3.html" style="--d:2">
+      <span class="isl-no">03</span>
+      <span class="isl-body">
+        <span class="isl-title">第 3 章 · 现代密码学的安全观</span>
+        <span class="isl-desc">形式化定义、攻击模型与安全归约。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c4" href="ch4.html" style="--d:3">
+      <span class="isl-no">04</span>
+      <span class="isl-body">
+        <span class="isl-title">第 4 章 · 完美保密：<br>从概率定义到一次一密</span>
+        <span class="isl-desc">完美保密、一次一密与密钥下界。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c5" href="ch5.html" style="--d:4">
+      <span class="isl-no">05</span>
+      <span class="isl-body">
+        <span class="isl-title">第 5 章 ·<br>计算安全与伪随机加密</span>
+        <span class="isl-desc">PPT、可忽略、EAV 与 PRG 归约。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c6" href="ch6.html" style="--d:5">
+      <span class="isl-no">06</span>
+      <span class="isl-body">
+        <span class="isl-title">第 6 章 · 流密码与密钥流</span>
+        <span class="isl-desc">密钥流、LFSR、RC4 与 WEP。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c7" href="ch7.html" style="--d:6">
+      <span class="isl-no">07</span>
+      <span class="isl-body">
+        <span class="isl-title">第 7 章 · 多消息安全、<br>选择明文攻击与伪随机函数</span>
+        <span class="isl-desc">多消息、CPA、PRF 与碰撞界。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c8" href="ch8.html" style="--d:7">
+      <span class="isl-no">08</span>
+      <span class="isl-body">
+        <span class="isl-title">第 8 章 ·<br>分组密码的使用与内部结构</span>
+        <span class="isl-desc">ECB/CBC/OFB/CTR、SPN 与 AES。</span>
+      </span>
+      <span class="isl-go" aria-hidden="true"><i>→</i></span>
+    </a>
+
+    <a class="isl c9" href="ch9.html" style="--d:8">
       <span class="isl-no">09</span>
       <span class="isl-body">
         <span class="isl-title">第 9 章 · 消息认证</span>
@@ -252,7 +358,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c10" href="ch10.html" style="--d:1">
+    <a class="isl c10" href="ch10.html" style="--d:9">
       <span class="isl-no">10</span>
       <span class="isl-body">
         <span class="isl-title">第 10 章 · 认证加密</span>
@@ -261,7 +367,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c11" href="ch11.html" style="--d:2">
+    <a class="isl c11" href="ch11.html" style="--d:10">
       <span class="isl-no">11</span>
       <span class="isl-body">
         <span class="isl-title">第 11 章 · 哈希函数</span>
@@ -270,7 +376,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c12" href="ch12.html" style="--d:3">
+    <a class="isl c12" href="ch12.html" style="--d:11">
       <span class="isl-no">12</span>
       <span class="isl-body">
         <span class="isl-title">第 12 章 · 单向函数</span>
@@ -279,7 +385,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c13" href="ch13.html" style="--d:4">
+    <a class="isl c13" href="ch13.html" style="--d:12">
       <span class="isl-no">13</span>
       <span class="isl-body">
         <span class="isl-title">第 13 章 · 模运算与有限群</span>
@@ -288,7 +394,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c14" href="ch14.html" style="--d:5">
+    <a class="isl c14" href="ch14.html" style="--d:13">
       <span class="isl-no">14</span>
       <span class="isl-body">
         <span class="isl-title">第 14 章 · 数论困难假设</span>
@@ -297,7 +403,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c15" href="ch15.html" style="--d:6">
+    <a class="isl c15" href="ch15.html" style="--d:14">
       <span class="isl-no">15</span>
       <span class="isl-body">
         <span class="isl-title">第 15 章 · 密钥管理与密钥交换</span>
@@ -306,7 +412,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c16" href="ch16.html" style="--d:7">
+    <a class="isl c16" href="ch16.html" style="--d:15">
       <span class="isl-no">16</span>
       <span class="isl-body">
         <span class="isl-title">第 16 章 · 公钥加密：混合范式、ElGamal 与 RSA</span>
@@ -315,7 +421,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c17" href="ch17.html" style="--d:8">
+    <a class="isl c17" href="ch17.html" style="--d:16">
       <span class="isl-no">17</span>
       <span class="isl-body">
         <span class="isl-title">第 17 章 · 数字签名、身份证明与公钥基础设施</span>
@@ -324,7 +430,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c18" href="ch18.html" style="--d:9">
+    <a class="isl c18" href="ch18.html" style="--d:17">
       <span class="isl-no">18</span>
       <span class="isl-body">
         <span class="isl-title">第 18 章 · 承诺与秘密共享：隐藏、绑定和分布式信任</span>
@@ -333,7 +439,7 @@ body.leaving .isl.opening .isl-go i{transform:translateX(6px)}
       <span class="isl-go" aria-hidden="true"><i>→</i></span>
     </a>
 
-    <a class="isl c19" href="ch19.html" style="--d:10">
+    <a class="isl c19" href="ch19.html" style="--d:18">
       <span class="isl-no">19</span>
       <span class="isl-body">
         <span class="isl-title">第 19 章 · 不经意传输与安全计算</span>
