@@ -83,6 +83,7 @@ a{color:var(--green);text-decoration:none}
 .ch.c12 .ch-badge{background:linear-gradient(135deg,#ae7580,#8d5661);box-shadow:0 10px 20px -10px rgba(168,100,110,.5)}
 .ch.c13 .ch-badge{background:linear-gradient(135deg,#8695b3,#66759a);box-shadow:0 10px 20px -10px rgba(110,125,165,.5)}
 .ch.c14 .ch-badge{background:linear-gradient(135deg,#9a8fb0,#7a6f92);box-shadow:0 10px 20px -10px rgba(122,111,146,.5)}
+.ch.c15 .ch-badge{background:linear-gradient(135deg,#9a9a6c,#77784e);box-shadow:0 10px 20px -10px rgba(119,120,78,.5)}
 .ch h3{font-size:17.5px;font-weight:800;letter-spacing:.3px}
 .ch p{font-size:13.4px;color:#4f5e57;line-height:1.78;margin:8px 0 14px;flex:1}
 .ch-go{
@@ -102,6 +103,13 @@ a{color:var(--green);text-decoration:none}
 .ch.c13:hover .ch-go{background:#57658a}
 .ch.c14 .ch-go{background:#7a6f92}
 .ch.c14:hover .ch-go{background:#6a6082}
+.ch.c15 .ch-go{background:#70714a}
+.ch.c15:hover .ch-go{background:#5f6040}
+.ch.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:18px;padding:18px 22px}
+.ch.wide .ch-badge{margin-bottom:0;flex:none}
+.ch.wide .ch-txt{flex:1;min-width:0}
+.ch.wide p{margin:6px 0 0;flex:none}
+.ch.wide .ch-go{flex:none;padding:10px 22px}
 
 /* 章节之间的箭头：提示章节的先后顺序 */
 .ch-arrow{
@@ -155,6 +163,9 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
   .chs{grid-template-columns:1fr;gap:12px}
   .ch-arrow{height:18px;font-size:18px;transform:rotate(90deg)}
   .ch-arrow.brk{display:flex}
+  .ch.wide{flex-direction:column;align-items:stretch;gap:0;padding:20px 18px 16px}
+  .ch.wide .ch-badge{margin-bottom:14px}
+  .ch.wide .ch-go{padding:8px 10px}
   .wrap{padding:22px 14px 44px}
   .hero{padding:30px 22px 28px}
 }
@@ -211,6 +222,15 @@ body.leaving .ch.opening .ch-go i{transform:translateX(6px)}
       <h3>第 14 章 · 数论困难假设</h3>
       <p>整数分解、RSA 与陷门求逆、元素阶与生成元、离散对数、CDH 与 DDH。</p>
       <div class="ch-go">进入第 14 章 <i>→</i></div>
+    </a>
+    <div class="ch-arrow brk" style="--d:11" aria-hidden="true">→</div>
+    <a class="ch c15 wide" href="ch15.html" style="--d:12">
+      <div class="ch-badge">15</div>
+      <div class="ch-txt">
+        <h3>第 15 章 · 密钥管理与密钥交换</h3>
+        <p>两两长期密钥与在线 KDC 票据、Diffie–Hellman 交换、真实/随机密钥实验与中间人攻击。</p>
+      </div>
+      <div class="ch-go">进入第 15 章 <i>→</i></div>
     </a>
   </div>
 
