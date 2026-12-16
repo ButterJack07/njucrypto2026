@@ -465,6 +465,12 @@ input[type=range].rng{width:100%;accent-color:#5f7d6a;height:26px}
 .ch-switch a{flex:1;text-align:center;font:800 12px/1 var(--mono);padding:7px 0;border-radius:9px;border:1px solid var(--line);color:#5b6f63;background:#fff;letter-spacing:.5px;transition:.15s}
 .ch-switch a:hover{border-color:#8fae9b;color:#3a4f43}
 .ch-switch a.on{background:#3a4f43;border-color:#3a4f43;color:#fff}
+.done-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:40px;padding:22px 24px;border:1px solid #cfdcd2;border-radius:18px;background:linear-gradient(135deg,#f1f6f1,#e6efe9);box-shadow:0 18px 40px -30px rgba(40,58,47,.4)}
+.done-card .done-chip{display:inline-block;font:700 11.5px/1 var(--mono);letter-spacing:1px;color:#fff;background:#5a7866;border-radius:99px;padding:5px 11px;margin-bottom:9px}
+.done-card b{display:block;font-size:18px;color:#2f4238;letter-spacing:.3px}
+.done-card p{margin:4px 0 0;font-size:13.6px;color:#5c6a63;line-height:1.75}
+.done-btns{display:flex;gap:10px;flex-wrap:wrap}
+.done-btns .btn{padding:10px 16px;font-size:14px;border-radius:12px;text-decoration:none}
 .chnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
 .chnav a{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border:1px solid var(--line);border-radius:13px;background:#fff;color:#27312c;font-weight:700;font-size:14px;min-width:190px;transition:.15s}
 .chnav a small{font-size:11.5px;color:#7b8a82;font-weight:600;letter-spacing:.4px}
@@ -649,6 +655,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$'
     </div>
   </div>
   <div class="ch-switch">
+    <a href="index.html" class="home" title="返回首页">首页</a>
     <a href="ch9.html" title="第 9 章 消息认证">9</a>
     <a href="ch10.html" title="第 10 章 认证加密">10</a>
     <a href="ch11.html" class="on" title="第 11 章 哈希函数">11</a>
@@ -696,10 +703,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$'
       <a class="nav-link" href="#quiz"><em>TEST</em>自测与知识清单</a>
     </div>
   </nav>
-  <div class="sb-foot">
-    对照 2025 Fall 第 08 讲 P5–P41 与修订笔记 vol2 第十一章整理。<br>
-    实验里用 8 位一组的玩具哈希 <span class="mono">F<sub>k</sub></span> 和折叠哈希，方便手算。
-  </div>
 </aside>
 
 <main class="main">
@@ -1892,9 +1895,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$'
       <button class="btn ghost sm" id="cl-reset">清空勾选</button>
     </div>
 
+    <div class="done-card">
+      <div>
+        <span class="done-chip">第 11 章 · 本章完成</span>
+        <b>三章全部学完了</b>
+        <p>可以回到首页挑一章复习，或者从第 10 章再顺一遍认证加密。</p>
+      </div>
+      <div class="done-btns">
+        <a class="btn ghost" href="ch10.html">← 上一章：第 10 章</a>
+        <a class="btn dark" href="index.html">返回首页 →</a>
+      </div>
+    </div>
+
     <div class="footer">
-      <b>资料对照：</b>2025 Fall 第 08 讲《Hash Functions and Applications》P5–P41（Definition 5.1 / 5.2、Hash-coll 实验、三种难度、Merkle–Damgård 变换 P13–P17 与 Theorem 5.4、MD5 与 SHA 家族、Construction 5.5 / Theorem 5.6、HMAC、应用、生日攻击 P37–P41）与修订笔记 vol2 第十一章 11.1–11.5。<br>
-      <b>说明：</b>页面里的 hex 数字、<span class="m"><i>F</i><sub><i>k</i></sub></span>、折叠哈希都是 8 位一组的教学玩具，方便手算和观察；安全性结论与概率界以正文的 <span class="m">ℓ(<i>n</i>)</span> 位（真实世界 256 位）为准。页面完全自包含，离线可用。
       <div class="chnav">
         <a href="ch10.html"><small>← 上一章</small><b>第 10 章 · 认证加密</b></a>
         <a class="next" href="index.html"><small>全部学完 →</small><b>回到首页 · 章节目录</b></a>
