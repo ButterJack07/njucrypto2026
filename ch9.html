@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第九章 消息认证 · 交互式图解课堂</title>
+<style>
+/* ============ 基础（白 + 莫兰迪绿） ============ */
+:root{
+  --bg:#f2f4f0; --panel:#ffffff; --ink:#27312c; --muted:#6f7c75; --line:#e1e7e1; --line2:#c9d3cb;
+  --green:#5a7866; --green-d:#4a6354; --green-dd:#3a4f43; --mint:#eef3ee; --teal:#557670;
+  --amber:#a6764f; --rose:#a8646e;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",Cambria,serif;
+  --shadow:0 20px 46px -30px rgba(40,58,47,.28);
+  --sbw:268px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+  margin:0;color:var(--ink);line-height:1.75;font-size:16px;
+  font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  background:
+    radial-gradient(900px 520px at 90% -120px, rgba(125,155,135,.14), transparent 65%),
+    radial-gradient(760px 520px at -120px 40%, rgba(110,140,135,.09), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+p{margin:.5em 0}
+a{color:var(--green);text-decoration:none}
+i{font-family:var(--math);font-style:italic}
+sub,sup{font-size:.72em;line-height:0}
+::selection{background:#cdd9d0}
+
+/* ============ 进度条 / 移动端顶栏 ============ */
+.readbar{position:fixed;top:0;left:var(--sbw);right:0;height:3px;z-index:70;background:transparent}
+.readbar > div{height:100%;width:0;background:linear-gradient(90deg,#7a9a85,#5f7f7a);border-radius:0 3px 3px 0;transition:width .1s linear}
+.topbar{display:none;position:sticky;top:0;z-index:65;align-items:center;gap:12px;padding:9px 14px;background:rgba(255,255,255,.96);color:#3a4f43;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar b{font-size:14px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-btn{appearance:none;border:1px solid #c3d3c8;background:#eef3ee;color:#4a6354;border-radius:9px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.scrim{display:none;position:fixed;inset:0;background:rgba(30,42,36,.4);z-index:55}
+
+/* ============ 侧边栏（白底 · 莫兰迪绿字） ============ */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sbw);z-index:60;padding:20px 12px 16px;overflow-y:auto;
+  background:#fff;border-right:1px solid var(--line);color:#4a5b52;
+  display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#cdd9d0 transparent;
+}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:#cdd9d0;border-radius:6px}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.brand-logo{width:42px;height:42px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font:800 20px/1 var(--math);color:#fff;background:linear-gradient(135deg,#7a9a85,#5f7f7a);box-shadow:0 8px 18px -8px rgba(95,125,106,.45)}
+.brand h2{font-size:15.5px;color:#2f4438;letter-spacing:.4px}
+.brand p{margin:2px 0 0;font-size:11.5px;color:#81918a;letter-spacing:.3px}
+.sb-progress{padding:6px 8px 10px}
+.sb-progress .track{height:6px;border-radius:6px;background:#e4eae5;overflow:hidden}
+.sb-progress .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#7a9a85,#5f7f7a);transition:width .15s linear}
+.sb-progress small{display:block;margin-top:6px;font-size:11px;color:#81918a;letter-spacing:.3px}
+.nav-group{margin-top:8px}
+.nav-title{font-size:11px;letter-spacing:1.2px;color:#87978e;padding:4px 10px 4px;font-weight:700}
+.nav-link{display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-radius:9px;color:#4a5b52;font-size:13.5px;line-height:1.45;border-left:3px solid transparent;transition:.16s}
+.nav-link em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:#87978e;flex:none;min-width:34px}
+.nav-link:hover{background:#f1f5f1;color:#3a4f43}
+.nav-link.active{background:#e7efe9;color:#3a4f43;font-weight:700;border-left-color:#5f7d6a}
+.nav-link.active em{color:#54715f}
+.sb-foot{margin-top:auto;padding:12px 10px 2px;border-top:1px solid var(--line);font-size:11.5px;color:#81918a;line-height:1.65}
+
+/* ============ 主区域 ============ */
+.main{margin-left:var(--sbw);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 40px 96px}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:42px 44px 34px;color:#e9f0ea;
+  background:linear-gradient(135deg,#3a4f43 0%,#4a6354 46%,#557670 100%);
+  box-shadow:0 30px 64px -34px rgba(40,58,47,.55);
+}
+.hero::before{content:"";position:absolute;right:-120px;top:-140px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(170,195,180,.28),transparent 65%)}
+.hero::after{content:"";position:absolute;left:-90px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(150,180,174,.22),transparent 65%)}
+.hero > *{position:relative;z-index:1}
+.hero-eyebrow{font-size:12.5px;letter-spacing:2.6px;color:#cdd9d0;font-weight:700;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:1px;color:#fff;line-height:1.18}
+.hero h1 span{display:inline-block;margin-top:6px;background:linear-gradient(90deg,#e2ead8,#a6c3b1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin:16px 0 0;max-width:720px;font-size:16px;color:#d3dfd6;line-height:1.85}
+.hero-quote{margin-top:18px;padding:10px 18px;border-left:3px solid #a6c3b1;background:rgba(255,255,255,.08);border-radius:0 12px 12px 0;font-size:15.5px;color:#e4ece4;max-width:760px}
+.roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:26px}
+.roadmap .rm{display:flex;flex-direction:column;gap:3px;padding:13px 13px 11px;border-radius:15px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#e4ece4;transition:.2s}
+.roadmap .rm:hover{background:rgba(255,255,255,.17);transform:translateY(-3px);border-color:rgba(207,220,203,.55)}
+.roadmap .rm b{font:800 13px/1 var(--mono);color:#cfdccb;letter-spacing:1px}
+.roadmap .rm span{font-size:14.5px;font-weight:700;color:#fff;line-height:1.4;margin-top:4px}
+.roadmap .rm small{font-size:11.5px;color:#bccdc2;line-height:1.5}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:12.5px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#d6e0d7}
+.tipbar{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 16px;border-radius:15px;background:#eef3ee;border:1px solid #cdd9d0;color:#3a4f43;font-size:14px;line-height:1.7}
+.tipbar b{color:#4a6354}
+.tipbar .tip-ic{flex:none;font:800 11px/1 var(--mono);padding:5px 8px;border-radius:8px;background:#5f7d6a;color:#fff;margin-top:3px;letter-spacing:.5px}
+
+/* ============ 章节标题 ============ */
+.sec{margin-top:54px;scroll-margin-top:14px}
+.sec-head{display:flex;gap:15px;align-items:flex-start;margin-bottom:14px}
+.sec-no{flex:none;font:800 15px/1 var(--mono);color:#fff;background:linear-gradient(135deg,#5f7d6a,#5f7f7a);padding:9px 11px;border-radius:12px;letter-spacing:.5px;box-shadow:0 8px 18px -8px rgba(95,125,106,.4);margin-top:5px}
+.sec-head h2{font-size:clamp(22px,2.5vw,29px);font-weight:800;letter-spacing:.3px;color:#27332c}
+.sec-sub{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.src{display:inline-block;margin-top:6px;font-size:12px;color:#5a6f63;background:#eef2ee;border:1px solid #d1dcd3;padding:2px 10px;border-radius:99px;letter-spacing:.2px}
+.subhead{display:flex;align-items:baseline;gap:10px;margin:24px 0 8px}
+.subhead h3{font-size:19px;font-weight:800;color:#27332c}
+.subhead .dot{width:9px;height:9px;border-radius:3px;background:#5f7d6a;flex:none;transform:translateY(-2px)}
+.lead{font-size:16.3px;color:#33443b}
+
+/* ============ 知识卡片 ============ */
+.kp{--c:var(--green);--bg:#fff;position:relative;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--bg);border-radius:15px;padding:13px 18px;margin:13px 0;box-shadow:0 10px 24px -24px rgba(40,58,47,.25)}
+.kp.def{--c:#5f7d6a;--bg:linear-gradient(180deg,#f4f7f4,#fff)}
+.kp.thm{--c:#557670;--bg:linear-gradient(180deg,#f0f4f3,#fff)}
+.kp.prop{--c:#5f7f7a;--bg:linear-gradient(180deg,#eff4f3,#fff)}
+.kp.ex{--c:#a6764f;--bg:linear-gradient(180deg,#fbf7f1,#fff)}
+.kp.warn{--c:#a8646e;--bg:#faf5f5}
+.kp.note{--c:#62806e;--bg:#f3f6f3}
+.kp-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1px;color:var(--c)}
+.kp-title{font-weight:800;font-size:16.5px;margin:2px 0 5px;color:#27332c}
+.kp p{font-size:15.3px}
+.kp ol,.kp ul{margin:.35em 0 .3em;padding-left:1.35em}
+.kp li{margin:.2em 0;font-size:15.3px}
+.think{margin:8px 0 0;padding:6px 12px;border-left:3px dotted #d8c29b;background:#faf6ec;border-radius:0 10px 10px 0;font-size:14.3px;color:#7a5c3c}
+.think b{color:#8a5a33}
+details.reveal{margin-top:9px;border:1px solid #cfdad2;border-radius:12px;background:#fff;overflow:hidden}
+details.reveal summary{cursor:pointer;list-style:none;padding:8px 14px;font-size:13.5px;font-weight:700;color:#54715f;background:#eef3ee;user-select:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"▸ ";display:inline-block;transition:.2s}
+details.reveal[open] summary::before{transform:rotate(90deg)}
+details.reveal .rv-body{padding:10px 15px 12px;font-size:15px;border-top:1px solid #dbe5dd}
+
+/* ============ 数学公式 ============ */
+.m{font-family:var(--math);font-size:1.07em;letter-spacing:.2px;white-space:nowrap}
+.m i{font-family:var(--math);font-style:italic}
+.m .rm{font-style:normal}
+.m sub{font-size:.7em}
+.m sup{font-size:.7em}
+.formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#f4f6f3;border:1px dashed #cdd9d0;border-radius:13px;padding:12px 16px;margin:11px 0;font-size:18px;overflow-x:auto}
+.formula .fm-note{font-family:inherit;font-size:12.5px;color:#7b8a82}
+.formula .eqno{margin-left:auto;font-family:var(--mono);font-size:12px;color:#9aa5a0}
+.fml{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+
+/* ============ 通用布局 ============ */
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 17px;box-shadow:0 10px 26px -26px rgba(40,58,47,.25)}
+.card h4{font-size:15px;font-weight:800;margin-bottom:5px;color:#27332c}
+.card p{font-size:14.3px;margin:.32em 0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:#eaf0eb;color:#4a6154;letter-spacing:.3px}
+.pill.i{background:#dcebe0;color:#4a6354}.pill.t{background:#dfeae8;color:#3d5a55}.pill.a{background:#f6ecd2;color:#7a5c3c}.pill.r{background:#f3e3e5;color:#7d4a52}
+.hx{font-family:var(--mono);font-weight:700;letter-spacing:.4px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+hr.sep{border:none;border-top:1px dashed var(--line2);margin:16px 0}
+
+/* 字节块 */
+.byte{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;padding:6px 9px;border-radius:11px;background:#f2f5f2;border:1px solid #d5dfd7;font-family:var(--mono);font-weight:800;font-size:15px;line-height:1.35;color:#2e4037;transition:.2s}
+.byte small{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:600;font-size:11px;color:#7b8a82;white-space:nowrap}
+.byte.b1{background:#e6efe8;border-color:#b7e6c9}
+.byte.b2{background:#e2ecea;border-color:#a7e3da}
+.byte.b3{background:#f5ecd9;border-color:#e0cda6}
+.byte.b4{background:#f3e4e7;border-color:#e0bfc5}
+.byte.hot{background:#f6ecd2;border-color:#c9a35c;box-shadow:0 0 0 3px rgba(201,163,92,.22)}
+.byte.new{background:#dcebe0;border-color:#7a9a85;color:#3a4f43}
+.byte.old{opacity:.55;text-decoration:line-through;text-decoration-thickness:1.5px}
+.bytecol{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bytecol .cap{font-size:11.5px;color:#7b8a82;font-weight:600}
+
+/* 按钮 */
+.btn{appearance:none;border:1px solid transparent;border-radius:10px;padding:8px 14px;font:inherit;font-size:13.8px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.4}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none;box-shadow:none;animation:none}
+.btn.ghost{background:#fff;color:#47594f;border-color:#cbd7ce}
+.btn.ghost:hover{border-color:#5f7d6a;color:#54715f}
+.btn.teal{background:#557670}.btn.amber{background:#a6764f}.btn.rose{background:#a8646e}.btn.dark{background:#3a4f43}
+.btn.sm{padding:5px 10px;font-size:12.8px;border-radius:8px}
+.btn.block{width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.hotbtn{animation:pulse 1.9s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,125,106,.45)}70%{box-shadow:0 0 0 9px rgba(95,125,106,0)}100%{box-shadow:0 0 0 0 rgba(95,125,106,0)}}
+.btn.amber.hotbtn{animation:pulseA 1.9s infinite}
+@keyframes pulseA{0%{box-shadow:0 0 0 0 rgba(166,118,79,.45)}70%{box-shadow:0 0 0 9px rgba(166,118,79,0)}100%{box-shadow:0 0 0 0 rgba(166,118,79,0)}}
+
+/* 分段控件 */
+.seg{display:inline-flex;background:#e8eeea;border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;padding:6px 12px;border-radius:9px;font:inherit;font-size:13.2px;font-weight:700;color:#5b6f63;cursor:pointer;transition:.16s;line-height:1.4}
+.seg button.on{background:#fff;color:#3a4f43;box-shadow:0 2px 8px rgba(40,58,47,.14)}
+.seg.sm button{padding:4px 9px;font-size:12.5px}
+
+/* 开关 */
+.switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:13.8px;font-weight:600;color:#47594f;user-select:none}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .sw{width:38px;height:22px;border-radius:99px;background:#c9d3cb;position:relative;flex:none;transition:.2s}
+.switch .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked + .sw{background:#5f7d6a}
+.switch input:checked + .sw::after{transform:translateX(16px)}
+
+/* 输入框 */
+.inp{font:inherit;font-size:14px;font-family:var(--mono);font-weight:700;padding:7px 10px;border-radius:10px;border:1.5px solid #c5d3c9;background:#fff;color:#2e4037;outline:none;transition:.15s;min-width:0}
+.inp:focus{border-color:#5f7d6a;box-shadow:0 0 0 3px rgba(95,125,106,.18)}
+.inp.txt{font-family:inherit;font-weight:500}
+.inp.w2{width:52px;text-align:center;text-transform:uppercase}
+.inp.bad{border-color:#a8646e;box-shadow:0 0 0 3px rgba(168,100,110,.16)}
+.field{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#4f6357;font-weight:600}
+
+/* ============ LAB 容器 ============ */
+.lab{border-radius:20px;border:1px solid #d3ddd5;background:#fff;overflow:hidden;margin:18px 0 22px;box-shadow:0 24px 48px -34px rgba(40,58,47,.28)}
+.lab-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 20px;color:#e9f0ea;background:linear-gradient(115deg,#3a4f43 0%,#4a6354 52%,#557670 100%)}
+.lab-chip{flex:none;font:800 11.5px/1 var(--mono);letter-spacing:1.2px;padding:6px 9px;border-radius:8px;background:linear-gradient(135deg,#efe4cb,#cfa873);color:#4a3d28}
+.lab-head h3{font-size:15.5px;font-weight:800;color:#fff}
+.lab-head p{margin:0;font-size:13px;color:#c6d6c8;flex-basis:100%;line-height:1.6;padding-left:2px}
+.lab-body{padding:16px 20px 18px}
+.lab-note{margin-top:12px;font-size:12.8px;color:#7b8a82;line-height:1.7;border-top:1px dashed #d3ddd5;padding-top:10px}
+
+/* 怎么玩 指引条 */
+.how{display:flex;gap:11px;align-items:flex-start;background:#eef3ee;border:1px solid #cdd9d0;border-radius:13px;padding:9px 14px;margin:0 0 14px;color:#3a4f43;font-size:13.8px;line-height:1.7}
+.how-tag{flex:none;font-weight:800;font-size:12px;letter-spacing:.5px;background:#5f7d6a;color:#fff;padding:3px 9px;border-radius:7px;margin-top:2px}
+.how ol{display:flex;flex-wrap:wrap;gap:3px 22px;list-style:none;counter-reset:h;padding:0;margin:0}
+.how li{counter-increment:h;position:relative;padding-left:23px}
+.how li::before{content:counter(h);position:absolute;left:0;top:3px;width:17px;height:17px;border-radius:50%;background:#5f7d6a;color:#fff;font:800 11px/17px var(--mono);text-align:center}
+.how b{color:#4a6354}
+
+/* 位格 */
+.bit{width:29px;height:33px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid #d3ddd5;background:#f4f6f3;font-family:var(--mono);font-weight:800;font-size:13.5px;cursor:pointer;user-select:none;transition:.13s;color:#32463b;padding:0}
+.bit:hover{border-color:#5f7d6a;transform:translateY(-1px)}
+.bit.flip{background:#f6ecd2;border-color:#b0895a;color:#7a5c3c;box-shadow:inset 0 0 0 2px #c9a35c}
+.bit.small{width:26px;height:30px;font-size:12.5px;cursor:default}
+.bit.small:hover{transform:none;border-color:#d3ddd5}
+.bit.on{background:#3a4f43;border-color:#3a4f43;color:#fff}
+
+/* 判决条 */
+.verdict{margin-top:12px;border-radius:13px;padding:10px 14px;font-size:14.2px;line-height:1.7;border:1px solid #dbe3dc;background:#f6f8f5;color:#36463c}
+.verdict b{font-weight:800}
+.verdict.ok{background:#eef3ee;border-color:#a9c4b1;color:#3a4f43}
+.verdict.bad{background:#f9eded;border-color:#d8a9b0;color:#7a3f49}
+.verdict.warn{background:#faf6ec;border-color:#e6d3a8;color:#6e5630}
+.verdict .vtitle{font-weight:800;font-size:14.8px;display:block;margin-bottom:2px}
+.vline{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.vok{color:#54715f;font-weight:800;flex:none}
+.vno{color:#a8646e;font-weight:800;flex:none}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:13.6px;background:#fff;border-radius:12px;overflow:hidden}
+.tbl th{background:#eef2ee;color:#4a6154;font-weight:700;text-align:left;padding:7px 10px;font-size:12.5px;letter-spacing:.3px;white-space:nowrap}
+.tbl td{padding:6px 10px;border-top:1px solid #e9eeea;vertical-align:middle}
+.tbl tr.hl td{background:#f0f4f1}
+.tbl .hx{font-size:13.5px}
+.tbl-wrap{border:1px solid #dbe3dc;border-radius:12px;overflow:auto;max-height:260px}
+
+/* 实验内的小标题 */
+.mini-h{font-size:12.8px;font-weight:800;letter-spacing:.2px;color:#7b8a82;margin:0 0 7px}
+.step-label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#54715f;letter-spacing:.4px}
+.num-dot{width:20px;height:20px;border-radius:50%;background:#5f7d6a;color:#fff;font:800 11.5px/1 var(--mono);display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+/* 通用流程条 */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.fnode{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;white-space:nowrap;padding:7px 12px;border-radius:11px;background:#f2f5f2;border:1.5px solid #d5dfd7;font-family:var(--mono);font-weight:800;font-size:14.5px;color:#2e4037;min-width:56px;line-height:1.35;transition:.2s}
+.fnode small{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:10.5px;font-weight:600;color:#7b8a82;white-space:nowrap}
+.fnode.op{background:#fff;border-style:dashed;font-weight:700}
+.fnode.f{background:#4a6354;border-color:#4a6354;color:#fff}
+.fnode.f small{color:#c9d9cf}
+.fnode.tag{background:linear-gradient(135deg,#e6d3a8,#c9a35c);border-color:#b0895a;color:#46361f;box-shadow:0 8px 18px -10px rgba(160,125,80,.4)}
+.fnode.tag small{color:#5c4a2c}
+.fnode.ghost{background:transparent;border-style:dashed;color:#a3b3a9}
+.fnode.hot{background:#f6ecd2;border-color:#c9a35c;color:#7a5c3c}
+.fnode.dim{opacity:.35}
+.farrow{color:#a3b3a9;font-weight:800;font-size:16px;flex:none}
+.fnode-pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.86)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ 自测 ============ */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px 19px;margin:13px 0;box-shadow:0 12px 28px -28px rgba(40,58,47,.25)}
+.q-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.q-no{flex:none;font:800 12px/1 var(--mono);color:#fff;background:#5f7d6a;padding:6px 7px;border-radius:8px;margin-top:3px}
+.q-title{font-weight:800;font-size:15.5px;color:#27332c;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;padding:9px 13px;border-radius:11px;border:1.5px solid #dbe3dc;background:#fff;font:inherit;font-size:14.3px;color:#33443b;cursor:pointer;transition:.15s;line-height:1.6}
+.opt:hover{border-color:#8fae9b;background:#f5f8f5}
+.opt .ol{flex:none;font:800 12px/1 var(--mono);width:21px;height:21px;border-radius:6px;background:#edf2ee;color:#5b7264;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.correct{border-color:#7a9a85;background:#f0f4f1;color:#3a4f43}
+.opt.correct .ol{background:#7a9a85;color:#fff}
+.opt.wrong{border-color:#cf9aa3;background:#f9eded;color:#7a3f49}
+.opt.wrong .ol{background:#a8646e;color:#fff}
+.opt.locked{cursor:default}
+.opt.locked:hover{border-color:#dbe3dc;background:#fff}
+.opt.locked.correct:hover{border-color:#7a9a85;background:#f0f4f1}
+.opt.locked.wrong:hover{border-color:#cf9aa3;background:#f9eded}
+.exp{display:none;margin-top:9px;padding:10px 14px;border-radius:11px;background:#f4f6f3;border-left:3px solid #5f7d6a;font-size:14px;color:#36463c;line-height:1.75}
+.exp.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.quiz-score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:13px 18px;border-radius:15px;background:linear-gradient(120deg,#3a4f43,#4a6354 60%,#557670);color:#e4ece4;margin-top:14px}
+.quiz-score .big{font:800 26px/1 var(--mono);color:#cfdccb}
+
+/* 清单 */
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.cl-item{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border-radius:11px;background:#fff;border:1px solid #dbe3dc;font-size:14px;cursor:pointer;transition:.15s;line-height:1.55}
+.cl-item:hover{border-color:#8fae9b}
+.cl-item input{margin-top:4px;accent-color:#5f7d6a;width:15px;height:15px;flex:none}
+.cl-item.done{background:#eef3ee;border-color:#b4cdbb;color:#3a4f43}
+
+/* 结语 */
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line2);color:#81918a;font-size:13px;line-height:1.9}
+
+/* ============ 各 LAB 专属 ============ */
+/* LAB 9-1 */
+.l1-top{display:grid;grid-template-columns:1.25fr .85fr;gap:16px}
+.l1-bits{display:flex;gap:16px;flex-wrap:wrap}
+.l1-group{display:flex;flex-direction:column;gap:5px}
+.l1-group .gbits{display:flex;gap:3px}
+.l1-group .gcap{font-size:11.5px;color:#7b8a82;font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.l1-group .ghex{font-family:var(--mono);font-weight:800;font-size:13px}
+.l1-side .card{margin-bottom:12px}
+.l1-amount{font:800 22px/1.2 var(--mono);color:#2f4438}
+.l1-flag{font-weight:800}
+.l1-flag.no{color:#5b6f63}.l1-flag.yes{color:#a8646e}.l1-flag.bad{color:#a8646e}
+
+/* LAB 9-2 */
+.l2-grid{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:12px;align-items:stretch}
+.actor{border:1px solid #dbe3dc;border-radius:15px;background:#fff;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.actor .a-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:#27332c}
+.actor .a-av{width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font:800 12.5px/1 var(--mono);color:#fff;flex:none}
+.actor.alice{border-top:3px solid #5f7d6a}.actor.alice .a-av{background:#5f7d6a}
+.actor.eve{border-top:3px solid #a8646e}.actor.eve .a-av{background:#a8646e}
+.actor.bob{border-top:3px solid #557670}.actor.bob .a-av{background:#557670}
+.actor.disabled{opacity:.5;pointer-events:none;filter:grayscale(.4)}
+.pkt{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;border-radius:11px;background:#f4f6f3;border:1px dashed #cdd9d0;font-size:13.5px;min-height:44px}
+.pkt .msg{font-weight:700;color:#2e4037;word-break:break-all}
+.actor .a-note{font-size:12.3px;color:#7b8a82;line-height:1.6;margin-top:auto}
+
+/* LAB 9-3 */
+.g-top{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.g-grid{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:12px}
+.g-box{border:1px solid #dbe3dc;border-radius:15px;background:#fff;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.g-box .role{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:14.5px;color:#27332c}
+.g-box.chal{border-top:3px solid #3a4f43}.g-box.adv{border-top:3px solid #a8646e}
+.ksecret{font-family:var(--mono);font-weight:800;background:#3a4f43;color:#a9c4b1;padding:2px 9px;border-radius:7px;letter-spacing:2px;font-size:13px}
+.g-hint{font-size:13px;color:#6e5a33;background:#faf6ec;border:1px solid #e2d3b0;border-radius:10px;padding:7px 11px;line-height:1.65}
+.g-res{grid-column:1/-1}
+
+/* LAB 9-4 */
+.l4-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.l4-log{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.l4-item{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border-radius:11px;font-size:13.5px;line-height:1.6;border:1px solid #dbe3dc;background:#fff}
+.l4-item .st{flex:none;font-weight:800;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:2px}
+.l4-item.ok{border-color:#a9c4b1;background:#f0f4f1}.l4-item.ok .st{background:#5f7d6a}
+.l4-item.bad{border-color:#d8a9b0;background:#f9eded}.l4-item.bad .st{background:#a8646e}
+.l4-item.info{border-color:#b4cdbb;background:#f2f6f3}.l4-item.info .st{background:#5f7d6a}
+.l4-item.warn{border-color:#e6d3a8;background:#faf6ec}.l4-item.warn .st{background:#b0895a}
+.counter{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.counter .cbox{flex:1;min-width:126px;padding:10px 14px;border-radius:13px;background:#f2f4f0;border:1px solid #d9e2da}
+.counter .cbox b{display:block;font:800 22px/1.3 var(--mono);color:#2f4438}
+.counter .cbox span{font-size:12px;color:#7b8a82}
+.tl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.tl .tk{padding:5px 10px;border-radius:9px;background:#f1f4f1;border:1px solid #d5dfd7;font-size:12.5px;font-weight:700;color:#4f6357}
+.tl .tk.ok{background:#eef3ee;border-color:#a9c4b1;color:#3a4f43}
+.tl .tk.bad{background:#f9eded;border-color:#d8a9b0;color:#7a3f49}
+
+/* LAB 9-5 */
+.trial-pane{display:none;animation:fade .25s ease}
+.trial-pane.show{display:block}
+.t5-formula{background:#f4f6f3;border:1px solid #d5dfd7;border-radius:12px;padding:10px 14px;font-size:16.5px;margin-bottom:12px;overflow-x:auto}
+.t5-query{border:1px dashed #cdd9d0;border-radius:13px;padding:12px 14px;background:#fafbfa;margin-bottom:10px}
+.t5-msgrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.t5-block{display:flex;flex-direction:column;align-items:center;gap:4px}
+.t5-block .idx{font-size:11px;color:#7b8a82;font-weight:700}
+.t5-arrow{font-size:20px;color:#5f7d6a;font-weight:800}
+.t5-cands{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.t5-cand{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 12px;border-radius:12px;border:1.5px solid #dbe3dc;background:#fff;transition:.15s}
+.t5-cand:hover{border-color:#8fae9b}
+.t5-cand .c-desc{font-size:13.6px;font-weight:700;color:#2e4037}
+.t5-verify{margin-top:9px;border-radius:12px;padding:10px 14px;background:#f6f8f5;border:1px solid #dbe3dc;font-size:13.6px;line-height:1.85}
+.t5-verify .vline{display:flex;gap:8px;align-items:baseline}
+.t5-verify .vok{color:#54715f;font-weight:800}
+.t5-verify .vno{color:#a8646e;font-weight:800}
+
+/* LAB 9-6 */
+.c6-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.c6-blocks{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.c6-bcol{display:flex;flex-direction:column;gap:4px;align-items:center}
+.c6-bcol .lbl{font-size:11.5px;color:#7b8a82;font-weight:700}
+.c6-bcol .rm{padding:1px 6px;font-size:11px;border-radius:6px;border:1px solid #dbe3dc;background:#fff;color:#a3b3a9;cursor:pointer;line-height:1.4}
+.c6-bcol .rm:hover{color:#a8646e;border-color:#d8a9b0}
+.c6-pipe{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:6px 2px 10px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 9px 8px;border-radius:14px;border:1px solid #dbe3dc;background:#fff;min-width:118px;justify-content:center;transition:.25s}
+.stage .s-op{font-family:var(--mono);font-weight:800;font-size:13px;color:#3a4f43;background:#e8efea;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.stage .s-x{font-size:11.5px;color:#7b8a82;line-height:1.5;white-space:nowrap}
+.stage .s-f{font-family:var(--mono);font-weight:800;font-size:14px;color:#fff;background:#4a6354;border-radius:9px;padding:3px 9px;white-space:nowrap}
+.stage .s-no{font-size:10.5px;letter-spacing:1px;color:#a3b3a9;font-weight:800}
+.stage .s-hidden{font-family:var(--mono);font-size:19px;color:#c9d3cb;font-weight:800;padding:10px 0}
+.stage.revealed{border-color:#b4cdbb;box-shadow:0 8px 18px -14px rgba(95,125,106,.4)}
+.stage.last.revealed{border-color:#c9a35c;background:#fbf8f1}
+.c6-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.c6-col .st-cap{font-size:10.5px;color:#7b8a82;font-weight:700}
+.state{font-family:var(--mono);font-weight:800;font-size:15px;padding:7px 10px;border-radius:10px;background:#f2f5f2;border:1.5px solid #d5dfd7;min-width:52px;text-align:center;color:#2e4037;line-height:1.3}
+.state small{display:block;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:10px;color:#7b8a82;font-weight:600}
+.state.s0{background:#f8faf8;border-style:dashed}
+.state.tag{background:linear-gradient(135deg,#e6d3a8,#c9a35c);border-color:#b0895a;color:#46361f}
+.c6-arrows{align-self:center;color:#a3b3a9;font-weight:800}
+.c6-result{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:6px}
+
+/* LAB 9-8 / 9-9 / 修补 */
+.fix-box{border:1px solid #dbe3dc;border-radius:14px;background:#fff;padding:14px 15px}
+.fix-box h4{font-size:14.8px;font-weight:800;margin-bottom:4px;color:#27332c}
+.fix-box .fx-note{font-size:12.5px;color:#7b8a82;line-height:1.65}
+.kvrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.6px;margin:5px 0}
+.kvrow .k{color:#7b8a82;font-weight:700;min-width:86px}
+
+/* 证明步骤 */
+.proof-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pstep{border:1.5px solid #dbe3dc;border-radius:15px;background:#fff;padding:13px 14px;opacity:.45;transition:.3s;position:relative}
+.pstep.on{opacity:1;border-color:#a9c4b1;background:linear-gradient(180deg,#f4f7f4,#fff);box-shadow:0 14px 26px -22px rgba(95,125,106,.45);transform:translateY(-2px)}
+.pstep .pn{font:800 11px/1 var(--mono);color:#54715f;letter-spacing:1.2px}
+.pstep h4{font-size:14.6px;font-weight:800;margin:4px 0 4px;color:#2f4438}
+.pstep p{font-size:13.5px;line-height:1.7;margin:.3em 0}
+.pstep .pf{font-size:15px;margin-top:6px;font-family:var(--math);background:#f0f4f1;border-radius:9px;padding:6px 9px;text-align:center;overflow-x:auto}
+.tau-box{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-top:10px}
+.tau-cell{background:#f4f6f3;border:1px solid #dbe3dc;border-radius:13px;padding:10px 13px}
+.tau-cell .tl{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:#7b8a82;margin-bottom:2px}
+.tau-cell .tv{font:800 20px/1.35 var(--mono);color:#2f4438;word-break:break-all}
+.tau-cell .tv.small{font-size:15px}
+input[type=range].rng{width:100%;accent-color:#5f7d6a;height:26px}
+
+/* 响应式 */
+@media (max-width:1180px){
+  .roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .l2-grid,.g-grid{grid-template-columns:1fr}
+  .proof-steps{grid-template-columns:1fr}
+  .tau-box{grid-template-columns:1fr}
+}
+@media (max-width:1020px){
+  .readbar{left:0}
+  .topbar{display:flex}
+  .sidebar{transform:translateX(-102%);transition:transform .28s ease;width:276px}
+  body.nav-open .sidebar{transform:none;box-shadow:24px 0 60px rgba(30,42,36,.35)}
+  body.nav-open .scrim{display:block}
+  .main{margin-left:0}
+  .wrap{padding:20px 18px 80px}
+  .hero{padding:30px 24px 26px;border-radius:22px}
+  .sec{margin-top:42px}
+}
+@media (max-width:760px){
+  .g2,.g3,.l1-top,.l4-grid{grid-template-columns:1fr}
+  .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checklist{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .roadmap{grid-template-columns:1fr}
+  .bit{width:26px;height:30px;font-size:12px}
+  .wrap{padding:14px 12px 70px}
+  .lab-body{padding:14px 13px 16px}
+  .hero{padding:24px 18px}
+  .sec-head{gap:10px}
+}
+</style>
+<style>
+
+/* ===== 跨章导航 ===== */
+.ch-switch{display:flex;gap:6px;padding:0 6px 10px}
+.ch-switch a{flex:1;text-align:center;font:800 12px/1 var(--mono);padding:7px 0;border-radius:9px;border:1px solid var(--line);color:#5b6f63;background:#fff;letter-spacing:.5px;transition:.15s}
+.ch-switch a:hover{border-color:#8fae9b;color:#3a4f43}
+.ch-switch a.on{background:#3a4f43;border-color:#3a4f43;color:#fff}
+.chnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.chnav a{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border:1px solid var(--line);border-radius:13px;background:#fff;color:#27312c;font-weight:700;font-size:14px;min-width:190px;transition:.15s}
+.chnav a small{font-size:11.5px;color:#7b8a82;font-weight:600;letter-spacing:.4px}
+.chnav a:hover{border-color:#8fae9b;transform:translateY(-1px)}
+.chnav a.next{text-align:right;margin-left:auto}
+.chnav a b{color:#3a4f43}
+
+
+/* ===== 讲义里的“实验 / 游戏”（有规则的实验，如 Hash-coll、Mac-forge、CCA、Enc-Forge）—— 灰色纹理底强调 ===== */
+.kp.game{
+  --c:#4a6354;
+  border:1.5px solid #bcc8c0;border-left:5px solid #4a6354;border-radius:16px;
+  padding:15px 18px 13px 20px;
+  background-color:#e6eae8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.33 0 0 0 0 0.30 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.50) 0 1px, rgba(255,255,255,0) 1px 6px),
+    repeating-linear-gradient(45deg, rgba(58,79,67,.042) 0 1px, rgba(58,79,67,0) 1px 6px),
+    linear-gradient(158deg, #eff1f0 0%, #e4e8e6 46%, #e9ecea 100%);
+  box-shadow:0 24px 46px -30px rgba(40,58,47,.42), inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.kp.game .kp-tag{display:inline-flex;align-items:center;gap:6px;background:#3a4f43;color:#f1f6f1;border:1px solid #3a4f43;border-radius:99px;padding:2px 11px 2px 5px;letter-spacing:.5px;font-size:11.5px}
+.kp.game .kp-tag::before{content:"GAME";font-size:9.5px;letter-spacing:1px;background:#c9a35c;color:#3b2c12;border-radius:5px;padding:1px 6px;font-weight:800}
+.kp.game .kp-title{color:#23342b}
+.kp.game ol li::marker{color:#4a6354;font-weight:800}
+.kp.game .formula{background:rgba(255,255,255,.72);border-color:#c3cdc6}
+
+/* ===== 实验自动演示条（LAB 顶部：自动播放 / 单步演示 + 讲解字幕） ===== */
+.demo-bar{margin:0 0 14px;border:1.5px solid #cfd9d1;border-radius:14px;padding:10px 12px 11px;background:linear-gradient(180deg,#fbfcfa,#f2f6f1);box-shadow:inset 0 1px 0 #ffffff}
+.demo-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-idx{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+.demo-say{display:flex;gap:10px;align-items:flex-start;margin-top:9px;border-left:4px solid #9db3a4;background:#ffffff;border-radius:0 10px 10px 0;padding:9px 12px 10px;transition:border-color .25s,background .25s}
+.demo-say .ds-tag{flex:none;font-size:11px;font-weight:800;letter-spacing:1px;color:#f1f6f1;background:#557670;border-radius:6px;padding:2px 7px;margin-top:2px}
+.demo-say .ds-txt{font-size:14px;line-height:1.78;color:#33443b}
+.demo-say .ds-txt b{color:#25362d}
+.demo-say.demo-ok{border-left-color:var(--green);background:#f3f8f4}
+.demo-say.demo-ok .ds-tag{background:var(--green)}
+.demo-say.demo-warn{border-left-color:#c9a35c;background:#fbf7ee}
+.demo-say.demo-warn .ds-tag{background:#a6764f}
+.demo-say.demo-bad{border-left-color:var(--rose);background:#fbf1f2}
+.demo-say.demo-bad .ds-tag{background:var(--rose)}
+.demo-say.speaking .ds-txt{animation:dsIn .35s ease}
+@keyframes dsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lab.demo-playing{border-color:#8fae9b;box-shadow:0 0 0 3px rgba(143,174,155,.22),0 22px 44px -30px rgba(40,58,47,.35)}
+.tnode.root.hl{box-shadow:0 0 0 3px rgba(160,190,170,.5)}
+@media (max-width:560px){
+  .demo-idx{margin-left:0;width:100%}
+  .demo-say{flex-direction:column;gap:5px}
+}
+</style>
+</head>
+<body>
+<div class="readbar"><div id="readbar-fill"></div></div>
+<div class="topbar">
+  <button class="menu-btn" id="menu-btn" aria-label="打开目录">目录</button>
+  <b>第九章 · 消息认证</b>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">9</div>
+    <div>
+      <h2>消息认证</h2>
+      <p>从安全定义到 CBC-MAC</p>
+    </div>
+  </div>
+  <div class="ch-switch">
+    <a href="ch9.html" class="on" title="第 9 章 消息认证">9</a>
+    <a href="ch10.html" title="第 10 章 认证加密">10</a>
+    <a href="ch11.html" title="第 11 章 哈希函数">11</a>
+  </div>
+  <div class="sb-progress">
+    <div class="track"><div class="fill" id="sb-fill"></div></div>
+    <small id="sb-pct">阅读进度 0%</small>
+  </div>
+  <nav id="nav">
+    <div class="nav-group">
+      <div class="nav-title">导览</div>
+      <a class="nav-link" href="#intro"><em>MAP</em>本章地图</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">9.1 为什么加密不够</div>
+      <a class="nav-link" href="#s911"><em>9.1.1</em>能改的密文</a>
+      <a class="nav-link" href="#s912"><em>9.1.2</em>什么是 MAC</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">9.2 什么叫“伪造不了”</div>
+      <a class="nav-link" href="#s921"><em>9.2.1</em>伪造实验 Mac-forge</a>
+      <a class="nav-link" href="#s922"><em>9.2.2</em>强安全</a>
+      <a class="nav-link" href="#s923"><em>9.2.3</em>重放问题</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">9.3 从 PRF 到长消息</div>
+      <a class="nav-link" href="#s931"><em>9.3.1</em>固定长度 MAC</a>
+      <a class="nav-link" href="#s932"><em>9.3.2</em>三次失败尝试</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">9.4 CBC-MAC</div>
+      <a class="nav-link" href="#s940"><em>9.4.0</em>基本 CBC-MAC</a>
+      <a class="nav-link" href="#s941"><em>9.4.1</em>变长修补</a>
+      <a class="nav-link" href="#s942"><em>9.4.2</em>下一章预告</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">收尾</div>
+      <a class="nav-link" href="#quiz"><em>TEST</em>自测与知识清单</a>
+    </div>
+  </nav>
+  <div class="sb-foot">
+    对照 2025 Fall 第 07 讲 P4–P40 与修订笔记 vol2 第九章整理。<br>
+    实验里用 8 位一组的玩具函数 <span class="mono">F<sub>k</sub></span>，方便手算。
+  </div>
+</aside>
+
+<main class="main">
+<div class="wrap">
+
+  <header class="hero" id="intro">
+    <div class="hero-eyebrow">密码学原理 · 第二册 · 第 9 章</div>
+    <h1>消息认证<br><span>怎样让消息“改不了”</span></h1>
+    <p class="hero-sub">加密让别人看不懂，却挡不住别人乱改。这一章讲一件事：怎样用一个“别人造不出”的标签保护消息。每个知识点都配有小实验，边点边学。</p>
+    <div class="hero-quote">一句话主线：认证的不是零散的块，而是有顺序、有边界、有上下文的整条消息。</div>
+    <div class="roadmap">
+      <a class="rm" href="#s911"><b>9.1</b><span>为什么加密不够</span><small>位翻转 · 标签 · MAC 定义</small></a>
+      <a class="rm" href="#s921"><b>9.2</b><span>什么叫“伪造不了”</span><small>Mac-forge · 强安全 · 重放</small></a>
+      <a class="rm" href="#s931"><b>9.3</b><span>从一块到多块</span><small>固定长度 MAC · 三次失败</small></a>
+      <a class="rm" href="#s940"><b>9.4</b><span>CBC-MAC</span><small>链式结构 · 长度边界 · 两种修补</small></a>
+      <a class="rm" href="#quiz"><b>TEST</b><span>自测与清单</span><small>10 道题 · 12 项清单</small></a>
+    </div>
+    <div class="hero-meta">
+      <span class="chip">保密 ≠ 完整性</span>
+      <span class="chip">不可伪造</span>
+      <span class="chip">强安全</span>
+      <span class="chip">重放与新鲜性</span>
+      <span class="chip">三次失败尝试</span>
+      <span class="chip">CBC-MAC 与两种修补</span>
+    </div>
+  </header>
+
+  <div class="tipbar">
+    <span class="tip-ic">HOW TO</span>
+    <div><b>怎么用：</b>顺着左侧目录学。每个 LAB 顶部都有“<b>怎么玩</b>”三步指引；带 <b>①②③</b> 的按钮按顺序点就行。实验里的加解密用 8 位一组的玩具函数 <span class="m"><i>F</i><sub><i>k</i></sub></span>（真实世界是 128 位），概率结论会同时给出一方位的结果。</div>
+  </div>
+
+  <!-- ================= 9.1 ================= -->
+  <section class="sec" id="s91">
+    <div class="sec-head">
+      <span class="sec-no">9.1</span>
+      <div>
+        <h2>为什么“看不懂”还不够</h2>
+        <p class="sec-sub">密文看不懂，不等于改不了。先看一个位翻转攻击，再引出用标签认证消息的办法。</p>
+        <span class="src">2025 Fall · 07 讲 P4–P13 ｜ 笔记 9.1</span>
+      </div>
+    </div>
+
+    <div class="subhead" id="s911"><span class="dot"></span><h3>9.1.1 加密挡不住乱改</h3></div>
+    <p class="lead">Alice 和 Bob 共用一把密钥 <span class="m"><i>k</i></span>，发送 <span class="m"><i>c</i> = <i>m</i> ⊕ <i>k</i></span>。Eve 不知道 <span class="m"><i>k</i></span>，但她可以改密文：挑一个掩码 <span class="m">Δ</span>，把 <span class="m"><i>c</i> ⊕ Δ</span> 发给 Bob。Bob 解密得到：</p>
+    <div class="formula">
+      <span class="m"><i>m</i>′ = (<i>c</i> ⊕ Δ) ⊕ <i>k</i> = <i>m</i> ⊕ Δ</span>
+      <span class="fm-note">改密文的哪几位，明文就翻哪几位</span>
+    </div>
+    <p>Eve 根本不需要知道明文。如果被翻的位恰好让内容仍然“合法”（比如金额、加急标志），Bob 解密后做格式检查也发现不了。</p>
+    <div class="kp note">
+      <span class="kp-tag">核心区分</span>
+      <p><b>加密</b>管“看不懂”，<b>认证</b>管“改不了”。想靠加密顺便防篡改？不行。</p>
+    </div>
+
+    <!-- LAB 9-1 -->
+    <div class="lab" id="lab1">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-1</span><h3>密文位翻转</h3>
+        <p>Alice 用异或加密了一条转账指令。Eve 看不到内容，但能点密文里的任意一位把它翻转。看 Bob 会收到什么。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>点「<b>伪造：“加急” 否 → 是</b>」按钮，扮演 Eve 改密文</li>
+            <li>看下方 Bob 解出的结果：格式检查通过了吗？</li>
+            <li>再随手点密文里的 0 / 1，或点「随机翻 3 位」随便玩</li>
+          </ol>
+        </div>
+        <div class="l1-top">
+          <div>
+            <p class="mini-h">① 明文 m（Eve 看不到）</p>
+            <div class="flow" id="l1-plain" style="margin-bottom:12px"></div>
+            <p class="mini-h">② 密钥垫 k（只有 Alice 和 Bob 知道）</p>
+            <div class="flow" id="l1-key" style="margin-bottom:12px"></div>
+            <p class="mini-h">③ 密文 c′（点任意一位 = 让 Eve 翻转它）</p>
+            <div class="l1-bits" id="l1-bits"></div>
+            <div class="btnrow" style="margin-top:13px">
+              <button class="btn amber sm hotbtn" data-l1="flag">伪造：“加急” 否 → 是</button>
+              <button class="btn amber sm" data-l1="amount">伪造：金额 ¥100 → ¥164</button>
+              <button class="btn amber sm" data-l1="payee">伪造：收款人 A → C</button>
+              <button class="btn ghost sm" data-l1="rand">随机翻 3 位</button>
+              <button class="btn ghost sm" data-l1="clear">清零翻转 Δ</button>
+              <button class="btn ghost sm" data-l1="key">换一把 k</button>
+            </div>
+          </div>
+          <div class="l1-side">
+            <div class="card">
+              <h4><span class="pill r">Eve 的视角</span></h4>
+              <p class="small muted" style="margin-bottom:0">截获的原密文 c</p>
+              <div class="hx" id="l1-eve-c" style="font-size:16px"></div>
+              <p class="small muted" style="margin:6px 0 0">她施加的掩码 Δ（= 被翻转的位）</p>
+              <div class="hx" id="l1-eve-d" style="font-size:16px;color:#a6764f"></div>
+              <p class="small muted" style="margin:6px 0 0">转发给 Bob 的 c′</p>
+              <div class="hx" id="l1-evecp" style="font-size:16px"></div>
+              <p class="small" id="l1-eve-text" style="margin-top:8px"></p>
+            </div>
+            <div class="card">
+              <h4><span class="pill t">Bob 的解密结果</span></h4>
+              <div class="kvrow"><span class="k">收款人</span><span id="l1-b-payee" style="font-weight:800;font-family:var(--mono)"></span></div>
+              <div class="kvrow"><span class="k">金额</span><span class="l1-amount" id="l1-b-amount"></span></div>
+              <div class="kvrow"><span class="k">加急</span><span class="l1-flag" id="l1-b-flag"></span></div>
+              <div class="verdict" id="l1-verdict"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-note">为什么？因为 <span class="m">(<i>c</i> ⊕ Δ) ⊕ <i>k</i> = <i>m</i> ⊕ Δ</span>。Eve 改密文的哪几位，明文就翻哪几位。字段说明：字节 0 = 收款人（字母 A–Z），字节 1 = 金额（0–255），字节 2 = 加急（只能是 0x00 或 0x01）。</div>
+      </div>
+    </div>
+
+    <div class="subhead" id="s912"><span class="dot"></span><h3>9.1.2 用“改不了的标签”认消息</h3></div>
+    <p class="lead">给消息贴一个标签：谁改了消息，标签就对不上；没有密钥的人，算不出新标签。这就是<b>消息认证码</b>（MAC）。和公开的商品标签不同，<b>算标签和验标签都要用共享密钥</b>。</p>
+
+    <div class="kp def">
+      <span class="kp-tag">定义 9.1 · 课件 Definition 4.1</span>
+      <div class="kp-title">消息认证码（MAC）</div>
+      <p>一个 MAC 由三个算法组成 <span class="m">Π = (<span class="rm">Gen</span>, <span class="rm">Mac</span>, <span class="rm">Vrfy</span>)</span>：</p>
+      <ol>
+        <li><span class="m"><i>k</i> ← <span class="rm">Gen</span>(1<sup><i>n</i></sup>)</span>：生成密钥 <span class="m"><i>k</i></span>（长度至少 <span class="m"><i>n</i></span> 位）。</li>
+        <li><span class="m"><i>t</i> ← <span class="rm">Mac</span><sub><i>k</i></sub>(<i>m</i>)</span>：用密钥给任意消息 <span class="m"><i>m</i></span> 算出标签 <span class="m"><i>t</i></span>。</li>
+        <li><span class="m"><i>b</i> := <span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>, <i>t</i>)</span>：验证，通过输出 1，否则 0。</li>
+      </ol>
+      <p><b>正确性：</b>诚实地算出的标签，一定能通过验证。</p>
+      <div class="formula"><span class="m"><span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>, <span class="rm">Mac</span><sub><i>k</i></sub>(<i>m</i>)) = 1</span></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>规范验证</h4>
+        <p>验证时自己重算一遍标签，和收到的相等才接受。真实世界的 MAC 几乎都这么做——9.2.2 会看到它直接带来“强安全”。</p>
+      </div>
+      <div class="card">
+        <h4>MAC 不加密，也不公开验证</h4>
+        <p>发送的是 <span class="m">(<i>m</i>, <i>t</i>)</span>，<span class="m"><i>m</i></span> 是明文。验证者也有密钥 <span class="m"><i>k</i></span>，他自己就能造标签。所以 MAC 只证明“来自持有密钥的一方”，不能像数字签名那样给第三方看。</p>
+      </div>
+    </div>
+
+    <!-- LAB 9-2 -->
+    <div class="lab" id="lab2">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-2</span><h3>寄一封带标签的信</h3>
+        <p>Alice 给消息算一个标签 t，把 (m, t) 一起寄给 Bob。Eve 可以在半路改消息、翻标签。Bob 收到后重算一遍再比较。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>点「<b>① 计算标签并发送</b>」</li>
+            <li>点「<b>② 转发给 Bob</b>」；想捣乱就先点「改一个字符」或「翻转标签 1 位」</li>
+            <li>点「<b>③ 重新计算并验证</b>」，看 Bob 接不接受</li>
+          </ol>
+        </div>
+        <div class="l2-grid">
+          <div class="actor alice" id="l2-alice">
+            <div class="a-head"><span class="a-av">A</span>Alice · 发送方</div>
+            <div class="kvrow"><span class="k">共享密钥 k</span><span class="hx" id="l2-key"></span></div>
+            <label class="small muted" for="l2-msg">要发送的消息 m（明文）</label>
+            <input class="inp txt" id="l2-msg" value="向 A 转账 ¥100" maxlength="26">
+            <button class="btn hotbtn" id="l2-send">① 计算标签并发送</button>
+            <div class="pkt" id="l2-pkt-a"><span class="muted small">尚未发送</span></div>
+            <div class="a-note">标签 t = Mac<sub>k</sub>(m)，用 8 位玩具函数 H<sub>k</sub>(m) 计算。</div>
+          </div>
+          <div class="actor eve disabled" id="l2-eve">
+            <div class="a-head"><span class="a-av">E</span>Eve · 信道中的攻击者</div>
+            <label class="small muted" for="l2-eve-msg">截获的消息（可以改）</label>
+            <input class="inp txt" id="l2-eve-msg" maxlength="26">
+            <p class="mini-h" style="margin:4px 0 0">截获的标签 t（点一位翻转）</p>
+            <div class="flow" id="l2-eve-bits" style="gap:5px"></div>
+            <div class="btnrow">
+              <button class="btn ghost sm" id="l2-tamper-msg">改一个字符</button>
+              <button class="btn ghost sm" id="l2-flip-tag">翻转标签 1 位</button>
+            </div>
+            <button class="btn rose" id="l2-forward">② 转发给 Bob</button>
+            <div class="a-note">Eve 没有 k：她只能改信道里的内容，然后赌 Bob 发现不了。</div>
+          </div>
+          <div class="actor bob disabled" id="l2-bob">
+            <div class="a-head"><span class="a-av">B</span>Bob · 接收方</div>
+            <div class="pkt" id="l2-pkt-b"><span class="muted small">等待接收</span></div>
+            <button class="btn teal" id="l2-verify" disabled>③ 重新计算并验证</button>
+            <div class="verdict" id="l2-verdict">收到消息后，Bob 自己算一遍 t′ = Mac<sub>k</sub>(m′)，再和收到的标签比较。</div>
+            <div class="a-note">Bob 也有 k：他能验证，也能自己造标签——所以 MAC 不能向第三方证明“一定是 Alice 发的”。</div>
+          </div>
+        </div>
+        <div class="lab-note">注意：包裹里的 m 是<b>明文</b>。MAC 只保证“改不了”，不保证“看不懂”。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9.2 ================= -->
+  <section class="sec" id="s92">
+    <div class="sec-head">
+      <span class="sec-no">9.2</span>
+      <div>
+        <h2>什么叫“伪造不了”</h2>
+        <p class="sec-sub">“不知道密钥就算不出标签”只是直觉。把敌手放进一个游戏，规定他怎么玩、怎样算赢，才是严格的定义。</p>
+        <span class="src">2025 Fall · 07 讲 P14–P21 ｜ 笔记 9.2</span>
+      </div>
+    </div>
+
+    <div class="subhead" id="s921"><span class="dot"></span><h3>9.2.1 伪造实验 Mac-forge</h3></div>
+    <p class="lead">敌手不只是偷听：他还能向系统“订购”任意消息的标签，而且下一次订购可以根据前面的回答来定。这叫<b>自适应选择消息攻击</b>。</p>
+
+    <div class="kp game">
+      <span class="kp-tag">实验 · 伪造实验 Mac-forge（讲义 Definition 4.2）</span>
+      <p class="kp-title">游戏怎么跑：敌手能查一堆消息的标签，最后能交出“没查过的新消息 + 合法标签”吗</p>
+      <ol>
+        <li>裁判生成密钥 <span class="m"><i>k</i></span>，对敌手保密。</li>
+        <li>敌手可以多次查询：交来消息 <span class="m"><i>m</i></span>，拿回标签 <span class="m"><span class="rm">Mac</span><sub><i>k</i></sub>(<i>m</i>)</span>。查过的消息组成集合 <span class="m"><i>Q</i></span>。</li>
+        <li>敌手最后交出一对 <span class="m">(<i>m</i>∗, <i>t</i>∗)</span>。下面两条<b>同时成立</b>才算赢：</li>
+      </ol>
+      <div class="formula"><span class="m"><span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>∗, <i>t</i>∗) = 1</span><span class="fm-note">且</span><span class="m"><i>m</i>∗ ∉ <i>Q</i></span></div>
+      <p>如果任何多项式时间敌手赢的概率都 ≤ <span class="m">negl(<i>n</i>)</span>（可忽略），就说这个 MAC 是安全的。</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><span class="pill i">存在性</span><p>伪造出<b>任意一条</b>新消息就算赢，不要求是事先指定的那条。</p></div>
+      <div class="card"><span class="pill i">自适应</span><p>可以先看回答，再决定下一次查什么、最后伪造什么。</p></div>
+      <div class="card"><span class="pill i">从 0 起算</span><p>标签只能靠猜，没有 1/2 的基线。128 位标签盲猜命中率是 2<sup>−128</sup>。</p></div>
+    </div>
+
+    <!-- LAB 9-3 -->
+    <div class="lab" id="lab3">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-3</span><h3>伪造游戏：Mac-forge / Mac-sforge</h3>
+        <p>你是敌手：密钥 k 保密，但你可以向裁判查询任意消息的标签，再交一条伪造 (m*, t*)。切换“实验”和“方案”，看看什么才算赢。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>点「<b>① 查询 Mac<sub>k</sub>(m)</b>」拿几个合法标签</li>
+            <li>填 m*（换个新消息），标签可以点「随机猜一个标签」碰运气，或点「穷举全部标签」</li>
+            <li>点「<b>② 提交伪造</b>」，看裁判判定</li>
+          </ol>
+        </div>
+        <div class="g-top">
+          <div class="field"><span class="small muted">实验</span>
+            <div class="seg" id="g-mode"><button class="on" data-v="forge">普通 Mac-forge</button><button data-v="sforge">强 Mac-sforge</button></div>
+          </div>
+          <div class="field"><span class="small muted">方案</span>
+            <div class="seg" id="g-scheme"><button class="on" data-v="canon">Π：规范 MAC</button><button data-v="redundant">Π′：冗余位变体</button></div>
+          </div>
+        </div>
+        <div class="g-grid">
+          <div class="g-box chal">
+            <div class="role"><span>裁判（挑战者）</span><span class="ksecret" title="密钥对敌手保密">k = ██████</span></div>
+            <div class="btnrow">
+              <label class="field">消息 m = 0x <input class="inp w2" id="g-qm" value="1A" maxlength="2"></label>
+              <button class="btn dark sm hotbtn" id="g-query">① 查询 Mac_k(m)</button>
+              <button class="btn ghost sm" id="g-qrand">随机</button>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>#</th><th>查询消息 m</th><th>返回标签 t</th></tr></thead>
+                <tbody id="g-qbody"><tr><td colspan="3" class="muted small">查询记录 Q 为空。先查几个合法标签吧。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="small muted" id="g-qinfo"></div>
+          </div>
+          <div class="g-box adv">
+            <div class="role"><span>敌手（你）</span><span class="pill r">输出 (m*, t*)</span></div>
+            <div class="btnrow">
+              <label class="field">m* = 0x <input class="inp w2" id="g-fm" value="2B" maxlength="2"></label>
+              <label class="field">t* = 0x <input class="inp w2" id="g-ft" value="00" maxlength="2"></label>
+              <label class="field" id="g-fb-wrap" style="display:none">冗余位
+                <select class="inp" id="g-fb" style="padding:5px 6px"><option value="0">0</option><option value="1">1</option></select>
+              </label>
+            </div>
+            <div class="btnrow">
+              <button class="btn rose" id="g-submit">② 提交伪造</button>
+              <button class="btn ghost sm" id="g-guess">随机猜一个标签</button>
+              <button class="btn ghost sm" id="g-brute">穷举全部标签（教学缩影）</button>
+            </div>
+            <div class="g-hint" id="g-hint"></div>
+          </div>
+          <div class="g-res">
+            <div class="verdict" id="g-result"><span class="vtitle">实验尚未开始</span>先查询几条消息的标签，再决定你的伪造输出。</div>
+          </div>
+        </div>
+        <div class="lab-note">玩具标签只有 8 位，“穷举”最多 256 次就中；真实标签 128 位，要试约 2<sup>128</sup> 次。所以关键不是“算不算得出”，而是游戏规则：<b>验证通过，并且是“新”的</b>。</div>
+      </div>
+    </div>
+
+    <div class="subhead" id="s922"><span class="dot"></span><h3>9.2.2 强安全：新消息，还是新的“消息—标签对”</h3></div>
+    <p class="lead">普通实验里，“旧消息换个新标签”不算赢。强安全把门槛提高：任何<b>没出现过的有效 (m, t) 对</b>都算伪造。两次实验的 <span class="m"><i>Q</i></span> 不同：普通版记消息，强版记“查询—回答对”。</p>
+
+    <div class="kp game">
+      <span class="kp-tag">实验 · 强不可伪造实验 Mac-sforge（讲义 Definition 4.3）</span>
+      <p class="kp-title">游戏怎么跑：把获胜条件换成“交出任何没出现过的有效 (消息, 标签) 对”</p>
+      <p>其余和 Mac-forge 一样，只把获胜条件改成：</p>
+      <div class="formula"><span class="m"><span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>∗, <i>t</i>∗) = 1</span><span class="fm-note">且</span><span class="m">(<i>m</i>∗, <i>t</i>∗) ∉ <i>Q</i></span></div>
+      <p>其中 <span class="m"><i>Q</i></span> 是全部“查询—回答”对的集合。任何多项式时间敌手赢的概率 ≤ <span class="m">negl(<i>n</i>)</span>，就称 MAC 强安全。</p>
+    </div>
+
+    <p>强安全比普通安全更严。不过对最常用的那类 MAC，两者其实是一回事：</p>
+
+    <div class="kp prop">
+      <span class="kp-tag">命题 9.4 · 课件 Proposition 4.4</span>
+      <div class="kp-title">确定性 + 规范验证：普通安全 ⇒ 强安全</div>
+      <p>如果标签是确定算出来的，验证又是“重算并比较相等”，那么普通安全就蕴含强安全。</p>
+      <details class="reveal"><summary>查看证明</summary><div class="rv-body">每条消息只有一个能通过验证的标签。如果 <span class="m"><i>m</i>∗</span> 查过，它的唯一标签已经在 <span class="m"><i>Q</i></span> 里，凑不出新的对。所以强伪造只能用新消息——那就是普通伪造。</div></details>
+    </div>
+
+    <div class="kp ex">
+      <span class="kp-tag">例题 · 冗余位</span>
+      <div class="kp-title">普通安全 ≠ 强安全</div>
+      <p>从一个安全的确定性 MAC 出发，把标签改成 <span class="m">(<i>t</i>, 0)</span>，验证时忽略最后一位。新方案还普通安全吗？还强安全吗？</p>
+      <div class="think"><b>思路：</b>新消息还是得算出正确的 <span class="m"><i>t</i></span>；旧消息只要改那个被忽略的位。</div>
+      <details class="reveal"><summary>查看解答</summary><div class="rv-body"><b>普通安全：成立。</b>在新消息上伪造 <span class="m">(<i>t</i>, <i>b</i>)</span>，去掉最后一位就是原方案的伪造。<br><b>强安全：不成立。</b>查询 <span class="m"><i>m</i></span> 得 <span class="m">(<i>t</i>, 0)</span>，交回 <span class="m">(<i>m</i>, (<i>t</i>, 1))</span>：这个对是新的，验证忽略最后一位却通过 → 赢。<br><span class="muted small">去 LAB 9-3 复现：方案切到“冗余位变体”，实验切到“强 Mac-sforge”，查一条消息，再交同一个 m、冗余位改 1。</span></div></details>
+    </div>
+
+    <div class="subhead" id="s923"><span class="dot"></span><h3>9.2.3 MAC 挡不住重放</h3></div>
+    <p class="lead">把一条合法的旧消息 <span class="m">(<i>m</i>, <i>t</i>)</span> 原样再发一次，验证照样通过。这不是伪造（消息和标签都是真的），而是<b>重放</b>。MAC 本身管不了“新旧”。</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>课件的做法</h4>
+        <p>每条消息带上时间戳或 nonce（一次性随机数），让每次发送的消息都不同——重复的内容也变成新消息。</p>
+      </div>
+      <div class="card">
+        <h4>笔记的补充</h4>
+        <p>把新鲜性放进<b>被认证的内容</b>：<span class="m"><i>t</i> = <span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">context</span> ‖ <span class="rm">seq</span> ‖ <i>m</i>)</span>。接收方还要检查序号或时间是否新鲜。</p>
+      </div>
+    </div>
+
+    <!-- LAB 9-4 -->
+    <div class="lab" id="lab4">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-4</span><h3>重放实验室</h3>
+        <p>Bob 是银行服务器。Eve 截获了一次合法转账，原样重放，或只改序号、保留旧标签。拨两个开关，看 Bob 什么时候会被骗。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>点「<b>① Alice 发送</b>」，再点「<b>② Eve 原样重放</b>」，看 Bob 怎么处理</li>
+            <li>关掉「接收端检查新鲜性」，再重放一次</li>
+            <li>切到「只认证 m」，点「<b>③ Eve 把 seq 改成 2</b>」试试</li>
+          </ol>
+        </div>
+        <div class="btnrow" style="justify-content:space-between;gap:12px;margin-bottom:14px">
+          <label class="switch"><input type="checkbox" id="l4-seqcheck" checked><span class="sw"></span>接收端检查新鲜性（已接受记录 / 序号）</label>
+          <div class="field"><span class="small muted">标签覆盖范围</span>
+            <div class="seg sm" id="l4-bind"><button class="on" data-v="1">t = Mac_k(context‖seq‖m)</button><button data-v="0">只认证 m，seq 明文放在旁边</button></div>
+          </div>
+        </div>
+        <div class="l4-grid">
+          <div>
+            <p class="mini-h">操作</p>
+            <div class="btnrow" style="margin-bottom:10px">
+              <button class="btn hotbtn" id="l4-send">① Alice 发送：seq=1 转账 ¥100</button>
+              <button class="btn amber" id="l4-replay">② Eve 原样重放这条旧消息</button>
+              <button class="btn rose" id="l4-edit">③ Eve 把 seq 改成 2（保留旧标签）</button>
+              <button class="btn ghost sm" id="l4-reset">重置</button>
+            </div>
+            <div class="counter">
+              <div class="cbox"><b id="l4-exec">0</b><span>Bob 实际执行的转账次数</span></div>
+              <div class="cbox"><b id="l4-loss">¥0</b><span>重复执行造成的扣款</span></div>
+              <div class="cbox"><b id="l4-accepted" style="font-size:17px">∅</b><span>Bob 已接受的 seq</span></div>
+            </div>
+            <div class="lab-note" style="border:none;padding-top:10px">当前规则：<span id="l4-rule" class="small"></span></div>
+          </div>
+          <div>
+            <p class="mini-h">Bob 的收件日志（新消息在最上面）</p>
+            <div class="l4-log" id="l4-log"><div class="l4-item info"><span class="st">i</span><div>还没有消息。点「① Alice 发送…」开始。</div></div></div>
+          </div>
+        </div>
+        <div class="lab-note">重放不是伪造：<span class="m">(<i>m</i>, <i>t</i>)</span> 是真的旧对，普通和强安全都不管它。挡重放靠两件事：接收端<b>检查新鲜性</b>，并且把 seq 放进<b>标签</b>里。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9.3 ================= -->
+  <section class="sec" id="s93">
+    <div class="sec-head">
+      <span class="sec-no">9.3</span>
+      <div>
+        <h2>从一块到多块：为什么直觉修补都失败</h2>
+        <p class="sec-sub">先用 PRF 做出只能认证“一块”的 MAC，并看懂它的证明；再试着扩展到多块，看三种自然的想法怎么一个个被攻破。</p>
+        <span class="src">2025 Fall · 07 讲 P24–P36 ｜ 笔记 9.3</span>
+      </div>
+    </div>
+
+    <div class="subhead" id="s931"><span class="dot"></span><h3>9.3.1 固定长度 MAC：t = F<sub>k</sub>(m)</h3></div>
+    <p class="lead">伪随机函数（PRF）<span class="m"><i>F</i><sub><i>k</i></sub></span> 在不知道 <span class="m"><i>k</i></span> 的人看来，就像一个随机函数。那就直接拿 <span class="m"><i>F</i><sub><i>k</i></sub>(<i>m</i>)</span> 当标签：没查过的新消息 <span class="m"><i>m</i>∗</span>，它的标签看起来就是一个随机数，只能猜。</p>
+
+    <div class="kp def">
+      <span class="kp-tag">构造 9.5 · 课件 Construction 4.5</span>
+      <div class="kp-title">用 PRF 做固定长度 MAC</div>
+      <p>消息长度恰好为 <span class="m"><i>n</i></span> 位时：</p>
+      <div class="formula">
+        <span class="m"><span class="rm">Mac</span><sub><i>k</i></sub>(<i>m</i>) : <i>t</i> := <i>F</i><sub><i>k</i></sub>(<i>m</i>)</span>
+        <span class="fm-note">，</span>
+        <span class="m"><span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>, <i>t</i>) = 1 ⟺ <i>t</i> = <i>F</i><sub><i>k</i></sub>(<i>m</i>)</span>
+      </div>
+      <p class="small muted" style="margin-bottom:0">只对固定长度消息定义的 MAC，叫固定长度 MAC。</p>
+    </div>
+
+    <div class="kp thm">
+      <span class="kp-tag">定理 9.6（原定理 4.6）</span>
+      <div class="kp-title">PRF ⇒ 安全的固定长度 MAC</div>
+      <p>若 <span class="m"><i>F</i></span> 是 PRF，则构造 9.5 是对 <span class="m"><i>n</i></span> 位消息安全的 MAC。</p>
+    </div>
+
+    <div class="card">
+      <div class="btnrow" style="justify-content:space-between;gap:10px;margin-bottom:10px">
+        <div><span class="pill t">证明思路</span> <span class="small muted">点“下一步”，一步一步展开</span></div>
+        <div class="btnrow">
+          <button class="btn hotbtn sm" id="ps-next">下一步：第 2 步</button>
+          <button class="btn ghost sm" id="ps-reset">重来</button>
+        </div>
+      </div>
+      <div class="proof-steps" id="ps-steps">
+        <div class="pstep on" data-i="0">
+          <div class="pn">STEP 1 · 纯随机函数</div>
+          <h4>把 PRF 换成真随机函数</h4>
+          <p>新消息 <span class="m"><i>m</i>∗</span> 没查过，它的标签 <span class="m"><i>f</i>(<i>m</i>∗)</span> 是一个没见过的随机 <span class="m"><i>n</i></span> 位串，只能猜。</p>
+          <div class="pf">Pr ≤ 2<sup>−n</sup></div>
+        </div>
+        <div class="pstep" data-i="1">
+          <div class="pn">STEP 2 · 换回 PRF</div>
+          <h4>真实方案和理想方案差一点点</h4>
+          <p>如果敌手在真实方案里赢得明显更多，就能拿它区分 PRF 和真随机函数——和 PRF 的前提矛盾。</p>
+          <div class="pf">| Pr[真实] − Pr[理想] | ≤ negl(n)</div>
+        </div>
+        <div class="pstep" data-i="2">
+          <div class="pn">STEP 3 · 相加</div>
+          <h4>两项都小到可忽略</h4>
+          <p>猜中概率 <span class="m">2<sup>−<i>n</i></sup></span> 再加一个可忽略量，仍可忽略。构造安全。</p>
+          <div class="pf">Pr[Mac-forge = 1] ≤ 2<sup>−n</sup> + negl(n)</div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <h4 style="font-size:15px;margin-bottom:2px">标签越短，越容易被猜中</h4>
+      <p class="small muted">标签 <span class="m">τ</span> 位时，盲猜一次的命中率是 <span class="m">2<sup>−τ</sup></span>。拖滑块看看：</p>
+      <div class="tau-box">
+        <div class="tau-cell">
+          <div class="tl">标签位数 τ</div>
+          <input type="range" class="rng" id="tau-range" min="4" max="128" step="4" value="128">
+          <div class="btnrow" style="justify-content:space-between"><span class="hx" id="tau-val">τ = 128 位</span><span class="small muted">4 — 128</span></div>
+        </div>
+        <div class="tau-cell"><div class="tl">盲猜一次命中率 = 2^-τ</div><div class="tv small" id="tau-prob"></div></div>
+        <div class="tau-cell"><div class="tl">穷举要试的次数 = 2^τ</div><div class="tv small" id="tau-tries"></div></div>
+      </div>
+    </div>
+
+    <div class="subhead" id="s932"><span class="dot"></span><h3>9.3.2 三次失败的长消息尝试</h3></div>
+    <p class="lead">真实的分组密码（比如 AES）一次只吃固定长度的一块，可消息往往有好几块：<span class="m"><i>m</i> = <i>m</i><sub>1</sub> ‖ ⋯ ‖ <i>m</i><sub><i>d</i></sub></span>。给定一个“只懂一块”的 MAC，怎么认证长消息？课件试了三种越来越聪明的办法，结果各被一种攻击打败。</p>
+
+    <!-- LAB 9-5 -->
+    <div class="lab" id="lab5">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-5</span><h3>三种失败尝试：攻击者工作台</h3>
+        <p>把长消息切成 d 块，每块单独用 MAC。点「① 查询」拿标签，再选一种伪造方法点「② 送去验证」。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>从三个标签页里选一种尝试</li>
+            <li>点「<b>① 查询标签</b>」</li>
+            <li>在下面选一个伪造方法，点「<b>② 送去验证</b>」，看它成不成功</li>
+          </ol>
+        </div>
+        <div class="btnrow" style="justify-content:space-between;margin-bottom:12px">
+          <div class="seg" id="t5-tabs">
+            <button class="on" data-t="1">尝试 1：逐块认证</button>
+            <button data-t="2">尝试 2：加索引</button>
+            <button data-t="3">尝试 3：加总长度</button>
+          </div>
+          <button class="btn ghost sm" id="t5-reroll">换一组数据</button>
+        </div>
+        <div class="trial-pane show" id="t5-pane-1">
+          <div class="t5-formula"><span class="m"><i>t</i><sub><i>i</i></sub> = <span class="rm">Mac</span><sub><i>k</i></sub>(<i>m</i><sub><i>i</i></sub>)</span>　，总标签 <span class="m">(<i>t</i><sub>1</sub>, …, <i>t</i><sub><i>d</i></sub>)</span></div>
+          <div class="t5-query" id="t5-q1"></div>
+          <div class="t5-cands" id="t5-c1"></div>
+          <div class="t5-verify" id="t5-v1" style="display:none"></div>
+        </div>
+        <div class="trial-pane" id="t5-pane-2">
+          <div class="t5-formula"><span class="m"><i>t</i><sub><i>i</i></sub> = <span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">enc</span>(<i>i</i>) ‖ <i>m</i><sub><i>i</i></sub>)</span>　，总标签 <span class="m">(<i>t</i><sub>1</sub>, …, <i>t</i><sub><i>d</i></sub>)</span></div>
+          <div class="t5-query" id="t5-q2"></div>
+          <div class="t5-cands" id="t5-c2"></div>
+          <div class="t5-verify" id="t5-v2" style="display:none"></div>
+        </div>
+        <div class="trial-pane" id="t5-pane-3">
+          <div class="t5-formula"><span class="m"><i>t</i><sub><i>i</i></sub> = <span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">enc</span>(<i>d</i>) ‖ <span class="rm">enc</span>(<i>i</i>) ‖ <i>m</i><sub><i>i</i></sub>)</span>　，总标签 <span class="m">(<i>t</i><sub>1</sub>, …, <i>t</i><sub><i>d</i></sub>)</span></div>
+          <div class="t5-query" id="t5-q3"></div>
+          <div class="t5-cands" id="t5-c3"></div>
+          <div class="t5-verify" id="t5-v3" style="display:none"></div>
+        </div>
+        <div class="lab-note">三种尝试分别栽在：<b>换序</b>（尝试 1）、<b>截断</b>（尝试 2）、<b>混搭</b>（尝试 3）。根源一样：每块的标签只管自己那块，不知道“我属于哪条消息、哪一次”。实验里用 8 位玩具函数 H<sub>k</sub>(·) 代替“短输入固定长度 MAC”。</div>
+      </div>
+    </div>
+
+    <div class="kp warn">
+      <span class="kp-tag">注意 · 课件陷阱</span>
+      <p>编码必须<b>无歧义</b>，长度、位置、总长都得在底层 MAC 能处理的输入范围内——不能一边加字段，一边说底层只吃 <span class="m"><i>n</i></span> 位。</p>
+    </div>
+    <p>还能再补：给每条消息加唯一编号，把编号、位置、长度全放进标签，确实能堵住混搭。但缺点是<b>标签和消息一样长</b>（<span class="m"><i>d</i></span> 块要带 <span class="m"><i>d</i></span> 个标签）。真正好用的是 CBC-MAC：不管消息多长，只出一个块的标签。</p>
+  </section>
+
+  <!-- ================= 9.4 ================= -->
+  <section class="sec" id="s94">
+    <div class="sec-head">
+      <span class="sec-no">9.4</span>
+      <div>
+        <h2>CBC-MAC：把整条消息链成一个标签</h2>
+        <p class="sec-sub">像 CBC 加密那样，把每块的结果接到下一块，最后只输出一个状态当标签。但“消息必须同长”这条边界一旦松动，链式结构反过来会被攻击者利用。</p>
+        <span class="src">2025 Fall · 07 讲 P37–P40 ｜ 笔记 9.4</span>
+      </div>
+    </div>
+
+    <div class="subhead" id="s940"><span class="dot"></span><h3>9.4.0 基本 CBC-MAC（只用于固定块数 ℓ）</h3></div>
+
+    <div class="kp def">
+      <span class="kp-tag">构造 9.7 · 课件 Construction 4.11</span>
+      <div class="kp-title">基本 CBC-MAC</div>
+      <p>消息必须恰好是 <span class="m">ℓ</span> 块：<span class="m"><i>m</i> = <i>m</i><sub>1</sub>, …, <i>m</i><sub>ℓ</sub></span>，每块 <span class="m"><i>n</i></span> 位。</p>
+      <div class="formula">
+        <span class="m"><i>t</i><sub>0</sub> := 0<sup><i>n</i></sup></span>
+        <span class="fm-note">，</span>
+        <span class="m"><i>t</i><sub><i>i</i></sub> := <i>F</i><sub><i>k</i></sub>(<i>t</i><sub><i>i</i>−1</sub> ⊕ <i>m</i><sub><i>i</i></sub>)</span>
+        <span class="fm-note">，1 ≤ <i>i</i> ≤ ℓ，标签 = <i>t</i><sub>ℓ</sub></span>
+      </div>
+      <p>说人话：上一块的结果先和这一块异或，再喂给 <span class="m"><i>F</i><sub><i>k</i></sub></span>；只把最后的状态当标签。</p>
+      <p><b>验证：</b>块数不对，直接拒绝；否则重算并比较标签。</p>
+    </div>
+
+    <!-- LAB 9-6 -->
+    <div class="lab" id="lab6">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-6</span><h3>CBC-MAC 链式演示</h3>
+        <p>改一改密钥或消息块，点“下一步”看链式状态一步步怎么变。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>点「<b>① 下一步</b>」，把链式计算的每一步展开</li>
+            <li>改任意一块（比如把第 2 块改一位），看最终标签怎么变</li>
+            <li>点「随机密钥」或「添加一块」接着玩</li>
+          </ol>
+        </div>
+        <div class="c6-controls">
+          <label class="field">密钥 k = 0x <input class="inp w2" id="c6-key" value="6B" maxlength="2"></label>
+          <button class="btn ghost sm" id="c6-randkey">随机密钥</button>
+          <button class="btn ghost sm" id="c6-add">添加一块</button>
+          <button class="btn ghost sm" id="c6-randdata">随机消息</button>
+          <button class="btn ghost sm" id="c6-restore">还原初始</button>
+        </div>
+        <p class="mini-h">消息 m（每块 8 位，可改写 hex；1–5 块）</p>
+        <div class="c6-blocks" id="c6-blocks"></div>
+        <p class="mini-h">链式计算：<span class="m"><i>t</i><sub>0</sub> = 0<sup>8</sup></span>，<span class="m"><i>t</i><sub><i>i</i></sub> = <i>F</i><sub><i>k</i></sub>(<i>t</i><sub><i>i</i>−1</sub> ⊕ <i>m</i><sub><i>i</i></sub>)</span></p>
+        <div class="c6-pipe" id="c6-pipe"></div>
+        <div class="c6-result">
+          <div class="btnrow">
+            <button class="btn teal sm hotbtn" id="c6-step">下一步</button>
+            <button class="btn ghost sm" id="c6-all">全部展开</button>
+            <button class="btn ghost sm" id="c6-replay">重置步进</button>
+          </div>
+          <div class="verdict" id="c6-verdict" style="margin-top:0;flex:1;min-width:250px"></div>
+        </div>
+        <div class="lab-note">观察两点：① 改任意一块，从它开始的状态和最终标签都会变；② 标签只输出最后的 <span class="m"><i>t</i><sub>ℓ</sub></span>，中间状态不公开。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>CBC-MAC 和 CBC 加密，三点不同（课件 P38）</h4>
+      <div class="tbl-wrap" style="max-height:none;margin-top:8px">
+        <table class="tbl">
+          <thead><tr><th>对比</th><th>CBC-MAC（认证）</th><th>CBC 加密</th></tr></thead>
+          <tbody>
+            <tr><td><b>初值</b></td><td>固定 <span class="m">0<sup><i>n</i></sup></span>，绝不能变</td><td>每次用随机 IV</td></tr>
+            <tr><td><b>输出</b></td><td>只输出最后状态 <span class="m"><i>t</i><sub>ℓ</sub></span></td><td>输出全部密文块</td></tr>
+            <tr><td><b>敌手改初值</b></td><td>改 <span class="m"><i>v</i></span> 和 <span class="m"><i>m</i><sub>1</sub></span> 能互相抵消，标签不变 → 被伪造（LAB 9-8）</td><td>解密出的首块明文按已知差分翻转 → 破坏 CPA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <hr class="sep">
+      <p class="small muted" style="margin-top:0">同一组密钥和消息，用 CBC <b>加密</b>算出来长这样（随机 IV、输出每一块），只作对比：</p>
+      <div class="flow" id="c6-cbcenc" style="margin:6px 0 10px"></div>
+      <button class="btn ghost sm" id="c6-newiv">换一个随机 IV</button>
+    </div>
+
+    <div class="kp thm">
+      <span class="kp-tag">定理 9.8（原定理 4.12）</span>
+      <div class="kp-title">固定长度基本 CBC-MAC 是安全的</div>
+      <p><span class="m">ℓ</span> 固定且为多项式。若 <span class="m"><i>F</i></span> 是 PRF，则基本 CBC-MAC 是对 <span class="m">ℓ</span> 块消息安全的 MAC。</p>
+      <p class="small muted" style="margin-bottom:0">注意两个条件：<b>所有消息块数相同（都是 ℓ）</b>，且<b>验证者检查长度</b>。一旦允许变长，就不安全了。</p>
+    </div>
+
+    <!-- LAB 9-7 -->
+    <div class="lab" id="lab7">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-7</span><h3>取消长度检查：查一块，伪造两块</h3>
+        <p>假设验证者不检查块数。只要查一条单块消息的标签，就能造出一条两块消息的合法标签。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>点「<b>① 查询单块 a 的标签</b>」，拿到 <span class="m"><i>t</i> = <i>F</i><sub><i>k</i></sub>(<i>a</i>)</span></li>
+            <li>点「<b>② 构造两块伪造并验证</b>」</li>
+            <li>看第二块 <span class="m"><i>m</i><sub>2</sub> = <i>a</i> ⊕ <i>t</i></span> 怎么把状态“抵消”回 <span class="m"><i>a</i></span></li>
+          </ol>
+        </div>
+        <div class="btnrow" style="margin-bottom:12px">
+          <label class="field">单块消息 a = 0x <input class="inp w2" id="l7-a" value="1A" maxlength="2"></label>
+          <button class="btn ghost sm" id="l7-rand">换一个 a</button>
+          <button class="btn dark sm hotbtn" id="l7-query">① 查询单块 a 的标签</button>
+          <button class="btn amber sm" id="l7-forge" disabled>② 构造两块伪造并验证</button>
+        </div>
+        <div id="l7-chain"></div>
+        <div class="verdict" id="l7-verdict" style="margin-top:12px"><span class="vtitle">等待查询</span>先点「① 查询单块 a 的标签」。</div>
+        <div class="lab-note">诀窍在第二块：<span class="m"><i>t</i> ⊕ <i>m</i><sub>2</sub> = <i>t</i> ⊕ (<i>a</i> ⊕ <i>t</i>) = <i>a</i></span>，于是第二步又变成 <span class="m"><i>F</i><sub><i>k</i></sub>(<i>a</i>) = <i>t</i></span>。这就是“变长复用同一条链”的代价。</div>
+      </div>
+    </div>
+
+    <div class="kp ex">
+      <span class="kp-tag">补充练习 · 对应课件 P38“不能用随机 IV”</span>
+      <div class="kp-title">初值随消息发送的变体</div>
+      <p>如果 CBC-MAC 把初值 <span class="m"><i>v</i></span> 随消息一起发，验证者用收到的 <span class="m"><i>v</i></span> 起链。已知一条有效记录 <span class="m">(<i>v</i>, <i>m</i><sub>1</sub>, …, <i>m</i><sub><i>d</i></sub>, <i>t</i>)</span>，怎样同时改 <span class="m"><i>v</i></span> 和 <span class="m"><i>m</i><sub>1</sub></span>，让标签不变？</p>
+      <details class="reveal"><summary>查看解答</summary><div class="rv-body">任取非零 <span class="m">Δ</span>，令 <span class="m"><i>v</i>′ = <i>v</i> ⊕ Δ</span>，<span class="m"><i>m</i><sub>1</sub>′ = <i>m</i><sub>1</sub> ⊕ Δ</span>。因为 <span class="m"><i>v</i>′ ⊕ <i>m</i><sub>1</sub>′ = <i>v</i> ⊕ <i>m</i><sub>1</sub></span>，第一步状态不变，后面全不变，原标签照样有效。</div></details>
+    </div>
+
+    <!-- LAB 9-8 -->
+    <div class="lab" id="lab8">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-8</span><h3>初值攻击：同时改 v 和 m₁，标签不动</h3>
+        <p>已知一条有效记录 (v, m₁, m₂, t)。选一个非零 Δ，同时翻转 v 和 m₁ 的相同位，标签居然不变。</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>掩码 Δ 用默认的 0x01 就行（也可以换一个）</li>
+            <li>点「<b>① 构造 (v⊕Δ, m₁⊕Δ) 并验证</b>」</li>
+            <li>对比上下两条链：第一步的 <span class="m"><i>v</i> ⊕ <i>m</i><sub>1</sub></span> 一模一样</li>
+          </ol>
+        </div>
+        <div class="btnrow" style="margin-bottom:12px">
+          <span class="field">掩码 Δ
+            <select class="inp" id="l8-delta" style="padding:5px 8px">
+              <option value="1">0x01</option><option value="2">0x02</option><option value="4">0x04</option>
+              <option value="16">0x10</option><option value="64">0x40</option><option value="128">0x80</option><option value="r">随机非零</option>
+            </select>
+          </span>
+          <button class="btn amber sm hotbtn" id="l8-forge">① 构造 (v⊕Δ, m₁⊕Δ) 并验证</button>
+          <button class="btn ghost sm" id="l8-randrec">换一条有效记录</button>
+          <button class="btn ghost sm" id="l8-reset">还原记录</button>
+        </div>
+        <div id="l8-rec" class="flow"></div>
+        <div id="l8-chain" style="margin-top:12px"></div>
+        <div class="verdict" id="l8-verdict" style="margin-top:12px"><span class="vtitle">等待操作</span>先点「① 构造 (v⊕Δ, m₁⊕Δ) 并验证」。</div>
+        <div class="lab-note">原因：<span class="m">(<i>v</i> ⊕ Δ) ⊕ (<i>m</i><sub>1</sub> ⊕ Δ) = <i>v</i> ⊕ <i>m</i><sub>1</sub></span>，Δ 被抵消，第一步状态不变，后面每个状态和标签都不变。所以基本 CBC-MAC 必须用<b>固定零初值</b>，不能用敌手可改的“随机 IV”。</div>
+      </div>
+    </div>
+
+    <div class="subhead" id="s941"><span class="dot"></span><h3>9.4.1 变长消息的两种安全修补（课件 P40）</h3></div>
+    <p class="lead">想认证任意长度的消息，课件给了两种安全的改法（设消息长度是 <span class="m"><i>n</i></span> 的整数倍）：</p>
+    <div class="grid g2">
+      <div class="card">
+        <h4><span class="pill t">修补 A</span>　长度前置</h4>
+        <p>在消息<b>前面</b>加上它的长度 <span class="m">|<i>m</i>|</span>（编码成一个 <span class="m"><i>n</i></span> 位块），再算基本 CBC-MAC。</p>
+        <p class="small muted">注意：把长度<b>加在末尾</b>再算是<b>不安全</b>的，不能替代前置。</p>
+      </div>
+      <div class="card">
+        <h4><span class="pill t">修补 B</span>　独立末层密钥</h4>
+        <p>用密钥 <span class="m"><i>k</i><sub>1</sub></span> 算出内部状态 <span class="m"><i>t</i></span>，再用另一把<b>独立</b>密钥 <span class="m"><i>k</i><sub>2</sub></span> 算 <span class="m"><i>t</i>̂ := <i>F</i><sub><i>k</i><sub>2</sub></sub>(<i>t</i>)</span> 作为标签。</p>
+        <p class="small muted">独立末层把内部状态藏了起来。不能图省事令 <span class="m"><i>k</i><sub>2</sub> = <i>k</i><sub>1</sub></span>。</p>
+      </div>
+    </div>
+
+    <!-- LAB 9-9 -->
+    <div class="lab" id="lab9">
+      <div class="lab-head">
+        <span class="lab-chip">LAB 9-9</span><h3>两种修补，来试着攻破</h3>
+        <p>修补 A 栏：长度放最前面后，截断攻击还有用吗？修补 B 栏：独立末层挡住了什么？把 k₂ 换成 k₁ 会怎样？</p>
+      </div>
+      <div class="lab-body">
+        <div class="how"><span class="how-tag">怎么玩</span>
+          <ol>
+            <li>先点左边「<b>① 尝试截断攻击</b>」</li>
+            <li>再点右边「<b>① 尝试拼接伪造</b>」</li>
+            <li>把右边切到「错误简化：k₂ = k₁」，再点一次</li>
+          </ol>
+        </div>
+        <div class="grid g2">
+          <div class="fix-box">
+            <h4>修补 A · 长度前置 <span class="pill t">安全</span></h4>
+            <p class="small">认证 <span class="m"><span class="rm">enc</span>(|<i>m</i>|) ‖ <i>m</i></span>：把“总块数”编码成第一个块，再接原始消息做链式计算。</p>
+            <div class="btnrow" style="margin:8px 0">
+              <div class="seg sm" id="l9a-len"><button class="on" data-v="2">消息 2 块</button><button data-v="3">消息 3 块</button></div>
+              <button class="btn amber sm hotbtn" id="l9a-attack">① 尝试截断攻击</button>
+            </div>
+            <div id="l9a-chain"></div>
+            <div class="verdict" id="l9a-verdict" style="display:none"></div>
+          </div>
+          <div class="fix-box">
+            <h4>修补 B · 独立末层密钥 <span class="pill t">安全</span></h4>
+            <p class="small">先算 <span class="m"><i>t</i> = <span class="rm">CBC</span><sub><i>k</i><sub>1</sub></sub>(<i>m</i>)</span>（内部状态），再输出 <span class="m"><i>t</i>̂ = <i>F</i><sub><i>k</i><sub>2</sub></sub>(<i>t</i>)</span>。</p>
+            <div class="btnrow" style="margin:8px 0">
+              <div class="seg sm" id="l9b-mode"><button class="on" data-v="indep">独立密钥 k₁ ≠ k₂</button><button data-v="same">错误简化：k₂ = k₁</button></div>
+              <button class="btn amber sm hotbtn" id="l9b-attack">① 尝试拼接伪造</button>
+            </div>
+            <div id="l9b-chain"></div>
+            <div class="verdict" id="l9b-verdict" style="display:none"></div>
+          </div>
+        </div>
+        <div class="kp warn" style="margin:16px 0 0">
+          <span class="kp-tag">易错点</span>
+          <ul style="margin:4px 0 0">
+            <li>长度要放在<b>最前面</b>，放在末尾不行。</li>
+            <li>长度字段要能表示所有合法长度，编码和填充无歧义。</li>
+            <li>末层密钥 <span class="m"><i>k</i><sub>2</sub></span> 必须和 <span class="m"><i>k</i><sub>1</sub></span> 独立，不要图省事用同一把。</li>
+            <li>实际工程用标准方案（如 CMAC），不要自创变体。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="subhead" id="s942"><span class="dot"></span><h3>9.4.2 下一章预告</h3></div>
+    <p class="lead">MAC 保证“改不了”，但消息还是明文；加密保证“看不懂”，但密文可能被改。下一章把两者合起来，并允许敌手主动提交密文去解密（选择密文攻击 CCA），得到既保密又完整的<b>认证加密</b>（AE）。</p>
+    <div class="grid g3">
+      <div class="card">
+        <h4><span class="pill i">本章伏笔</span>　强安全用在哪</h4>
+        <p>强安全 MAC（9.2.2）下一章会用到：挡住敌手拿旧密文配一个新标签，去骗解密接口。</p>
+      </div>
+      <div class="card">
+        <h4><span class="pill i">下章预告</span>　CCA 与认证加密</h4>
+        <p>敌手能提交任意密文、看解密是否失败。认证加密要求：密文保密，且伪造不出一条新明文的合法密文。</p>
+      </div>
+      <div class="card">
+        <h4><span class="pill i">下章预告</span>　三种组合</h4>
+        <p>加密并认证、先认证再加密、先加密再认证——认证覆盖的对象不同，安全性也完全不同。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 自测 ================= -->
+  <section class="sec" id="quiz">
+    <div class="sec-head">
+      <span class="sec-no">TEST</span>
+      <div>
+        <h2>自测与知识清单</h2>
+        <p class="sec-sub">10 道题覆盖全部考点，点选项立刻判分并给解析；做错的题回到对应小节再看一遍。</p>
+        <span class="src">覆盖：9.1–9.4 全部定义、定理、攻击与修补</span>
+      </div>
+    </div>
+
+    <div class="quiz" data-q="1" data-answer="B">
+      <div class="q-head"><span class="q-no">Q1</span><div class="q-title">异或加密 <span class="m"><i>c</i> = <i>m</i> ⊕ <i>k</i></span>。Eve 不知道 <span class="m"><i>m</i></span> 和 <span class="m"><i>k</i></span>，把密文第 2 字节第 6 位翻转后发给 Bob。哪项正确？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>明文整段变成随机乱码，说不清哪里变了</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>明文只有这一位被翻转，其余不变，而且 Eve 确切知道这一点</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>Eve 必须先知道 <span class="m"><i>k</i></span>，否则翻转无效</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>Bob 解密后做格式检查，一定能发现</span></button>
+      </div>
+      <div class="exp"><b>解析：</b><span class="m"><i>m</i>′ = <i>c</i>′ ⊕ <i>k</i> = <i>m</i> ⊕ Δ</span>。Eve 不需要 <span class="m"><i>k</i></span>，也不知道原明文，就精确知道哪一位被翻了。只要改完仍然“格式合法”（比如金额、加急位），格式检查就发现不了。</div>
+    </div>
+
+    <div class="quiz" data-q="2" data-answer="C">
+      <div class="q-head"><span class="q-no">Q2</span><div class="q-title">关于 MAC，哪一项正确？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>MAC 会加密消息，发送 <span class="m">(<i>m</i>, <i>t</i>)</span> 后 <span class="m"><i>m</i></span> 对窃听者不可见</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>任何看到 <span class="m">(<i>m</i>, <i>t</i>)</span> 的第三方都能验证，所以 MAC 是公开可验证的</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>验证者也有密钥 <span class="m"><i>k</i></span>，自己就能生成标签；所以 MAC 不能像数字签名那样向第三方证明来源</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>安全 MAC 保证敌手绝对伪造不出任何新消息，哪怕查询任意多次</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>MAC 不加密 <span class="m"><i>m</i></span>（A 错）；验证要密钥、不是公开验证（B 错）；安全只要求成功概率可忽略，不是绝对不可能（D 错）。C 正是 MAC 与数字签名的区别。</div>
+    </div>
+
+    <div class="quiz" data-q="3" data-answer="B">
+      <div class="q-head"><span class="q-no">Q3</span><div class="q-title">普通 Mac-forge 中，敌手查询 <span class="hx">1A</span> 得到标签 <span class="hx">EC</span>，然后提交 <span class="m">(</span><span class="hx">1A, EC</span><span class="m">)</span>。实验输出什么？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>输出 1，因为标签通过了验证</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>输出 0，因为这条消息已经查过，不是新消息</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>输出 1，因为旧消息的新标签也算强伪造</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>输出 0，因为标签 <span class="hx">EC</span> 是错的</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>要赢必须同时满足 <span class="m"><span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>∗, <i>t</i>∗) = 1</span> 和 <span class="m"><i>m</i>∗ ∉ <i>Q</i></span>。标签是对的，但消息查过了；原样交回旧对，连强实验也不认为是新的。</div>
+    </div>
+
+    <div class="quiz" data-q="4" data-answer="C">
+      <div class="q-head"><span class="q-no">Q4</span><div class="q-title">把确定性 MAC <span class="m">Π</span> 的标签改成 <span class="m">(<i>t</i>, 0)</span>，验证时忽略最后一位、只看 <span class="m"><i>t</i></span>。下列说法正确？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>普通安全和强安全都成立</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>普通安全不成立，强安全成立</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>普通安全仍成立，但强安全不成立：查 <span class="m"><i>m</i></span> 得 <span class="m">(<i>t</i>, 0)</span>，交回旧消息的新标签 <span class="m">(<i>t</i>, 1)</span> 就赢</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>两者都不成立，因为敌手能翻转冗余位</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>在新消息上伪造，仍要算出原方案正确的 <span class="m"><i>t</i></span>，所以普通安全还在。但 <span class="m">(<i>m</i>, (<i>t</i>, 1))</span> 不在 <span class="m"><i>Q</i></span> 里，验证又忽略最后一位而通过 → 强安全被打破。可见“确定性 + 规范验证”是普通 ⇒ 强的关键（去 LAB 9-3 复现）。</div>
+    </div>
+
+    <div class="quiz" data-q="5" data-answer="C">
+      <div class="q-head"><span class="q-no">Q5</span><div class="q-title">Alice 和 Bob 用安全 MAC 保护“向 A 转账 ¥100”。Eve 把昨天截获的 <span class="m">(<i>m</i>, <i>t</i>)</span> 原样再发一次，Bob 又执行了一遍。哪项正确？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>这是普通伪造，违反 Mac-forge 安全性</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>这是强伪造，违反 Mac-sforge 安全性</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>既不是普通伪造也不是强伪造；要靠接收端的新鲜性检查，并把 seq 放进被认证的内容</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>只要 MAC 安全，Bob 就不可能被重放</span></button>
+      </div>
+      <div class="exp"><b>解析：</b><span class="m">(<i>m</i>, <i>t</i>)</span> 是真的旧对，已经在 <span class="m"><i>Q</i></span> 里，两个实验都不算赢。MAC 证明“来自密钥持有者”，不证明“是新的”。防重放：接收端记录已接受的 seq；而且 seq 要放进标签 <span class="m"><i>t</i> = <span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">context</span> ‖ <span class="rm">seq</span> ‖ <i>m</i>)</span>，否则会被改（LAB 9-4）。</div>
+    </div>
+
+    <div class="quiz" data-q="6" data-answer="B">
+      <div class="q-head"><span class="q-no">Q6</span><div class="q-title">证明“PRF ⇒ 固定长度 MAC 安全”时，理想方案（真随机函数）里敌手伪造成功概率为什么 ≤ <span class="m">2<sup>−<i>n</i></sup></span>？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>因为敌手不知道密钥 <span class="m"><i>k</i></span></span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>因为真随机函数对没查过的新输入 <span class="m"><i>m</i>∗</span> 输出一个没见过的随机 <span class="m"><i>n</i></span> 位串，只能以 <span class="m">1/2<sup><i>n</i></sup></span> 猜中</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>因为伪随机函数的输出不可预测</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>因为敌手只能做多项式次查询</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>第 1 步把 PRF 换成真随机函数：<span class="m"><i>m</i>∗ ∉ <i>Q</i></span> 说明 <span class="m"><i>f</i>(<i>m</i>∗)</span> 从没出现过，和敌手见过的输出无关，只能盲猜 <span class="m">2<sup>−<i>n</i></sup></span>。第 2 步用 PRF 不可区分性换回真实方案，第 3 步相加。标签是 τ 位时，界是 <span class="m">2<sup>−τ</sup></span>。</div>
+    </div>
+
+    <div class="quiz" data-q="7" data-answer="B">
+      <div class="q-head"><span class="q-no">Q7</span><div class="q-title">尝试 2 对每块算 <span class="m"><i>t</i><sub><i>i</i></sub> = <span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">enc</span>(<i>i</i>) ‖ <i>m</i><sub><i>i</i></sub>)</span>（<span class="m"><i>i</i></span> 是块索引）。敌手查 <span class="m"><i>m</i><sub>1</sub> ‖ <i>m</i><sub>2</sub></span> 得 <span class="m">(<i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>)</span>。哪种伪造会成功？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>换序成 <span class="m"><i>m</i><sub>2</sub> ‖ <i>m</i><sub>1</sub></span>，标签 <span class="m">(<i>t</i><sub>2</sub>, <i>t</i><sub>1</sub>)</span></span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>截断成单块 <span class="m"><i>m</i><sub>1</sub></span>，标签 <span class="m"><i>t</i><sub>1</sub></span></span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>截断成单块 <span class="m"><i>m</i><sub>2</sub></span>，标签 <span class="m"><i>t</i><sub>2</sub></span></span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>都不成功，因为索引已经绑定了每块的位置</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>索引绑定了位置，换序（A）和把 <span class="m"><i>m</i><sub>2</sub></span> 挪到第一位（C）都对不上。但方案<b>没绑总长度</b>：单块 <span class="m"><i>m</i><sub>1</sub></span> 在位置 1 的标签正好是 <span class="m"><i>t</i><sub>1</sub></span>，重算通过，且 <span class="m"><i>m</i><sub>1</sub> ∉ <i>Q</i></span> → 截断成功。</div>
+    </div>
+
+    <div class="quiz" data-q="8" data-answer="A">
+      <div class="q-head"><span class="q-no">Q8</span><div class="q-title">尝试 3 在每块里加入总块数：<span class="m"><i>t</i><sub><i>i</i></sub> = <span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">enc</span>(<i>d</i>) ‖ <span class="rm">enc</span>(<i>i</i>) ‖ <i>m</i><sub><i>i</i></sub>)</span>。敌手查两条两块消息 <span class="m"><i>a</i> ‖ <i>b</i></span> 和 <span class="m"><i>a</i>′ ‖ <i>b</i>′</span>（内容都不同），得 <span class="m">(<i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>)</span> 和 <span class="m">(<i>t</i><sub>1</sub>′, <i>t</i><sub>2</sub>′)</span>。哪种是成功伪造？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span><span class="m"><i>a</i> ‖ <i>b</i>′</span>，标签 <span class="m">(<i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>′)</span></span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span><span class="m"><i>a</i>′ ‖ <i>b</i></span>，标签 <span class="m">(<i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>′)</span></span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span><span class="m"><i>a</i> ‖ <i>b</i></span>，标签 <span class="m">(<i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>)</span></span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>三种都不行，因为总块数 <span class="m"><i>d</i></span> 已经绑进每个标签</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>两条查询消息都是两块，<span class="m"><i>d</i></span> 相同；但标签没绑定“同一条消息实例”。<span class="m"><i>a</i> ‖ <i>b</i>′</span> 没查过，块 1 重算得 <span class="m"><i>t</i><sub>1</sub></span> ✓，块 2 重算得 <span class="m"><i>t</i><sub>2</sub>′</span> ✓ → 混搭成功。B 的标签和内容对不上；C 是原消息，不算伪造。</div>
+    </div>
+
+    <div class="quiz" data-q="9" data-answer="B">
+      <div class="q-head"><span class="q-no">Q9</span><div class="q-title">关于基本 CBC-MAC（<span class="m"><i>t</i><sub>0</sub> = 0<sup><i>n</i></sup></span>，<span class="m"><i>t</i><sub><i>i</i></sub> = <i>F</i><sub><i>k</i></sub>(<i>t</i><sub><i>i</i>−1</sub> ⊕ <i>m</i><sub><i>i</i></sub>)</span>，输出 <span class="m"><i>t</i><sub>ℓ</sub></span>），哪项正确？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>只要 <span class="m"><i>F</i></span> 是 PRF，它对任意长度的消息都安全</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>验证者不检查长度时，查单块 <span class="m"><i>a</i></span> 得标签 <span class="m"><i>t</i></span>，就能伪造两块消息 <span class="m"><i>a</i> ‖ (<i>a</i> ⊕ <i>t</i>)</span>，标签仍取 <span class="m"><i>t</i></span></span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>和 CBC 加密一样，必须每次用随机 IV 并随消息发送</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>验证者需要拿到所有中间状态才能验证</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>定理 9.8 只在“固定 ℓ 块 + 验证者检查长度”时成立（A 错）；它用固定零初值、只输出末状态（C、D 错）。不检查长度时，第二步 <span class="m"><i>F</i><sub><i>k</i></sub>(<i>t</i> ⊕ <i>a</i> ⊕ <i>t</i>) = <i>F</i><sub><i>k</i></sub>(<i>a</i>) = <i>t</i></span> → 伪造成功。</div>
+    </div>
+
+    <div class="quiz" data-q="10" data-answer="C">
+      <div class="q-head"><span class="q-no">Q10</span><div class="q-title">关于两种变长 CBC-MAC 修补，哪项正确？</div></div>
+      <div class="opts">
+        <button class="opt" data-k="A"><span class="ol">A</span><span>把长度 <span class="m">|<i>m</i>|</span> 加在消息末尾再算，和长度前置一样安全</span></button>
+        <button class="opt" data-k="B"><span class="ol">B</span><span>独立末层密钥方案里，令 <span class="m"><i>k</i><sub>2</sub> = <i>k</i><sub>1</sub></span> 不影响安全，只是少存一把密钥</span></button>
+        <button class="opt" data-k="C"><span class="ol">C</span><span>长度前置把 <span class="m"><span class="rm">enc</span>(|<i>m</i>|)</span> 作为首块先进入链；独立末层用独立密钥 <span class="m"><i>k</i><sub>2</sub></span> 把内部状态再盖一层，藏住它</span></button>
+        <button class="opt" data-k="D"><span class="ol">D</span><span>发送者每次随机选 IV 随消息发送，会更安全</span></button>
+      </div>
+      <div class="exp"><b>解析：</b>课件明确说“末尾追加长度不能替代前置”（A 错）；<span class="m"><i>k</i><sub>2</sub> = <i>k</i><sub>1</sub></span> 时 <span class="m"><i>t</i>̂ = <i>F</i><sub><i>k</i></sub>(<span class="rm">CBC</span><sub><i>k</i></sub>(<i>m</i>)) = <span class="rm">CBC</span><sub><i>k</i></sub>(<i>m</i> ‖ 0<sup><i>n</i></sup>)</span>，末层退化成普通链的一步，不再满足条件（B 错）；初值必须固定零（D 错，见 LAB 9-8）。</div>
+    </div>
+
+    <div class="quiz-score">
+      <span style="font-size:14px;font-weight:700">已答 <span class="hx" id="qs-done">0</span> / 10</span>
+      <span style="font-size:14px;font-weight:700">答对 <span class="big" id="qs-right">0</span></span>
+      <span style="flex:1;min-width:200px;font-size:13.5px;color:#c2d3c6" id="qs-msg">从 Q1 开始吧。</span>
+      <button class="btn ghost sm" id="qs-reset">重新作答</button>
+    </div>
+
+    <div class="subhead" style="margin-top:32px"><span class="dot"></span><h3>知识清单：逐项打勾</h3></div>
+    <p class="small muted" style="margin-top:-2px">共 12 项，覆盖全部知识点。点击勾选，进度保存在本机浏览器里。</p>
+    <div class="checklist" id="checklist">
+      <label class="cl-item"><input type="checkbox" data-cl="1"><span>说出为什么异或加密“保密但不防篡改”：改哪几位，明文就翻哪几位</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="2"><span>写出 MAC 的三个算法 (Gen, Mac, Vrfy) 和正确性等式</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="3"><span>说出 MAC 和数字签名的区别：共享密钥、不公开验证</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="4"><span>讲清 Mac-forge 游戏三步和获胜条件 <span class="m"><span class="rm">Vrfy</span><sub><i>k</i></sub>(<i>m</i>,<i>t</i>)=1 ∧ <i>m</i>∉<i>Q</i></span></span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="5"><span>区分普通安全与强安全，会证“确定性 + 规范验证 ⇒ 普通安全等价于强安全”，并举出冗余位反例</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="6"><span>解释重放为什么不是伪造，以及怎么防：新鲜性检查 + <span class="m"><i>t</i>=<span class="rm">Mac</span><sub><i>k</i></sub>(<span class="rm">context</span>‖<span class="rm">seq</span>‖<i>m</i>)</span></span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="7"><span>复述 PRF 固定长度 MAC 的三步证明：2<sup>−n</sup>、negl(n)、相加 ≤ 2<sup>−n</sup> + negl(n)</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="8"><span>说出逐块认证的三种失败：换序、截断、混搭；以及“标签和消息一样长”的缺点</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="9"><span>写出基本 CBC-MAC 公式，说出它与 CBC 加密的三点区别（初值、输出、改初值的后果）</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="10"><span>说出定理 9.8 的两个条件，并会构造取消长度检查后的跨长度伪造 <span class="m"><i>a</i>‖(<i>a</i>⊕<i>t</i>)</span></span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="11"><span>解释初值攻击 <span class="m"><i>v</i>′=<i>v</i>⊕Δ, <i>m</i><sub>1</sub>′=<i>m</i><sub>1</sub>⊕Δ</span>，以及为什么不能用随机 IV</span></label>
+      <label class="cl-item"><input type="checkbox" data-cl="12"><span>说出两种修补：长度前置 <span class="m"><span class="rm">enc</span>(|<i>m</i>|)‖<i>m</i></span>；独立末层密钥 <span class="m"><i>t</i>̂=<i>F</i><sub><i>k</i><sub>2</sub></sub>(<span class="rm">CBC</span><sub><i>k</i><sub>1</sub></sub>(<i>m</i>))</span>，且 k₁ ≠ k₂</span></label>
+    </div>
+    <div class="quiz-score" style="margin-top:14px">
+      <span style="font-size:14px;font-weight:700">已掌握 <span class="big" id="cl-count">0</span> / 12 项</span>
+      <span style="flex:1;min-width:200px;font-size:13.5px;color:#c2d3c6" id="cl-msg">每勾选一项，建议回到对应 LAB 再操作一遍。</span>
+      <button class="btn ghost sm" id="cl-reset">清空勾选</button>
+    </div>
+
+    <div class="footer">
+      <b>资料对照：</b>2025 Fall 第 07 讲《Message Authentication》P4–P40（Definition 4.1–4.3、Proposition 4.4、Construction 4.5 / Theorem 4.6、Trial 1–3、Construction 4.11 / Theorem 4.12、两种变长变体）与修订笔记 vol2 第九章 9.1–9.4。<br>
+      <b>说明：</b>页面中的 hex 数字、<span class="m"><i>F</i><sub><i>k</i></sub></span>、<span class="m"><i>H</i><sub><i>k</i></sub></span> 都是 8 位一组的教学玩具，方便手算和观察；安全性结论与概率界以正文的 <span class="m"><i>n</i></span> 位（真实世界 128 位）为准。页面完全自包含，离线可用。
+      <div class="chnav">
+        <a href="index.html"><small>← 首页</small><b>章节目录</b></a>
+        <a class="next" href="ch10.html"><small>下一章 →</small><b>第 10 章 · 认证加密</b></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+/* ================= 基础工具（8 位分组教学缩影函数） ================= */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const SB = [0xC,0x5,0x6,0xB,0x9,0x0,0xA,0xD,0x3,0xE,0xF,0x8,0x4,0x7,0x1,0x2];
+/* F_k: 4 轮 4 位 Feistel，每把密钥下都是 {0,1}^8 上的置换，雪崩约 4/8 位 */
+function F(k, x){
+  k &= 255; x &= 255;
+  let L = (x >>> 4) & 15, R = x & 15;
+  for (let r = 0; r < 4; r++){
+    const rk = SB[((k >>> 4) + r * 5) & 15] ^ SB[((k & 15) + r * 7 + 3) & 15];
+    const f  = SB[(R ^ rk ^ (r * 3)) & 15];
+    const nL = R, nR = (L ^ f) & 15;
+    L = nL; R = nR;
+  }
+  return ((L << 4) | R) & 255;
+}
+/* 字节流折叠：H_k(x1..xr) = F_k( ... F_k(F_k(x1) ^ x2) ... ^ xr ) */
+function H(k, arr){ let t = 0; for (const b of arr) t = F(k, t ^ (b & 255)); return t; }
+function Hstr(k, str){ return H(k, Array.from(new TextEncoder().encode(String(str)))); }
+const hx = n => (n & 255).toString(16).toUpperCase().padStart(2, '0');
+const rnd = n => Math.floor(Math.random() * n);
+const rnd8 = () => rnd(256);
+function parseHexByte(s){
+  s = String(s == null ? '' : s).trim().replace(/^0x/i, '');
+  if (!/^[0-9a-fA-F]{1,2}$/.test(s)) return null;
+  return parseInt(s, 16);
+}
+function bitsOf(n){ const a = []; for (let b = 7; b >= 0; b--) a.push((n >> b) & 1); return a; }
+function popcnt8(x){ let c = 0; for (let b = 0; b < 8; b++) c += (x >> b) & 1; return c; }
+function byteHTML(v, label, cls){
+  return '<span class="byte ' + (cls || '') + '">' + hx(v) + (label ? '<small>' + label + '</small>' : '') + '</span>';
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ================= 阅读进度、目录高亮、移动端抽屉 ================= */
+(function(){
+  const ids = ['intro','s911','s912','s921','s922','s923','s931','s932','s940','s941','s942','quiz'];
+  const links = $$('#nav a.nav-link');
+  const map = {}; links.forEach(a => { map[a.getAttribute('href').slice(1)] = a; });
+  const fill = $('#readbar-fill'), sbf = $('#sb-fill'), pct = $('#sb-pct');
+  let ticking = false;
+  function onScroll(){
+    ticking = false;
+    const st = window.scrollY || document.documentElement.scrollTop || 0;
+    const dh = document.documentElement.scrollHeight - window.innerHeight;
+    const p = dh > 0 ? Math.min(1, Math.max(0, st / dh)) : 0;
+    fill.style.width = (p * 100).toFixed(1) + '%';
+    sbf.style.width = (p * 100).toFixed(1) + '%';
+    pct.textContent = '阅读进度 ' + Math.round(p * 100) + '%';
+    let active = ids[0];
+    for (const id of ids){
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top - 140 <= 0) active = id;
+    }
+    if (dh > 0 && st >= dh - 4) active = 'quiz';
+    links.forEach(a => a.classList.toggle('active', a === map[active]));
+  }
+  window.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  const btn = $('#menu-btn'), scrim = $('#scrim');
+  btn.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  scrim.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  links.forEach(a => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+})();
+
+/* ================= LAB 9-1 密文位翻转工作台 ================= */
+(function(){
+  if (!$('#lab1')) return;
+  const plain = [0x41, 0x64, 0x00];          // 'A' | 金额 100 | 加急 否
+  let k = [0x9E, 0x3B, 0x77];
+  let delta = [0, 0, 0];
+  const caps = ['字节 0 · 收款人', '字节 1 · 金额', '字节 2 · 加急标志'];
+  function render(){
+    const c  = plain.map((p, i) => p ^ k[i]);
+    const cp = plain.map((p, i) => p ^ k[i] ^ delta[i]);
+    const pp = plain.map((p, i) => p ^ delta[i]);
+    $('#l1-plain').innerHTML =
+      byteHTML(plain[0], "'A' · 收款人", 'b1') +
+      byteHTML(plain[1], '¥100 · 金额', 'b2') +
+      byteHTML(plain[2], '否 · 加急', 'b3');
+    $('#l1-key').innerHTML = k.map(x => byteHTML(x, '')).join('');
+    let html = '';
+    for (let i = 0; i < 3; i++){
+      html += '<div class="l1-group"><div class="gcap"><span>' + caps[i] + '</span><span class="ghex">c′=' + hx(cp[i]) + '</span></div><div class="gbits">';
+      for (let b = 7; b >= 0; b--){
+        const bit = (cp[i] >> b) & 1;
+        const flipped = (delta[i] >> b) & 1;
+        html += '<button type="button" class="bit ' + (flipped ? 'flip' : '') + '" data-i="' + i + '" data-b="' + b + '" title="原密文此位为 ' + ((c[i] >> b) & 1) + (flipped ? '，已被 Eve 翻转' : '') + '">' + bit + '</button>';
+      }
+      html += '</div><div class="gcap"><span>原 c = ' + hx(c[i]) + '</span><span>Δ = ' + hx(delta[i]) + '</span></div></div>';
+    }
+    $('#l1-bits').innerHTML = html;
+
+    $('#l1-eve-c').textContent = c.map(hx).join(' ');
+    $('#l1-eve-d').textContent = delta.map(hx).join(' ');
+    $('#l1-evecp').textContent = cp.map(hx).join(' ');
+    const dcount = delta.reduce((a, x) => a + popcnt8(x), 0);
+    $('#l1-eve-text').innerHTML = dcount === 0
+      ? 'Eve 还没有改动密文。她看到的只是一串 3 字节的乱码，完全不知道明文是什么。'
+      : 'Eve 不知道 k，也不知道 m，但她清楚自己翻转了哪 ' + dcount + ' 个密文位 —— 所以 Bob 解出的明文，恰好就在这 ' + dcount + ' 个位置上与原明文不同。';
+
+    const pay = pp[0], amt = pp[1], fl = pp[2];
+    const payeeOK = pay >= 0x41 && pay <= 0x5A;
+    const payEl = $('#l1-b-payee');
+    payEl.textContent = payeeOK ? "'" + String.fromCharCode(pay) + "'（ASCII 0x" + hx(pay) + "）" : '非法字节 0x' + hx(pay);
+    payEl.style.color = payeeOK ? '' : '#a8646e';
+    $('#l1-b-amount').textContent = '¥' + amt;
+    const fEl = $('#l1-b-flag');
+    if (fl === 0){ fEl.textContent = '否'; fEl.className = 'l1-flag no'; }
+    else if (fl === 1){ fEl.textContent = '是'; fEl.className = 'l1-flag yes'; }
+    else { fEl.textContent = '非法字节 0x' + hx(fl); fEl.className = 'l1-flag bad'; }
+
+    const fmtOK = payeeOK && (fl === 0 || fl === 1);
+    const v = $('#l1-verdict');
+    if (dcount === 0){
+      v.className = 'verdict';
+      v.innerHTML = '<span class="vtitle">当前没有篡改</span>点上面的「伪造」按钮（或直接点密文里的 0 / 1），扮演 Eve 改一改密文。';
+    } else if (fmtOK){
+      const ch = [];
+      if (pp[0] !== plain[0]) ch.push("收款人 'A' → '" + String.fromCharCode(pay) + "'");
+      if (pp[1] !== plain[1]) ch.push('金额 ¥100 → ¥' + amt);
+      if (pp[2] !== plain[2]) ch.push('加急 否 → ' + (fl === 1 ? '是' : '否'));
+      v.className = 'verdict warn';
+      v.innerHTML = '<span class="vtitle">格式检查通过 —— 但消息已被篡改！</span>Bob 看到：' + (ch.join('，') || '内容未变') + '。字段全都“合法”，Bob 毫无察觉。<br>这就是“解密后看看格式是否正常”挡不住攻击的原因。';
+    } else {
+      v.className = 'verdict bad';
+      const why = [];
+      if (!payeeOK) why.push('收款人变成 0x' + hx(pay) + '，不是合法字母');
+      if (!(fl === 0 || fl === 1)) why.push('加急标志变成 0x' + hx(fl) + '，超出 0x00 / 0x01');
+      v.innerHTML = '<span class="vtitle">格式检查失败：' + why.join('；') + '</span>这次 Bob 碰巧能发现，是因为你翻到了“不能翻的位”。但认证不能靠运气 —— 只要存在仍然合法的修改（金额、加急位），格式检查就形同虚设。';
+    }
+  }
+  $('#l1-bits').addEventListener('click', e => {
+    const btn = e.target.closest('.bit'); if (!btn) return;
+    delta[+btn.dataset.i] ^= (1 << (+btn.dataset.b));
+    render();
+  });
+  $$('[data-l1]').forEach(btn => btn.addEventListener('click', () => {
+    const act = btn.dataset.l1;
+    if (act === 'amount'){ delta = [0, 0, 0]; delta[1] = 0x64 ^ 0xA4; }      // 100 -> 164
+    else if (act === 'flag'){ delta = [0, 0, 0]; delta[2] = 0x01; }
+    else if (act === 'payee'){ delta = [0, 0, 0]; delta[0] = 0x41 ^ 0x43; } // 'A' -> 'C'
+    else if (act === 'rand'){ delta = [0, 0, 0]; for (let n = 0; n < 3; n++) delta[rnd(3)] ^= (1 << rnd(8)); }
+    else if (act === 'clear'){ delta = [0, 0, 0]; }
+    else if (act === 'key'){ k = [rnd8(), rnd8(), rnd8()]; delta = [0, 0, 0]; }
+    render();
+  }));
+  render();
+})();
+
+/* ================= LAB 9-2 寄一封带标签的信 ================= */
+(function(){
+  if (!$('#lab2')) return;
+  const key = rnd8();
+  $('#l2-key').textContent = '0x' + hx(key) + '（Alice 与 Bob 共享）';
+  let packet = null, recv = null, eveT = 0;
+  function pktHTML(m, t){
+    return '<span class="pill">m</span><span class="msg">' + esc(m) + '</span><span class="pill a">t</span><span class="hx">' + hx(t) + '</span>';
+  }
+  function renderEveBits(){
+    $('#l2-eve-bits').innerHTML = bitsOf(eveT).map((b, idx) =>
+      '<button type="button" class="bit ' + (b ? 'on' : '') + '" data-pos="' + (7 - idx) + '" title="标签第 ' + (7 - idx) + ' 位">' + b + '</button>'
+    ).join('');
+  }
+  $('#l2-send').addEventListener('click', () => {
+    const m = ($('#l2-msg').value || '').trim() || '（空消息）';
+    const t = Hstr(key, m);
+    packet = { m: m, t: t };
+    $('#l2-pkt-a').innerHTML = pktHTML(m, t);
+    $('#l2-eve').classList.remove('disabled');
+    $('#l2-eve-msg').value = m;
+    eveT = t; renderEveBits();
+    $('#l2-bob').classList.add('disabled');
+    $('#l2-pkt-b').innerHTML = '<span class="muted small">等待接收</span>';
+    $('#l2-verify').disabled = true;
+    const v = $('#l2-verdict'); v.className = 'verdict';
+    v.innerHTML = 'Eve 已截获包裹。先点「② 转发给 Bob」；想捣乱就先改消息或翻标签位。';
+  });
+  $('#l2-eve-bits').addEventListener('click', e => {
+    const btn = e.target.closest('.bit'); if (!btn || !packet) return;
+    eveT ^= (1 << (+btn.dataset.pos)); renderEveBits();
+  });
+  $('#l2-flip-tag').addEventListener('click', () => { if (!packet) return; eveT ^= 0x01; renderEveBits(); });
+  $('#l2-tamper-msg').addEventListener('click', () => {
+    if (!packet) return;
+    const inp = $('#l2-eve-msg'); let s = inp.value;
+    if (s.includes('100')) s = s.replace('100', '900');
+    else if (s.endsWith('!')) s = s.slice(0, -1);
+    else s = s + '!';
+    inp.value = s;
+  });
+  $('#l2-forward').addEventListener('click', () => {
+    if (!packet) return;
+    const m = $('#l2-eve-msg').value;
+    recv = { m: m, t: eveT };
+    $('#l2-bob').classList.remove('disabled');
+    $('#l2-pkt-b').innerHTML = pktHTML(m, eveT);
+    $('#l2-verify').disabled = false;
+    const v = $('#l2-verdict'); v.className = 'verdict';
+    v.innerHTML = 'Bob 收到了包裹。点「③ 重新计算并验证」。';
+  });
+  $('#l2-verify').addEventListener('click', () => {
+    if (!recv || !packet) return;
+    const t2 = Hstr(key, recv.m);
+    const ok = (t2 === recv.t);
+    const modMsg = recv.m !== packet.m, modTag = recv.t !== packet.t;
+    const v = $('#l2-verdict');
+    if (ok){
+      v.className = 'verdict ok';
+      v.innerHTML = '<span class="vtitle">验证通过 ✓ 接受消息</span>Bob 重算：H<sub>k</sub>(“' + esc(recv.m) + '”) = <span class="hx">' + hx(t2) + '</span>，与收到的标签 <span class="hx">' + hx(recv.t) + '</span> 一致。' + (modMsg || modTag ? '' : '消息在信道中未被改动。');
+    } else {
+      v.className = 'verdict bad';
+      v.innerHTML = '<span class="vtitle">验证失败 ✗ 拒绝消息</span>Bob 重算：H<sub>k</sub>(“' + esc(recv.m) + '”) = <span class="hx">' + hx(t2) + '</span>，但收到的标签是 <span class="hx">' + hx(recv.t) + '</span>，不相等。' + (modMsg ? 'Eve 改了消息，却算不出新消息对应的标签；' : '') + (modTag ? 'Eve 改了标签，却改不出能让重算对上的值；' : '') + 'Bob 直接丢弃。';
+    }
+  });
+})();
+
+/* ================= LAB 9-3 伪造游戏 ================= */
+(function(){
+  if (!$('#lab3')) return;
+  let key = rnd8(), mode = 'forge', scheme = 'canon', Q = [];
+  const hints = {
+    'forge|canon': '普通实验 + 规范 MAC：给一条新消息猜个标签（或点穷举）；改旧消息的标签一定通不过验证。',
+    'sforge|canon': '强实验 + 规范 MAC：每条消息只有一个有效标签，旧消息变不出新对，只能攻新消息。',
+    'forge|redundant': '普通实验 + 冗余位：验证忽略冗余位，但赢仍要求 m* 是新消息，旧消息改冗余位不算。',
+    'sforge|redundant': '强实验 + 冗余位：先查一条消息得 (t, 0)，再把 m* 填成同一条、冗余位改成 1 提交试试。'
+  };
+  function renderHint(){ $('#g-hint').textContent = '提示：' + hints[mode + '|' + scheme]; }
+  function renderTable(){
+    const tb = $('#g-qbody');
+    if (Q.length === 0){
+      tb.innerHTML = '<tr><td colspan="3" class="muted small">查询记录 Q 为空。先索取几个合法标签吧。</td></tr>';
+    } else {
+      tb.innerHTML = Q.map((q, i) =>
+        '<tr><td>' + (i + 1) + '</td><td class="hx">0x' + hx(q.m) + '</td><td class="hx">' +
+        (scheme === 'canon' ? '0x' + hx(q.t) : '0x' + hx(q.t) + ' · 冗余位 ' + q.b) + '</td></tr>'
+      ).join('');
+    }
+  }
+  function renderFb(){ $('#g-fb-wrap').style.display = scheme === 'redundant' ? 'inline-flex' : 'none'; }
+  function setResult(cls, title, body){
+    const el = $('#g-result'); el.className = 'verdict ' + (cls || '');
+    el.innerHTML = '<span class="vtitle">' + title + '</span>' + body;
+  }
+  function submit(m, t, b){
+    const ok = (F(key, m) === t);            // 两种方案验证时都只比较标签字节（冗余位被忽略）
+    const inQmsg  = Q.some(q => q.m === m);
+    const inQpair = scheme === 'canon' ? Q.some(q => q.m === m && q.t === t) : Q.some(q => q.m === m && q.t === t && q.b === b);
+    const shown = scheme === 'canon' ? '(0x' + hx(m) + ', 0x' + hx(t) + ')' : '(0x' + hx(m) + ', 0x' + hx(t) + ' · 冗余位 ' + b + ')';
+    if (!ok){
+      setResult('bad', '实验输出 0 ✗ —— 验证没通过',
+        'Vrfy<sub>k</sub>(0x' + hx(m) + ', ' + (scheme === 'canon' ? '0x' + hx(t) : '0x' + hx(t) + ' · 冗余位 ' + b) + ') = 0：收到的标签与重算结果不一致。' +
+        (mode === 'forge' && inQmsg ? '（而且 m* 已经查询过，本来也不满足“新消息”。）' : ''));
+      return;
+    }
+    const isNew = (mode === 'forge') ? !inQmsg : !inQpair;
+    if (isNew){
+      setResult('ok', '伪造成功！实验输出 1 ✓',
+        mode === 'forge'
+          ? 'Vrfy<sub>k</sub> = 1，且 m* = 0x' + hx(m) + ' ∉ Q —— 这是一条从未查询过的新消息。' + (scheme === 'redundant' ? '（冗余位被验证忽略，但标签字节是对的。）' : '')
+          : 'Vrfy<sub>k</sub> = 1，且 ' + shown + ' ∉ Q —— 这是一个从未出现过的有效消息—标签对。' + (scheme === 'redundant' ? '冗余位从 0 变成了 1：验证忽略它，但它在“对”的意义上是全新的。' : ''));
+    } else {
+      setResult('warn', '实验输出 0 ✗ —— 标签有效，但不是“新”的',
+        mode === 'forge'
+          ? 'Vrfy<sub>k</sub> = 1，但 m* = 0x' + hx(m) + ' ∈ Q：这条消息你已经查询过了，普通实验不认为它是伪造。'
+          : 'Vrfy<sub>k</sub> = 1，但 ' + shown + ' 已经出现在 Q 里：这个对不是新的，强实验不认为它是伪造。' + (scheme === 'redundant' && b === 0 ? '试试把冗余位改成 1。' : ''));
+    }
+  }
+  $('#g-qrand').addEventListener('click', () => { $('#g-qm').value = hx(rnd8()); });
+  $('#g-query').addEventListener('click', () => {
+    const v = parseHexByte($('#g-qm').value), inp = $('#g-qm');
+    if (v === null){ inp.classList.add('bad'); $('#g-qinfo').textContent = '请输入 1–2 位十六进制数（00–FF）。'; return; }
+    inp.classList.remove('bad');
+    const t = F(key, v);
+    Q.push({ m: v, t: t, b: 0 });
+    renderTable();
+    $('#g-qinfo').textContent = '挑战者用保密的 k 计算并返回标签，同时把 m 记入 Q（当前 |Q| = ' + Q.length + '）。';
+  });
+  $('#g-submit').addEventListener('click', () => {
+    const fm = parseHexByte($('#g-fm').value), ft = parseHexByte($('#g-ft').value);
+    if (fm === null || ft === null){ setResult('bad', '输入无效', 'm* 和 t* 请填 1–2 位十六进制数（00–FF）。'); return; }
+    submit(fm, ft, scheme === 'redundant' ? (+$('#g-fb').value) : 0);
+  });
+  $('#g-guess').addEventListener('click', () => {
+    const fm = parseHexByte($('#g-fm').value);
+    if (fm === null){ setResult('bad', '输入无效', '请先在 m* 里填一个 1–2 位的十六进制数。'); return; }
+    const t = rnd8(); $('#g-ft').value = hx(t);
+    const b = scheme === 'redundant' ? rnd(2) : 0;
+    if (scheme === 'redundant') $('#g-fb').value = String(b);
+    submit(fm, t, b);
+  });
+  $('#g-brute').addEventListener('click', () => {
+    const fm = parseHexByte($('#g-fm').value);
+    if (fm === null){ setResult('bad', '输入无效', '请先在 m* 里填一个 1–2 位的十六进制数。'); return; }
+    const b = scheme === 'redundant' ? 1 : 0;
+    if (scheme === 'redundant') $('#g-fb').value = '1';
+    const target = F(key, fm);           // 从 0x00 逐个试，最多 256 次必然命中
+    $('#g-ft').value = hx(target);
+    submit(fm, target, b);
+    $('#g-result').innerHTML += '<br><span class="small muted">穷举过程：从 0x00 依次试到 0x' + hx(target) + '，第 ' + (target + 1) + ' 次命中。教学缩影的 8 位标签最多 256 次；真实 128 位标签平均要试约 2<sup>127</sup> ≈ 1.7×10<sup>38</sup> 次。</span>';
+  });
+  $('#g-mode').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    $$('#g-mode button').forEach(b => b.classList.toggle('on', b === btn));
+    mode = btn.dataset.v; renderHint();
+  });
+  $('#g-scheme').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn || btn.dataset.v === scheme) return;
+    $$('#g-scheme button').forEach(b => b.classList.toggle('on', b === btn));
+    scheme = btn.dataset.v; key = rnd8(); Q = [];
+    renderTable(); renderFb(); renderHint(); $('#g-qinfo').textContent = '';
+    setResult('', '已切换方案（换了一把新密钥，查询记录已清空）',
+      '现在的方案是 ' + (scheme === 'canon' ? 'Π：规范 MAC（标签 = F_k(m)，验证重新计算并比较）' : 'Π′：冗余位变体（标签 = (F_k(m), 0)，验证忽略最后一位）') + '。');
+  });
+  $('#g-qm').addEventListener('keydown', e => { if (e.key === 'Enter') $('#g-query').click(); });
+  renderHint(); renderTable(); renderFb();
+})();
+
+/* ================= LAB 9-4 重放实验室 ================= */
+(function(){
+  if (!$('#lab4')) return;
+  const key = rnd8(), CONTENT = '向 A 转账 ¥100';
+  let seqCheck = true, bind = true;
+  let accepted = [], execCount = 0, captured = null;
+  function log(cls, title, detail){
+    const box = $('#l4-log');
+    if (!box.dataset.init){ box.innerHTML = ''; box.dataset.init = '1'; }
+    const st = cls === 'ok' ? '✓' : (cls === 'bad' ? '✗' : (cls === 'warn' ? '!' : 'i'));
+    const div = document.createElement('div');
+    div.className = 'l4-item ' + cls;
+    div.innerHTML = '<span class="st">' + st + '</span><div><b>' + title + '</b><br>' + detail + '</div>';
+    box.prepend(div);
+  }
+  function updateUI(){
+    $('#l4-exec').textContent = execCount;
+    $('#l4-loss').textContent = '¥' + Math.max(0, execCount - 1) * 100;
+    $('#l4-accepted').textContent = accepted.length ? accepted.slice().sort((a, b) => a - b).map(s => 'seq ' + s).join(', ') : '∅';
+    $('#l4-rule').innerHTML = '标签覆盖：' + (bind ? '<b>context ‖ seq ‖ m</b>（seq 被签进标签）' : '<b>仅 m</b>（seq 明文放在标签旁边）') +
+      '；接收端新鲜性检查：<b>' + (seqCheck ? '开启' : '关闭') + '</b>。';
+  }
+  function receive(seqField, t, isOld){
+    const signed = bind ? (seqField + '|' + CONTENT) : CONTENT;
+    const expect = Hstr(key, signed);
+    if (expect !== t){
+      log('bad', '拒绝：标签无效（seq=' + seqField + '）',
+        '收到 seq=' + seqField + ' “' + CONTENT + '”，标签 0x' + hx(t) + '。Bob 重算 H<sub>k</sub>(“' + (bind ? seqField + '|' + CONTENT : CONTENT) + '”) = 0x' + hx(expect) +
+        ' ≠ 0x' + hx(t) + '。' + (bind ? 'Eve 改了被标签覆盖的 seq，标签立刻对不上。' : '标签本身是对的（因为只认证 m），继续看新鲜性检查的结果。'));
+      return;
+    }
+    if (seqCheck && accepted.indexOf(seqField) >= 0){
+      log('warn', '重放被挡住：seq=' + seqField + ' 已执行过',
+        '标签验证通过 ✓（这是真的消息—标签对，<b>不是伪造</b>）。但 Bob 的新鲜性检查发现 seq=' + seqField + ' 已在已接受记录中 → 拒绝，不重复执行。');
+      return;
+    }
+    accepted.push(seqField); execCount++;
+    log('ok', '接受并执行：seq=' + seqField + '，' + CONTENT,
+      '标签验证通过 ✓（重算 0x' + hx(expect) + ' = 收到 0x' + hx(t) + '），' + (seqCheck ? 'seq 新鲜性检查通过' : '未开启新鲜性检查') + ' → Bob 执行转账。' +
+      (isOld ? ' 注意：Eve 并没有伪造任何标签，它被再次执行是因为接收端没挡住这次重放。' : ''));
+  }
+  $('#l4-send').addEventListener('click', () => {
+    const t = bind ? Hstr(key, '1|' + CONTENT) : Hstr(key, CONTENT);
+    captured = { seqField: 1, t: t };
+    log('info', 'Alice → Bob：发送 seq=1 的合法消息',
+      '标签 t = H<sub>k</sub>(“' + (bind ? '1|' + CONTENT : CONTENT) + '”) = 0x' + hx(t) + '。Eve 在信道中把它截获存了下来。');
+    receive(1, t, false);
+    updateUI();
+  });
+  $('#l4-replay').addEventListener('click', () => {
+    if (!captured){ log('info', '还没有可重放的旧消息', '先点「① Alice 发送」。'); return; }
+    log('info', 'Eve 原样重放截获的旧包裹', '发送完全相同的 (seq=1, ' + CONTENT + ', t=0x' + hx(captured.t) + ')。');
+    receive(captured.seqField, captured.t, true);
+    updateUI();
+  });
+  $('#l4-edit').addEventListener('click', () => {
+    if (!captured){ log('info', '还没有可篡改的旧消息', '先点「① Alice 发送」。'); return; }
+    log('info', 'Eve 把 seq 从 1 改成 2，保留旧标签',
+      '发送 (seq=2, ' + CONTENT + ', t=0x' + hx(captured.t) + ')' + (bind ? '' : '（在“只认证 m”的规则下，seq 不在标签覆盖范围内）') + '。');
+    receive(2, captured.t, true);
+    updateUI();
+  });
+  $('#l4-reset').addEventListener('click', () => {
+    accepted = []; execCount = 0; captured = null;
+    const box = $('#l4-log');
+    box.innerHTML = '<div class="l4-item info"><span class="st">i</span><div>已重置。点「① Alice 发送…」开始。</div></div>';
+    delete box.dataset.init;
+    updateUI();
+  });
+  $('#l4-seqcheck').addEventListener('change', e => {
+    seqCheck = e.target.checked; updateUI();
+    log('info', '切换：接收端新鲜性检查' + (seqCheck ? '开启' : '关闭'),
+      seqCheck ? 'Bob 会记录已接受的 seq 并拒绝重复。' : 'Bob 不再记录已接受的 seq —— 重放的旧消息会再次通过并被执行。');
+  });
+  $('#l4-bind').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    const v = btn.dataset.v === '1'; if (v === bind) return;
+    $$('#l4-bind button').forEach(b => b.classList.toggle('on', b === btn));
+    bind = v; accepted = []; execCount = 0; captured = null;
+    const box = $('#l4-log'); box.innerHTML = ''; box.dataset.init = '1';
+    log('info', '切换：标签覆盖范围（实验记录已清空）', bind
+      ? '现在 t = Mac<sub>k</sub>(context ‖ seq ‖ m)：seq 被绑定进标签，改 seq 会让标签失效。'
+      : '现在只认证 m，seq 明文放在标签旁边：改 seq 不会影响标签验证！先让 Alice 发送一条新消息试试。');
+    updateUI();
+  });
+  updateUI();
+})();
+
+/* ================= LAB 9-5 三种失败的长消息尝试 ================= */
+(function(){
+  if (!$('#lab5')) return;
+  const key = rnd8(); let active = 1;
+  const st = { 1: {}, 2: {}, 3: {} };
+  function chip(v, label, cls){ return '<div class="t5-block"><span class="idx">' + label + '</span><span class="byte ' + cls + '">' + hx(v) + '</span></div>'; }
+  function roll1(){ let a = rnd8(), b = rnd8(); if (a === b) b ^= 0x5A; st[1] = { a: a, b: b, queried: false, att: null }; }
+  function roll2(){ let m1 = rnd8(), m2 = rnd8(); if (m1 === m2) m2 ^= 0x3C; st[2] = { m1: m1, m2: m2, queried: false, att: null }; }
+  function roll3(){
+    let a = rnd8(), b = rnd8(), ap = rnd8(), bp = rnd8();
+    if (a === ap) ap ^= 0x11; if (b === bp) bp ^= 0x22;
+    st[3] = { a: a, b: b, ap: ap, bp: bp, queried: false, att: null };
+  }
+  function verdictFor(checks, isNew, newDesc){
+    const lines = checks.map(c => {
+      const ok = c.computed === c.claimed;
+      return '<div class="vline"><span class="' + (ok ? 'vok' : 'vno') + '">' + (ok ? '✓' : '✗') + '</span><span>' + c.blkLabel +
+        '：验证者重算 ' + c.formula + ' = <span class="hx">' + hx(c.computed) + '</span>，标签给出 <span class="hx">' + hx(c.claimed) + '</span> → ' + (ok ? '一致' : '不一致') + '</span></div>';
+    }).join('');
+    const allOK = checks.every(c => c.computed === c.claimed);
+    if (!allOK) return { cls: 'bad', title: '验证拒绝 ✗ —— 这次尝试失败', body: lines + '<div class="vline"><span class="vno">✗</span><span>验证者输出 0，消息被丢弃。</span></div>' };
+    if (!isNew) return { cls: 'warn', title: '验证通过，但不算伪造', body: lines + '<div class="vline"><span class="vno">!</span><span>' + newDesc + '</span></div>' };
+    return { cls: 'ok', title: '验证通过，伪造成功！实验输出 1 ✓', body: lines + '<div class="vline"><span class="vok">✓</span><span>' + newDesc + '</span></div>' };
+  }
+  function paintCands(renderFn, n, cands, vEl){
+    const s = st[n];
+    $('#t5-c' + n).innerHTML = '<p class="mini-h">② 选一种伪造，送去验证</p>' + cands.map((cd, i) =>
+      '<div class="t5-cand"><span class="c-desc">' + cd.desc + '</span><button class="btn amber sm" data-att="' + i + '">② 送去验证</button></div>'
+    ).join('');
+    renderFn._fns = cands.map(x => x.fn);
+    if (s.att !== null && renderFn._fns[s.att]){
+      const res = renderFn._fns[s.att]();
+      vEl.style.display = 'block';
+      vEl.innerHTML = '<div class="verdict ' + res.cls + '" style="margin-top:0"><span class="vtitle">' + res.title + '</span>' + res.body + '</div>';
+    } else {
+      vEl.style.display = 'none';
+    }
+  }
+  function render1(){
+    const s = st[1], q = $('#t5-q1'), v = $('#t5-v1');
+    const ta = F(key, s.a), tb = F(key, s.b);
+    if (!s.queried){
+      q.innerHTML = '<p class="mini-h">① 敌手查询一条两块消息</p><div class="t5-msgrow">' +
+        chip(s.a, '块 1 m₁', 'b1') + chip(s.b, '块 2 m₂', 'b2') + '<span class="t5-arrow">→</span><span class="muted small">标签 = ? ‖ ?</span>' +
+        '<button class="btn dark sm" data-q="1">① 查询标签</button></div>';
+      $('#t5-c1').innerHTML = ''; v.style.display = 'none'; return;
+    }
+    q.innerHTML = '<p class="mini-h">① 已查询：消息进入 Q，拿到逐块标签</p><div class="t5-msgrow">' +
+      chip(s.a, '块 1 m₁', 'b1') + chip(s.b, '块 2 m₂', 'b2') + '<span class="t5-arrow">→</span>' +
+      chip(ta, '标签 t₁ = Mac(m₁)', 'b3') + chip(tb, '标签 t₂ = Mac(m₂)', 'b3') + '<span class="pill t">已记录在 Q</span></div>';
+    const t1chk = (blk, tag, pos) => ({ blkLabel: '块 ' + pos + ' = 0x' + hx(blk), formula: 'Mac_k(0x' + hx(blk) + ')', computed: F(key, blk), claimed: tag });
+    const cands = [
+      { desc: '换序：<b>m₂ ‖ m₁</b>（<span class="hx">' + hx(s.b) + '‖' + hx(s.a) + '</span>），标签 (t₂, t₁)',
+        fn: () => verdictFor([t1chk(s.b, tb, 1), t1chk(s.a, ta, 2)], true, '伪造消息 m₂‖m₁ <b>不在 Q 中</b>（与查询过的 m₁‖m₂ 不同）→ 这是新消息，换序攻击成功。') },
+      { desc: '重复块：<b>m₁ ‖ m₁</b>（<span class="hx">' + hx(s.a) + '‖' + hx(s.a) + '</span>），标签 (t₁, t₁)',
+        fn: () => verdictFor([t1chk(s.a, ta, 1), t1chk(s.a, ta, 2)], true, '消息 m₁‖m₁ 从未查询过（因为 m₁ ≠ m₂）→ 也是新消息，伪造成功。逐块认证连“复制一块”都挡不住。') },
+      { desc: '原样重发：m₁ ‖ m₂，标签 (t₁, t₂)',
+        fn: () => verdictFor([t1chk(s.a, ta, 1), t1chk(s.b, tb, 2)], false, '消息 m₁‖m₂ 已经查询过（在 Q 中）→ 验证虽然通过，但这只是重放旧消息，不算伪造。') }
+    ];
+    paintCands(render1, 1, cands, v);
+  }
+  function render2(){
+    const s = st[2], q = $('#t5-q2'), v = $('#t5-v2');
+    const t1 = H(key, [1, s.m1]), t2 = H(key, [2, s.m2]);
+    if (!s.queried){
+      q.innerHTML = '<p class="mini-h">① 敌手查询一条两块消息</p><div class="t5-msgrow">' +
+        chip(s.m1, '块 1 m₁ · 位置 1', 'b1') + chip(s.m2, '块 2 m₂ · 位置 2', 'b2') + '<span class="t5-arrow">→</span><span class="muted small">标签 = ? ‖ ?</span>' +
+        '<button class="btn dark sm" data-q="1">① 查询标签</button></div>';
+      $('#t5-c2').innerHTML = ''; v.style.display = 'none'; return;
+    }
+    q.innerHTML = '<p class="mini-h">① 已查询：每块标签都绑定了位置 i</p><div class="t5-msgrow">' +
+      chip(s.m1, '块 1 m₁ · 位置 1', 'b1') + chip(t1, 't₁ = Mac(1‖m₁)', 'b3') +
+      chip(s.m2, '块 2 m₂ · 位置 2', 'b2') + chip(t2, 't₂ = Mac(2‖m₂)', 'b3') +
+      '<span class="pill t">已记录在 Q</span></div>';
+    const cands = [
+      { desc: '截断：单块 <b>m₁</b>（<span class="hx">' + hx(s.m1) + '</span>），标签 t₁',
+        fn: () => verdictFor([{ blkLabel: '块 1 = m₁ = 0x' + hx(s.m1), formula: 'Mac_k(enc(1) ‖ m₁) = H_k(0x01‖0x' + hx(s.m1) + ')', computed: H(key, [1, s.m1]), claimed: t1 }],
+          true, '单块消息 m₁ 从未查询过（Query 里是两块消息）→ 截断攻击成功：方案没有绑定总长度。') },
+      { desc: '把 m₂ 当首块：单块 <b>m₂</b>（<span class="hx">' + hx(s.m2) + '</span>），标签 t₂',
+        fn: () => {
+          const comp = H(key, [1, s.m2]);
+          return verdictFor([{ blkLabel: '块 1 = m₂ = 0x' + hx(s.m2), formula: 'Mac_k(enc(1) ‖ m₂) = H_k(0x01‖0x' + hx(s.m2) + ')', computed: comp, claimed: t2 }],
+            true, comp === t2 ? '（8 位缩影里 1/256 的索引碰撞恰好发生了）' : '虽然截断出了新消息，但位置标签对不上：t₂ 属于位置 2，不是位置 1 → 索引挡住了这种挪动。');
+        } },
+      { desc: '原样重发：m₁ ‖ m₂，标签 (t₁, t₂)',
+        fn: () => verdictFor([
+          { blkLabel: '块 1 = m₁（位置 1）', formula: 'H_k(0x01‖0x' + hx(s.m1) + ')', computed: H(key, [1, s.m1]), claimed: t1 },
+          { blkLabel: '块 2 = m₂（位置 2）', formula: 'H_k(0x02‖0x' + hx(s.m2) + ')', computed: H(key, [2, s.m2]), claimed: t2 }
+        ], false, '消息 m₁‖m₂ 已经查询过 → 只是重放，不算伪造。') }
+    ];
+    paintCands(render2, 2, cands, v);
+  }
+  function render3(){
+    const s = st[3], q = $('#t5-q3'), v = $('#t5-v3');
+    const t1 = H(key, [2, 1, s.a]), t2 = H(key, [2, 2, s.b]), t1p = H(key, [2, 1, s.ap]), t2p = H(key, [2, 2, s.bp]);
+    if (!s.queried){
+      q.innerHTML = '<p class="mini-h">① 敌手查询两条两块消息（总块数都是 d = 2）</p>' +
+        '<div class="t5-msgrow" style="margin-bottom:8px">' + chip(s.a, 'a · 位置 1', 'b1') + chip(s.b, 'b · 位置 2', 'b2') + '<span class="t5-arrow">→</span><span class="muted small">(t₁, t₂) = ?</span></div>' +
+        '<div class="t5-msgrow">' + chip(s.ap, "a′ · 位置 1", 'b3') + chip(s.bp, "b′ · 位置 2", 'b4') + '<span class="t5-arrow">→</span><span class="muted small">(t₁′, t₂′) = ?</span>' +
+        '<button class="btn dark sm" data-q="1">① 查询标签</button></div>';
+      $('#t5-c3').innerHTML = ''; v.style.display = 'none'; return;
+    }
+    q.innerHTML = '<p class="mini-h">① 已查询：两条消息的 d、位置都相同，只是内容不同</p>' +
+      '<div class="t5-msgrow" style="margin-bottom:8px">' + chip(s.a, 'a · 位置 1', 'b1') + chip(s.b, 'b · 位置 2', 'b2') + '<span class="t5-arrow">→</span>' +
+      chip(t1, 't₁ = Mac(2‖1‖a)', 'b1') + chip(t2, 't₂ = Mac(2‖2‖b)', 'b2') + '</div>' +
+      '<div class="t5-msgrow">' + chip(s.ap, "a′ · 位置 1", 'b3') + chip(s.bp, "b′ · 位置 2", 'b4') + '<span class="t5-arrow">→</span>' +
+      chip(t1p, "t₁′ = Mac(2‖1‖a′)", 'b3') + chip(t2p, "t₂′ = Mac(2‖2‖b′)", 'b4') + '<span class="pill t">都已记录在 Q</span></div>';
+    const mk = (b1, tag1, b2, tag2) => ([
+      { blkLabel: '块 1 = 0x' + hx(b1) + '（位置 1，d=2）', formula: 'Mac_k(2‖1‖0x' + hx(b1) + ')', computed: H(key, [2, 1, b1]), claimed: tag1 },
+      { blkLabel: '块 2 = 0x' + hx(b2) + '（位置 2，d=2）', formula: 'Mac_k(2‖2‖0x' + hx(b2) + ')', computed: H(key, [2, 2, b2]), claimed: tag2 }
+    ]);
+    const cands = [
+      { desc: '混搭：<b>a ‖ b′</b>（<span class="hx">' + hx(s.a) + '‖' + hx(s.bp) + '</span>），标签 (t₁, t₂′)',
+        fn: () => verdictFor(mk(s.a, t1, s.bp, t2p), true, '消息 a‖b′ 从未被查询（两条原消息分别是 a‖b 与 a′‖b′）→ 混搭攻击成功。每块标签只认“总长度 + 位置 + 内容”，却不认“属于哪一次消息实例”。') },
+      { desc: '错配标签：<b>a′ ‖ b</b>（<span class="hx">' + hx(s.ap) + '‖' + hx(s.b) + '</span>），标签 (t₁, t₂′)',
+        fn: () => verdictFor(mk(s.ap, t1, s.b, t2p), true, '标签与块内容不对应：t₁ 属于 a 而不是 a′，t₂′ 属于 b′ 而不是 b。说明“换内容”时必须同时换对标签。') },
+      { desc: '原样重发：a ‖ b，标签 (t₁, t₂)',
+        fn: () => verdictFor(mk(s.a, t1, s.b, t2), false, '消息 a‖b 已经查询过 → 只是重放，不算伪造。') }
+    ];
+    paintCands(render3, 3, cands, v);
+  }
+  $('#t5-pane-1').addEventListener('click', e => {
+    if (e.target.closest('[data-q]')){ st[1].queried = true; st[1].att = null; render1(); return; }
+    const ab = e.target.closest('[data-att]'); if (ab){ st[1].att = +ab.dataset.att; render1(); }
+  });
+  $('#t5-pane-2').addEventListener('click', e => {
+    if (e.target.closest('[data-q]')){ st[2].queried = true; st[2].att = null; render2(); return; }
+    const ab = e.target.closest('[data-att]'); if (ab){ st[2].att = +ab.dataset.att; render2(); }
+  });
+  $('#t5-pane-3').addEventListener('click', e => {
+    if (e.target.closest('[data-q]')){ st[3].queried = true; st[3].att = null; render3(); return; }
+    const ab = e.target.closest('[data-att]'); if (ab){ st[3].att = +ab.dataset.att; render3(); }
+  });
+  $('#t5-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    active = +btn.dataset.t;
+    $$('#t5-tabs button').forEach(b => b.classList.toggle('on', b === btn));
+    [1, 2, 3].forEach(n => $('#t5-pane-' + n).classList.toggle('show', n === active));
+  });
+  $('#t5-reroll').addEventListener('click', () => {
+    if (active === 1){ roll1(); render1(); }
+    else if (active === 2){ roll2(); render2(); }
+    else { roll3(); render3(); }
+  });
+  roll1(); roll2(); roll3(); render1(); render2(); render3();
+})();
+
+/* ================= LAB 9-6 CBC-MAC 链式演示器 ================= */
+(function(){
+  if (!$('#lab6')) return;
+  let key = 0x6B;
+  let blocks = [0x3A, 0xC1, 0x07];
+  const orig = { key: 0x6B, blocks: [0x3A, 0xC1, 0x07] };
+  let origTag = 0;
+  let reveal = 0;
+  let iv = rnd8();
+  function tagOf(k, bs){ let t = 0; for (const m of bs) t = F(k, t ^ m); return t; }
+  function encOf(k, bs, start){ let s = start; return bs.map(m => { s = F(k, s ^ m); return s; }); }
+  origTag = tagOf(orig.key, orig.blocks);
+  function renderBlocks(){
+    $('#c6-blocks').innerHTML = blocks.map((v, i) =>
+      '<div class="c6-bcol"><span class="lbl">m' + (i + 1) + ' · 块 ' + (i + 1) + '</span>' +
+      '<input class="inp w2" data-bi="' + i + '" value="' + hx(v) + '" maxlength="2" aria-label="块 ' + (i + 1) + '">' +
+      (blocks.length > 1 ? '<button class="rm" data-rm="' + i + '" title="删除这一块">移除</button>' : '<span class="rm" style="visibility:hidden">移除</span>') +
+      '</div>'
+    ).join('');
+  }
+  function renderPipe(){
+    const states = [0];
+    for (const m of blocks) states.push(F(key, states[states.length - 1] ^ m));
+    let html = '<div class="c6-col"><span class="st-cap">初值（固定零）</span><div class="state s0">00<small>t₀ = 0⁸</small></div></div>';
+    for (let i = 0; i < blocks.length; i++){
+      const xin = states[i] ^ blocks[i], out = states[i + 1];
+      const isLast = i === blocks.length - 1;
+      const open = (i + 1) <= reveal;
+      html += '<div class="c6-arrows">→</div>';
+      if (!open){
+        html += '<div class="stage"><span class="s-no">第 ' + (i + 1) + ' 步</span><div class="s-hidden">? ? ?</div><span class="s-x">t' + i + ' ⊕ m' + (i + 1) + ' → F<sub>k</sub></span></div>';
+      } else {
+        html += '<div class="stage revealed ' + (isLast ? 'last' : '') + '"><span class="s-no">第 ' + (i + 1) + ' 步</span>' +
+          '<span class="s-op">t' + i + ' ⊕ m' + (i + 1) + ' = ' + hx(states[i]) + ' ⊕ ' + hx(blocks[i]) + '</span>' +
+          '<span class="s-x">= 0x' + hx(xin) + '，喂给 F<sub>k</sub></span>' +
+          '<span class="s-f">F<sub>k</sub>(0x' + hx(xin) + ') = 0x' + hx(out) + '</span></div>';
+      }
+      html += '<div class="c6-arrows">→</div>';
+      const cap = isLast ? '标签 t' + blocks.length : '状态 t' + (i + 1);
+      if (open){
+        html += '<div class="c6-col"><span class="st-cap">' + cap + '</span><div class="state ' + (isLast ? 'tag' : '') + '">' + hx(out) + (isLast ? '<small>← 唯一的标签</small>' : '') + '</div></div>';
+      } else {
+        html += '<div class="c6-col"><span class="st-cap">' + cap + '</span><div class="state s0">??</div></div>';
+      }
+    }
+    $('#c6-pipe').innerHTML = html;
+    const stepBtn = $('#c6-step');
+    stepBtn.disabled = reveal >= blocks.length;
+    stepBtn.textContent = reveal >= blocks.length ? '已全部展开 ✓' : '① 下一步：第 ' + (reveal + 1) + ' 步';
+  }
+  function renderCbcEnc(){
+    const cs = encOf(key, blocks, iv);
+    let html = '<div class="c6-col"><span class="st-cap">随机 IV（每次不同）</span><div class="state s0">' + hx(iv) + '</div></div>';
+    cs.forEach((c, i) => {
+      html += '<span class="farrow">→</span><div class="c6-col"><span class="st-cap">F<sub>k</sub>(前项 ⊕ m' + (i + 1) + ')</span><div class="state">' + hx(c) + '<small>密文块 c' + (i + 1) + ' · 输出</small></div></div>';
+    });
+    html += '<span class="pill a" style="align-self:center;margin-left:6px">全部 ' + cs.length + ' 个密文块都公开</span>';
+    $('#c6-cbcenc').innerHTML = html;
+  }
+  function renderVerdict(){
+    const tag = tagOf(key, blocks), v = $('#c6-verdict');
+    const same = (key === orig.key) && blocks.length === orig.blocks.length && blocks.every((b, i) => b === orig.blocks[i]);
+    if (same){
+      v.className = 'verdict ok';
+      v.innerHTML = '<span class="vtitle">Bob 用原标签验证：通过 ✓</span>消息与密钥都没有改动，当前标签 <span class="hx">0x' + hx(tag) + '</span>。改一改任意一块或密钥，再看 Bob 的反应。';
+    } else {
+      const d = popcnt8(tag ^ origTag);
+      v.className = 'verdict bad';
+      v.innerHTML = '<span class="vtitle">Bob 用原标签验证：拒绝 ✗</span>Bob 手里是原标签 <span class="hx">0x' + hx(origTag) + '</span>，对收到的消息重算得 <span class="hx">0x' + hx(tag) + '</span>，不相等（相差 ' + d + ' 位）。链式绑定：一处改动，最终标签就变。';
+    }
+  }
+  function renderAll(){ renderBlocks(); renderPipe(); renderCbcEnc(); renderVerdict(); }
+  function renderRest(){ renderPipe(); renderCbcEnc(); renderVerdict(); }
+  $('#c6-blocks').addEventListener('input', e => {
+    const inp = e.target.closest('input[data-bi]'); if (!inp) return;
+    const v = parseHexByte(inp.value);
+    if (v === null){ inp.classList.add('bad'); return; }
+    inp.classList.remove('bad');
+    blocks[+inp.dataset.bi] = v;
+    reveal = blocks.length; renderRest();
+  });
+  $('#c6-blocks').addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]'); if (!rm) return;
+    if (blocks.length <= 1) return;
+    blocks.splice(+rm.dataset.rm, 1);
+    reveal = blocks.length; renderAll();
+  });
+  $('#c6-key').addEventListener('input', e => {
+    const v = parseHexByte(e.target.value);
+    if (v === null){ e.target.classList.add('bad'); return; }
+    e.target.classList.remove('bad');
+    key = v; reveal = blocks.length; renderRest();
+  });
+  $('#c6-randkey').addEventListener('click', () => {
+    key = rnd8(); $('#c6-key').value = hx(key); $('#c6-key').classList.remove('bad');
+    reveal = blocks.length; renderRest();
+  });
+  $('#c6-add').addEventListener('click', () => {
+    if (blocks.length >= 5) return;
+    blocks.push(rnd8()); reveal = blocks.length; renderAll();
+  });
+  $('#c6-randdata').addEventListener('click', () => {
+    blocks = blocks.map(() => rnd8()); reveal = blocks.length; renderAll();
+  });
+  $('#c6-restore').addEventListener('click', () => {
+    key = orig.key; blocks = orig.blocks.slice(); $('#c6-key').value = hx(key); $('#c6-key').classList.remove('bad');
+    reveal = 0; renderAll();
+  });
+  $('#c6-step').addEventListener('click', () => { if (reveal < blocks.length){ reveal++; renderPipe(); renderVerdict(); } });
+  $('#c6-all').addEventListener('click', () => { reveal = blocks.length; renderPipe(); renderVerdict(); });
+  $('#c6-replay').addEventListener('click', () => { reveal = 0; renderPipe(); });
+  $('#c6-newiv').addEventListener('click', () => { iv = rnd8(); renderCbcEnc(); });
+  renderAll();
+})();
+
+/* ================= LAB 9-7 跨长度伪造 ================= */
+(function(){
+  if (!$('#lab7')) return;
+  const key = rnd8(); let a = 0x1A, t = null, forged = false;
+  function chainHTML(stage){
+    const m2 = t === null ? null : (a ^ t);
+    let html = '<div class="flow">';
+    html += '<div class="fnode">00<small>t₀</small></div><span class="farrow">→</span>';
+    html += '<div class="fnode op">⊕ a<small>0x' + hx(a) + '</small></div><span class="farrow">→</span>';
+    html += '<div class="fnode f"><span>F<sub>k</sub></span><small>输入 0x' + hx(a) + '</small></div><span class="farrow">→</span>';
+    if (stage >= 1) html += '<div class="fnode tag">t = ' + hx(t) + '<small>查询所得标签</small></div>';
+    else html += '<div class="fnode ghost">t = ?<small>等待查询</small></div>';
+    if (stage >= 2){
+      html += '<span class="farrow">→</span>';
+      html += '<div class="fnode op">⊕ m₂<small>0x' + hx(m2) + ' = a ⊕ t</small></div><span class="farrow">→</span>';
+      html += '<div class="fnode hot">t ⊕ m₂ = ' + hx(t ^ m2) + '<small>又变回 a！</small></div><span class="farrow">→</span>';
+      html += '<div class="fnode f"><span>F<sub>k</sub></span><small>输入 0x' + hx(t ^ m2) + '</small></div><span class="farrow">→</span>';
+      html += '<div class="fnode tag">t = ' + hx(F(key, t ^ m2)) + '<small>与查询标签相同 ✓</small></div>';
+      if (m2 !== null) html += '<span class="pill a" style="align-self:center;margin-left:6px">伪造消息 m* = ' + hx(a) + ' ‖ ' + hx(m2) + '</span>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function reset(){
+    a = parseHexByte($('#l7-a').value); if (a === null){ a = 0x1A; $('#l7-a').value = '1A'; }
+    $('#l7-a').classList.remove('bad');
+    t = null; forged = false;
+    $('#l7-forge').disabled = true;
+    $('#l7-chain').innerHTML = chainHTML(0);
+    const v = $('#l7-verdict'); v.className = 'verdict';
+    v.innerHTML = '<span class="vtitle">等待查询</span>先点「① 查询单块 a 的标签」。';
+  }
+  $('#l7-a').addEventListener('input', () => { const v = parseHexByte($('#l7-a').value); if (v !== null) reset(); else $('#l7-a').classList.add('bad'); });
+  $('#l7-rand').addEventListener('click', () => { $('#l7-a').value = hx(rnd8()); reset(); });
+  $('#l7-query').addEventListener('click', () => {
+    const v = parseHexByte($('#l7-a').value);
+    if (v === null){ $('#l7-a').classList.add('bad'); return; }
+    a = v; t = F(key, a); forged = false;
+    $('#l7-forge').disabled = false;
+    $('#l7-chain').innerHTML = chainHTML(1);
+    const box = $('#l7-verdict'); box.className = 'verdict';
+    box.innerHTML = '<span class="vtitle">① 查询结果</span>单块消息 a = 0x' + hx(a) + ' 的标签 t = F<sub>k</sub>(a) = <span class="hx">0x' + hx(t) + '</span>，消息 a 进入集合 Q。现在点“② 构造两块伪造并验证”。';
+  });
+  $('#l7-forge').addEventListener('click', () => {
+    if (t === null) return;
+    const m2 = a ^ t;
+    // 验证者不检查长度：对两块消息 a‖m2 重新起链
+    const s1 = F(key, 0 ^ a), s2 = F(key, s1 ^ m2);
+    forged = true;
+    $('#l7-chain').innerHTML = chainHTML(2);
+    const box = $('#l7-verdict'); box.className = 'verdict ok';
+    box.innerHTML = '<span class="vtitle">验证通过 ✓ 伪造成功，Mac-forge = 1</span>' +
+      'Eve 提交两块消息 m* = 0x' + hx(a) + ' ‖ 0x' + hx(m2) + '，标签仍是 0x' + hx(t) + '。<br>' +
+      '验证者重算：s₁ = F<sub>k</sub>(0 ⊕ ' + hx(a) + ') = ' + hx(s1) + '；s₂ = F<sub>k</sub>(' + hx(s1) + ' ⊕ ' + hx(m2) + ') = F<sub>k</sub>(' + hx(s1 ^ m2) + ') = ' + hx(s2) + '，与标签相等 ✓。<br>' +
+      '而 m* 有两块，与查询过的单块消息 0x' + hx(a) + ' 不同，m* ∉ Q。攻击没有破解 F，只利用了“允许跨长度复用同一链式结构”。';
+  });
+  reset();
+})();
+
+/* ================= LAB 9-8 初值随消息发送的变体 ================= */
+(function(){
+  if (!$('#lab8')) return;
+  const key = rnd8();
+  let v, m1, m2, t, delta = 1, att = false;
+  function tagFrom(start, bs){ let s = start; for (const m of bs) s = F(key, s ^ m); return s; }
+  function chipF(vv, cap, cls){ return '<div class="fnode ' + (cls || '') + '">0x' + hx(vv) + '<small>' + cap + '</small></div>'; }
+  function chainRow(vv, m1v, m2v, label, hot){
+    const step0 = vv ^ m1v, s1 = F(key, step0), s2 = F(key, s1 ^ m2v);
+    return '<p class="mini-h">' + label + '</p><div class="flow" style="margin-bottom:10px">' +
+      chipF(vv, '初值 v', '') + '<span class="farrow">→</span>' +
+      '<div class="fnode op">v ⊕ m₁<small>= 0x' + hx(step0) + '</small></div><span class="farrow">→</span>' +
+      '<div class="fnode f"><span>F<sub>k</sub></span><small>得状态 ' + hx(s1) + '</small></div><span class="farrow">→</span>' +
+      chipF(m2v, 'm₂', '') + '<span class="farrow">→</span>' +
+      '<div class="fnode op">⊕ 后再 F<sub>k</sub><small>' + hx(s1) + ' ⊕ ' + hx(m2v) + '</small></div><span class="farrow">→</span>' +
+      '<div class="fnode ' + (hot ? 'tag' : '') + '">' + hx(s2) + '<small>重算标签</small></div></div>';
+  }
+  function render(){
+    const vv = att ? (v ^ delta) : v, m1v = att ? (m1 ^ delta) : m1;
+    const rec = '<div class="bytecol"><span class="cap">' + (att ? 'v′ = v⊕Δ' : '初值 v') + '</span><span class="byte ' + (att ? 'new' : '') + '">' + hx(vv) + '</span></div>' +
+      '<div class="bytecol"><span class="cap">' + (att ? 'm₁′ = m₁⊕Δ' : '块 m₁') + '</span><span class="byte ' + (att ? 'new' : '') + '">' + hx(m1v) + '</span></div>' +
+      '<div class="bytecol"><span class="cap">块 m₂（不变）</span><span class="byte">' + hx(m2) + '</span></div>' +
+      '<div class="bytecol"><span class="cap">标签 t（不变）</span><span class="byte tag" style="background:linear-gradient(135deg,#cfa873,#c9a35c);border-color:#b0895a;color:#46361f">' + hx(t) + '</span></div>' +
+      (att ? '<span class="pill a" style="align-self:center">Δ = 0x' + hx(delta) + ' 同时翻在 v 和 m₁ 上</span>' : '');
+    $('#l8-rec').innerHTML = rec;
+    let html = '';
+    if (!att){
+      html = chainRow(v, m1, m2, '已知的有效记录：验证者用 v 起链计算');
+    } else {
+      html = chainRow(v, m1, m2, '原来的有效记录') +
+        chainRow(v ^ delta, m1 ^ delta, m2, 'Eve 提交的篡改记录：v′ ⊕ m₁′ = (' + hx(v) + '⊕Δ) ⊕ (' + hx(m1) + '⊕Δ) = ' + hx(v ^ m1) + ' = v ⊕ m₁', true) +
+        '<p class="small" style="margin:0;color:#3a5645">Δ 在异或中抵消：v′ ⊕ m₁′ 与原来完全相同，所以后面每一步状态、标签都一字不差。</p>';
+    }
+    $('#l8-chain').innerHTML = html;
+    const box = $('#l8-verdict');
+    if (!att){
+      box.className = 'verdict';
+      box.innerHTML = '<span class="vtitle">等待操作</span>选好 Δ 后点「① 构造 (v⊕Δ, m₁⊕Δ) 并验证」。';
+    } else {
+      box.className = 'verdict ok';
+      box.innerHTML = '<span class="vtitle">验证通过 ✓ 伪造成功</span>Eve 提交了全新的记录：初值 v′ = 0x' + hx(v ^ delta) + '，首块 m₁′ = 0x' + hx(m1 ^ delta) + '，m₂、标签 t 不变。验证者用收到的 v′ 起链：第一步 v′ ⊕ m₁′ = 0x' + hx(v ^ m1) + '，和原来一模一样 → 重算标签仍是 0x' + hx(t) + ' → 接受。<br>所以基本 CBC-MAC 必须用<b>固定零初值</b>，初值不能由敌手可控。';
+    }
+  }
+  function newRec(){
+    v = rnd8(); m1 = rnd8(); m2 = rnd8(); t = tagFrom(v, [m1, m2]); att = false; render();
+  }
+  $('#l8-delta').addEventListener('change', e => {
+    const raw = e.target.value; delta = raw === 'r' ? (rnd(255) + 1) : +raw; att = false; render();
+  });
+  $('#l8-randrec').addEventListener('click', newRec);
+  $('#l8-reset').addEventListener('click', () => { att = false; render(); });
+  $('#l8-forge').addEventListener('click', () => {
+    if ($('#l8-delta').value === 'r') delta = rnd(255) + 1;
+    att = true; render();
+  });
+  newRec();
+})();
+
+/* ================= LAB 9-9 两种变长修补 ================= */
+(function(){
+  if (!$('#lab9')) return;
+  /* ---- 修补 A：长度前置 ---- */
+  const keyA = rnd8();
+  const baseA = [0x3A, 0xC1, 0x77];
+  let lenA = 2, attackedA = false;
+  function tagChain(bs){ let t = 0; for (const b of bs) t = F(keyA, t ^ b); return t; }
+  function renderA(){
+    const msg = baseA.slice(0, lenA);
+    const lenBlock = msg.length * 8;            // |m| 以位计，2 块 = 16 位 = 0x10，3 块 = 24 位 = 0x18
+    const eff = [lenBlock].concat(msg);
+    const tag = tagChain(eff);
+    let html = '<p class="mini-h">认证的有效消息：enc(|m|) ‖ m（长度块放在最前面）</p>' +
+      '<div class="flow" style="margin-bottom:8px"><div class="fnode tag">' + hx(lenBlock) + '<small>enc(' + (msg.length * 8) + ' 位)</small></div><span class="farrow">→</span>' +
+      msg.map((b, i) => '<div class="fnode">' + hx(b) + '<small>块 ' + (i + 1) + '</small></div>' + (i < msg.length - 1 ? '<span class="farrow">→</span>' : '')).join('') +
+      '<span class="farrow">→</span><div class="fnode f">CBC-MAC<small>标签 0x' + hx(tag) + '</small></div></div>';
+    const box = $('#l9a-verdict');
+    if (!attackedA){
+      html += '<p class="small muted" style="margin:4px 0 0">Eve 已看到这条有效消息的标签 <span class="hx">0x' + hx(tag) + '</span>。点「① 尝试截断攻击」：她把消息砍成单块，标签照抄原来的，能通过吗？</p>';
+      box.style.display = 'none';
+    } else {
+      const trunc = [baseA[0]];
+      const encTrunc = trunc.length * 8;          // 8 位 = 0x08
+      const tag2 = tagChain([encTrunc].concat(trunc));
+      html += '<p class="mini-h" style="margin-top:6px">Eve 提交的截断消息：单块，配原标签 <span class="hx">0x' + hx(tag) + '</span></p>' +
+        '<div class="flow"><div class="fnode tag">' + hx(encTrunc) + '<small>enc(8 位)</small></div><span class="farrow">→</span>' +
+        '<div class="fnode">' + hx(trunc[0]) + '<small>块 1</small></div><span class="farrow">→</span>' +
+        '<div class="fnode f">CBC-MAC<small>重算得 0x' + hx(tag2) + '</small></div><span class="farrow">→</span>' +
+        '<div class="fnode hot">0x' + hx(tag2) + ' ≠ 0x' + hx(tag) + '<small>与提交的标签不一致</small></div></div>';
+      box.style.display = 'block'; box.className = 'verdict bad';
+      box.innerHTML = '<span class="vtitle">截断被挡住 ✗ —— 长度前置起作用了</span>总块数从 ' + msg.length + ' 变成 1，长度块也从 0x' + hx(lenBlock) + ' 变成 0x' + hx(encTrunc) + '。它作为首块先进入链，后面全变：重算 0x' + hx(tag2) + ' ≠ 提交的 0x' + hx(tag) + ' → 拒绝。';
+    }
+    $('#l9a-chain').innerHTML = html;
+  }
+  $('#l9a-len').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    $$('#l9a-len button').forEach(b => b.classList.toggle('on', b === btn));
+    lenA = +btn.dataset.v; attackedA = false; renderA();
+  });
+  $('#l9a-attack').addEventListener('click', () => { attackedA = true; renderA(); });
+  renderA();
+
+  /* ---- 修补 B：独立末层密钥 ---- */
+  const k1 = rnd8(), k2 = rnd8();
+  const blocksB = [0x5D, 0xE2];
+  let modeB = 'indep', attackedB = false;
+  function renderB(){
+    let s = 0; const st = [0];
+    for (const m of blocksB){ s = F(k1, s ^ m); st.push(s); }
+    const inner = st[st.length - 1];
+    const outer = (modeB === 'indep') ? F(k2, inner) : F(k1, inner);
+    const k2label = (modeB === 'indep') ? 'k₂' : 'k₁';
+    let html = '<p class="mini-h">第一层：内层链（密钥 k₁）算出内部状态 t</p><div class="flow" style="margin-bottom:10px">' +
+      '<div class="fnode">00<small>t₀</small></div><span class="farrow">→</span>' +
+      '<div class="fnode op">⊕ ' + hx(blocksB[0]) + '<small>m₁</small></div><span class="farrow">→</span><div class="fnode f"><span>F<sub>k₁</sub></span><small>得 ' + hx(st[1]) + '</small></div><span class="farrow">→</span>' +
+      '<div class="fnode op">⊕ ' + hx(blocksB[1]) + '<small>m₂</small></div><span class="farrow">→</span><div class="fnode f"><span>F<sub>k₁</sub></span><small>得 ' + hx(inner) + '</small></div><span class="farrow">→</span>' +
+      '<div class="fnode hot">' + hx(inner) + '<small>内部状态 t（攻击者看不到）</small></div></div>' +
+      '<p class="mini-h">第二层：末层（独立密钥 ' + k2label + '）把 t 再盖一层</p><div class="flow" style="margin-bottom:8px">' +
+      '<div class="fnode hot">' + hx(inner) + '<small>输入 t</small></div><span class="farrow">→</span>' +
+      '<div class="fnode f"><span>F<sub>' + k2label + '</sub></span><small>末层密钥 ' + k2label + '</small></div><span class="farrow">→</span>' +
+      '<div class="fnode tag">' + hx(outer) + '<small>标签 t̂</small></div></div>';
+    const box = $('#l9b-verdict');
+    if (!attackedB){
+      box.style.display = 'none';
+    } else if (modeB === 'indep'){
+      html += '<p class="small" style="margin:4px 0 0">攻击者只知道标签 <span class="hx">0x' + hx(outer) + '</span> 和消息，内部状态 t = <span class="hx">0x' + hx(inner) + '</span> 对他保密。</p>';
+      box.style.display = 'block'; box.className = 'verdict ok';
+      box.innerHTML = '<span class="vtitle">拼接伪造失败 ✗ —— 独立末层挡住了</span>LAB 9-7 的攻击要拼接 <span class="m"><i>a</i> ‖ (<i>a</i> ⊕ <i>t</i>)</span>，前提是知道内部状态 <span class="m"><i>t</i></span>。现在攻击者只看到 <span class="m"><i>t</i>̂ = <i>F</i><sub><i>k</i><sub>2</sub></sub>(<i>t</i>)</span>，<span class="m"><i>t</i></span> 被独立密钥 <span class="m"><i>k</i><sub>2</sub></span> 盖住了，算不出需要的第二块 → 没法继续链接。这就是“独立末层藏起内部状态”。';
+    } else {
+      html += '<p class="small" style="margin:4px 0 0">此时 <span class="m"><i>t</i>̂ = <i>F</i><sub><i>k</i><sub>1</sub></sub>(<span class="rm">CBC</span><sub><i>k</i><sub>1</sub></sub>(<i>m</i>)) = <span class="rm">CBC</span><sub><i>k</i><sub>1</sub></sub>(<i>m</i> ‖ 0<sup>8</sup>)</span>（因为最后一步等价于给链再接一个零块）。</p>';
+      box.style.display = 'block'; box.className = 'verdict bad';
+      box.innerHTML = '<span class="vtitle">错误简化：k₂ = k₁ 不再是“独立末层”</span>同一把密钥时，<span class="m"><i>F</i><sub><i>k</i></sub>(<span class="rm">CBC</span><sub><i>k</i></sub>(<i>m</i>)) = <span class="rm">CBC</span><sub><i>k</i></sub>(<i>m</i> ‖ 0<sup><i>n</i></sup>)</span>：末层退化成普通链上“再走一步零块”，<span class="m"><i>k</i><sub>1</sub>, <i>k</i><sub>2</sub></span> 独立的前提被破坏，安全结论不再成立。正确做法：内层与末层用<b>两把独立密钥</b>。';
+    }
+    $('#l9b-chain').innerHTML = html;
+  }
+  $('#l9b-mode').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    $$('#l9b-mode button').forEach(b => b.classList.toggle('on', b === btn));
+    modeB = btn.dataset.v; attackedB = false; renderB();
+  });
+  $('#l9b-attack').addEventListener('click', () => { attackedB = true; renderB(); });
+  renderB();
+})();
+
+/* ================= 证明三步走 ================= */
+(function(){
+  const steps = $$('#ps-steps .pstep'); if (!steps.length) return;
+  let cur = 0;
+  const next = $('#ps-next'), reset = $('#ps-reset');
+  function render(){
+    steps.forEach((s, i) => s.classList.toggle('on', i <= cur));
+    if (cur >= steps.length - 1){ next.disabled = true; next.textContent = '三步已完成 ✓'; }
+    else { next.disabled = false; next.textContent = '下一步：第 ' + (cur + 2) + ' 步'; }
+  }
+  next.addEventListener('click', () => { if (cur < steps.length - 1){ cur++; render(); } });
+  reset.addEventListener('click', () => { cur = 0; render(); });
+  render();
+})();
+
+/* ================= 标签长度滑块 ================= */
+(function(){
+  const r = $('#tau-range'); if (!r) return;
+  const LOG10_2 = Math.LOG10E * Math.LN2;
+  function fmt(tau){
+    $('#tau-val').textContent = 'τ = ' + tau + ' 位';
+    if (tau === 8){
+      $('#tau-prob').innerHTML = '1/256 ≈ 0.0039（0.39%）';
+      $('#tau-tries').textContent = '256 次';
+      return;
+    }
+    const lp = -tau * LOG10_2, lt = tau * LOG10_2;
+    const pe = Math.floor(lp), pm = Math.pow(10, lp - pe);
+    const te = Math.floor(lt), tm = Math.pow(10, lt - te);
+    $('#tau-prob').innerHTML = '≈ ' + pm.toFixed(2) + ' × 10<sup>−' + (-pe) + '</sup>';
+    $('#tau-tries').innerHTML = '≈ ' + tm.toFixed(2) + ' × 10<sup>' + te + '</sup> 次';
+  }
+  r.addEventListener('input', () => fmt(+r.value));
+  fmt(+r.value);
+})();
+
+/* ================= 自测 ================= */
+(function(){
+  const quizzes = $$('.quiz'); if (!quizzes.length) return;
+  let done = 0, right = 0;
+  function update(){
+    $('#qs-done').textContent = done; $('#qs-right').textContent = right;
+    const msg = $('#qs-msg');
+    if (done === 0) msg.textContent = '从 Q1 开始吧。';
+    else if (done < quizzes.length) msg.textContent = '已完成 ' + done + ' 题，继续加油。';
+    else if (right === quizzes.length) msg.textContent = '全对！你已经掌握了本章的全部考点。';
+    else if (right >= quizzes.length - 2) msg.textContent = '很接近满分了，把错题的解析再看一遍。';
+    else msg.textContent = '建议回到对应小节与 LAB，把错题涉及的内容重新操作一遍。';
+  }
+  quizzes.forEach(q => {
+    const ans = q.dataset.answer;
+    q.addEventListener('click', e => {
+      const btn = e.target.closest('.opt'); if (!btn || q.dataset.done) return;
+      q.dataset.done = '1';
+      const pick = btn.dataset.k;
+      $$('.opt', q).forEach(o => {
+        o.classList.add('locked');
+        if (o.dataset.k === ans) o.classList.add('correct');
+        else if (o === btn) o.classList.add('wrong');
+      });
+      $('.exp', q).classList.add('show');
+      done++; if (pick === ans) right++;
+      update();
+    });
+  });
+  $('#qs-reset').addEventListener('click', () => {
+    quizzes.forEach(q => {
+      delete q.dataset.done;
+      $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong'));
+      $('.exp', q).classList.remove('show');
+    });
+    done = 0; right = 0; update();
+  });
+  update();
+})();
+
+/* ================= 知识清单 ================= */
+(function(){
+  const items = $$('#checklist input[type=checkbox]'); if (!items.length) return;
+  const KEY = 'ch9-mac-checklist-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function update(){
+    const n = items.filter(i => i.checked).length;
+    $('#cl-count').textContent = n;
+    const msg = $('#cl-msg');
+    if (n === items.length) msg.textContent = '12 项全部掌握，可以自信地去考试了。';
+    else if (n >= 8) msg.textContent = '很棒，把剩下的几项也补上。';
+    else msg.textContent = '每勾选一项都建议回到对应 LAB 再操作一遍。';
+    items.forEach(i => i.closest('.cl-item').classList.toggle('done', i.checked));
+  }
+  function save(){
+    const o = {}; items.forEach(i => { o[i.dataset.cl] = i.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  items.forEach(i => {
+    if (saved[i.dataset.cl]) i.checked = true;
+    i.addEventListener('change', () => { update(); save(); });
+  });
+  $('#cl-reset').addEventListener('click', () => { items.forEach(i => { i.checked = false; }); update(); save(); });
+  update();
+})();
+
+})();
+</script>
+
+<script>
+/* ================= 第 9 章 实验自动演示：每一步做什么 + 讲解 ================= */
+(function(){
+  function q(sel){ return document.querySelector(sel); }
+  function qa(sel){ return Array.from(document.querySelectorAll(sel)); }
+  function go(sel){ var el = q(sel); if (el) el.click(); }
+  function setVal(sel, v){
+    var el = q(sel); if (!el) return;
+    el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function setChk(sel, v){
+    var el = q(sel); if (!el) return;
+    el.checked = v;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  window.__DEMOS__ = {
+
+    /* ---------- LAB 9-1 ---------- */
+    lab1: {
+      begin: function(){ go('[data-l1="clear"]'); },
+      steps: [
+        { run: function(){ go('[data-l1="flag"]'); }, tone: 'warn',
+          say: '<b>第 1 步 · 改“加急”标志。</b>明文是 3 个字节：收款人 \'A\'、金额 100、加急 0x00（否），密文 c = m ⊕ k。Eve 看不到 m 也看不到 k，但她点了一下「伪造：加急 否 → 是」：把密文第 3 个字节的最低位翻转（Δ = 01）。异或有个性质：<b>(c ⊕ Δ) ⊕ k = m ⊕ Δ</b> —— Eve 翻密文的哪几位，Bob 解出的明文就翻哪几位。于是 Bob 看到「加急：是」。格式检查呢？收款人是合法字母，加急 0x01 也合法 → <b>通过</b>，Bob 毫无察觉。' },
+        { run: function(){ go('[data-l1="amount"]'); }, tone: 'warn',
+          say: '<b>第 2 步 · 改金额。</b>这次 Eve 把金额字节对应的两位翻转（Δ = C0）：100 变成 164，¥100 成了 ¥164。金额 0–255 都是“合法字节”，格式检查照样通过。Eve 根本不需要知道原来是多少 —— 她只知道“翻这里明文会怎么变”，而这就够改钱了。' },
+        { run: function(){ go('[data-l1="payee"]'); }, tone: 'warn',
+          say: '<b>第 3 步 · 改收款人。</b>再试一次：Eve 只翻收款人字节的第 1 位（Δ = 02），\'A\' 变成 \'C\'。还是 A–Z 里的合法字母 → 格式检查还是通过。看起来“字段都合法”，消息却已经被改了。' },
+        { run: function(){ go('[data-l1="rand"]'); },
+          say: '<b>第 4 步 · 随手乱翻 3 位。</b>点「随机翻 3 位」：如果碰巧翻到“不能翻的位”（收款人不再是 A–Z，或加急不再是 0 / 1），格式检查这次能发现，结果提示格式失败；如果翻的都是合法范围，Bob 就被骗过去了。认证不能靠运气 —— 只要存在仍然合法的修改（金额、加急、收款人），格式检查就形同虚设。' },
+        { run: function(){ go('[data-l1="clear"]'); },
+          say: '<b>第 5 步 · 清零翻转，回到原状。</b>一句话总结：异或加密只保证<b>看不懂</b>，不保证<b>改不了</b>。只要攻击者能在路上动密文，明文就会按他选的差分跟着变。要防改，就得加一个没有密钥就算不出来的“标签” —— 这就是下一节的<b>消息认证码 MAC</b>。' }
+      ]
+    },
+
+    /* ---------- LAB 9-2 ---------- */
+    lab2: {
+      begin: function(){ setVal('#l2-msg', '向 A 转账 ¥100'); go('#l2-send'); },
+      steps: [
+        { run: function(){ go('#l2-send'); },
+          say: '<b>第 1 步 · Alice 给消息贴标签。</b>Alice 和 Bob 共享密钥 k。她给明文 m =「向 A 转账 ¥100」算标签 t = H<sub>k</sub>(m)，把 <b>(m, t)</b> 一起寄出。看左边：包裹里 m 是<b>明文</b>，谁都能看；t 只是 1 字节的标签。Eve 在中间截获了它。' },
+        { run: function(){ go('#l2-forward'); go('#l2-verify'); }, tone: 'ok',
+          say: '<b>第 2 步 · 原样转发：验证通过。</b>Eve 什么都没改，直接转发。Bob 收到后用同一个 k 自己重算 t′ = H<sub>k</sub>(m)，和收到的标签相等 → 接受。这说明 MAC 能防“改”，但防不了“看”：明文一直在路上。' },
+        { run: function(){ go('#l2-send'); go('#l2-tamper-msg'); go('#l2-forward'); go('#l2-verify'); }, tone: 'bad',
+          say: '<b>第 3 步 · Eve 改消息：立刻露馅。</b>重新发一封，Eve 点「改一个字符」把 ¥100 改成 ¥900，再转发。Bob 重算 H<sub>k</sub>(“向 A 转账 ¥900”) 得到的是另一个字节，和收到的 t 对不上 → <b>拒绝</b>。Eve 没有 k，改完消息算不出配套的新标签，只能赌，而标签唯一确定，赌不中。' },
+        { run: function(){ go('#l2-send'); go('#l2-flip-tag'); go('#l2-forward'); go('#l2-verify'); }, tone: 'bad',
+          say: '<b>第 4 步 · Eve 改标签：同样露馅。</b>消息不动，只把标签翻 1 位再转发。Bob 重算的 t′ 等于原标签、不等于被翻过的 t → 也拒绝。消息和标签，动哪一个都不行 —— 这就是完整性的意思：<b>改不了</b>。' },
+        { run: function(){},
+          say: '<b>第 5 步 · 小结。</b>MAC 用<b>共享密钥</b>：Alice 能算、Bob 能验，别人算不出。所以 Bob 也能自己造标签 —— 他只能相信“消息来自持有 k 的一方”，不能拿去向第三方证明“一定是 Alice 发的”（那是数字签名的事）。' }
+      ]
+    },
+
+    /* ---------- LAB 9-3 ---------- */
+    lab3: {
+      begin: function(){
+        go('#g-scheme [data-v="redundant"]'); go('#g-scheme [data-v="canon"]');
+        go('#g-mode [data-v="forge"]');
+        setVal('#g-qm', '1A'); setVal('#g-fm', '2B'); setVal('#g-ft', '00'); setVal('#g-fb', '0');
+      },
+      steps: [
+        { run: function(){ setVal('#g-qm', '1A'); go('#g-query'); },
+          say: '<b>第 1 步 · 向裁判查询一个合法标签。</b>裁判手里有保密的密钥 k。你是敌手：交上消息 m = 0x1A，裁判返回标签 t = F<sub>k</sub>(1A)，并把 0x1A 记进集合 Q。这就是“选择消息攻击”：想查哪条就查哪条，最多只能查多项式次。' },
+        { run: function(){ setVal('#g-qm', '3C'); go('#g-query'); },
+          say: '<b>第 2 步 · 再查一条。</b>这次查 m = 0x3C，又拿到一个标签，Q 里现在有两条消息。看清游戏规则（普通 Mac-forge）：最后交一对 (m*, t*)，要<b>验证通过</b>并且 <b>m* 不在 Q 里</b>，两件事同时成立才算赢。' },
+        { run: function(){ setVal('#g-fm', '2B'); setVal('#g-ft', '00'); go('#g-submit'); }, tone: 'bad',
+          say: '<b>第 3 步 · 新消息，瞎猜标签：失败。</b>敌手交 m* = 0x2B（没查过的新消息）、t* = 0x00，纯猜。裁判重算 F<sub>k</sub>(2B)，和 0x00 不相等 → 验证没通过，实验输出 0。玩具标签 8 位，盲猜命中率只有 1/256；真实的 128 位标签是 2<sup>−128</sup>。' },
+        { run: function(){ setVal('#g-fm', '2B'); go('#g-brute'); }, tone: 'ok',
+          say: '<b>第 4 步 · 穷举全部标签：在玩具里赢了。</b>点击「穷举」：从 0x00 一个一个试到 F<sub>k</sub>(2B)，最多 256 次必然命中 → 验证通过，而且 2B ∉ Q → 实验输出 1，伪造成功。<b>但这是因为玩具标签只有 8 位</b>：真实 128 位标签要试约 2<sup>127</sup> 次，做不到。所以安全要求是“任何多项式时间敌手赢的概率可忽略”，不是“绝对算不出”。' },
+        { run: function(){
+            go('#g-scheme [data-v="redundant"]'); go('#g-mode [data-v="sforge"]');
+            setVal('#g-qm', '1A'); go('#g-query');
+          },
+          say: '<b>第 5 步 · 换“冗余位变体”和强实验 Mac-sforge。</b>方案 Π′ 的标签是 (t, 冗余位)，验证时只看 t、忽略那一位。实验换成强版：Q 里记的是“消息—标签<b>对</b>”，只要交出任何没出现过的新对就算赢。查询 0x1A：得到标签 (t, 0)，Q 里记下 (1A, t, 冗余位 0)。' },
+        { run: function(){
+            var row = (q('#g-qbody tr td.hx:last-child') || {}).textContent || '';
+            var m = /0x([0-9A-F]{2})/.exec(row);
+            var t = m ? m[1] : '00';
+            setVal('#g-fm', '1A'); setVal('#g-ft', t); setVal('#g-fb', '1'); go('#g-submit');
+          }, tone: 'ok',
+          say: '<b>第 6 步 · 旧消息 + 新冗余位：强实验里算伪造！</b>m* 还是 0x1A、标签字节 t 也照抄，只把冗余位从 0 改成 1：提交 (0x1A, (t, 1))。验证忽略冗余位 → 通过；而这个 (消息, 标签) 对在 Q 里没出现过 → <b>新的有效对</b> → 强实验输出 1。可见 Π′ 仍然普通安全（新消息还是得算对 t），却<b>不强安全</b>。所以“普通安全 ≠ 强安全”，10.4 的证明里会用到强 MAC。' }
+      ]
+    },
+
+    /* ---------- LAB 9-4 ---------- */
+    lab4: {
+      begin: function(){
+        setChk('#l4-seqcheck', true);
+        go('#l4-bind [data-v="1"]');
+        go('#l4-reset');
+      },
+      steps: [
+        { run: function(){ go('#l4-send'); },
+          say: '<b>第 1 步 · Alice 正常发送一笔转账。</b>消息是 seq=1、内容「向 A 转账 ¥100」。当前标签覆盖 <b>context ‖ seq ‖ m</b>（序号被签进标签），接收端也开着新鲜性检查。Bob 重算标签一致、seq=1 没执行过 → 接受并执行，转账次数 1，扣款 ¥100。' },
+        { run: function(){ go('#l4-replay'); }, tone: 'warn',
+          say: '<b>第 2 步 · Eve 原样重放。</b>Eve 把截获的旧包裹 (seq=1, ¥100, t) 一字不改再发一次。Bob 验标签：<b>通过</b>——这是真的旧对，不是伪造，MAC 的普通和强安全都管不了它。但新鲜性检查发现 seq=1 已经在已接受记录里 → 拒绝执行，不重复扣款。挡住重放的不是 MAC，而是接收端的“已用序号记录”。' },
+        { run: function(){ setChk('#l4-seqcheck', false); go('#l4-replay'); }, tone: 'bad',
+          say: '<b>第 3 步 · 关掉新鲜性检查再重放。</b>Bob 不再记录已接受的 seq。Eve 再原样重放一次：标签验证照样通过，又没有东西拦它 → Bob <b>又执行了一次</b>！转账次数变成 2，重复扣款 ¥100。注意：标签从头到尾都是合法的，问题出在接收端没有检查“新旧”。' },
+        { run: function(){ setChk('#l4-seqcheck', true); go('#l4-bind [data-v="0"]'); go('#l4-send'); },
+          say: '<b>第 4 步 · 切到“只认证 m”。</b>重新打开新鲜性检查，再把标签覆盖范围切成「只认证 m，seq 明文放在旁边」：现在 t 只算消息内容，seq 不在标签里。Alice 正常发一条 seq=1。' },
+        { run: function(){ go('#l4-edit'); }, tone: 'bad',
+          say: '<b>第 5 步 · Eve 把 seq 改成 2，保留旧标签。</b>Bob 重算标签：只认证 m，内容没变 → 标签<b>通过</b>；新鲜性检查看 seq=2 是第一次出现 → 也通过 → <b>接受并执行</b>！同一笔转账被扣了两次。所以两件事缺一不可：<b>接收端要检查新鲜性</b>，而且 <b>seq（或时间戳、nonce）必须被签进标签</b>，否则 Eve 改个数字就重放成功。' }
+      ]
+    },
+
+    /* ---------- LAB 9-5 ---------- */
+    lab5: {
+      begin: function(){
+        for (var n = 1; n <= 3; n++){
+          go('#t5-tabs button[data-t="' + n + '"]');
+          go('#t5-reroll');
+        }
+        go('#t5-tabs button[data-t="1"]');
+      },
+      steps: [
+        { run: function(){ go('#t5-tabs button[data-t="1"]'); go('#t5-q1 [data-q="1"]'); },
+          say: '<b>第 1 步 · 尝试 1「逐块认证」：先查一条合法标签。</b>长消息切成 d 块 m1 ‖ m2，每块单独算标签 t<sub>i</sub> = Mac<sub>k</sub>(m<sub>i</sub>)，总标签就是 (t1, t2)。我们查一次 m1 ‖ m2，拿到 (t1, t2)，消息进了 Q。' },
+        { run: function(){ go('#t5-c1 [data-att="0"]'); }, tone: 'ok',
+          say: '<b>第 2 步 · 换序攻击：成功。</b>提交新消息 <b>m2 ‖ m1</b>，标签整体调换顺序写成 (t2, t1)。验证者逐块检查：块 m2 配 t2 = Mac(m2) ✓，块 m1 配 t1 = Mac(m1) ✓ —— 通过！而 m2‖m1 没查过，是新消息 → <b>伪造成功</b>。根源：每块标签只认自己那块，不知道“我排第几”。' },
+        { run: function(){ go('#t5-tabs button[data-t="2"]'); go('#t5-q2 [data-q="1"]'); },
+          say: '<b>第 3 步 · 尝试 2「加索引」：把位置绑进标签。</b>改进办法：第 i 块的标签算在 enc(i) ‖ m<sub>i</sub> 上，这样换序就对不上了。查询两块消息 m1 ‖ m2，拿到 t1 = Mac(1‖m1)、t2 = Mac(2‖m2)。' },
+        { run: function(){ go('#t5-c2 [data-att="0"]'); }, tone: 'ok',
+          say: '<b>第 4 步 · 截断攻击：成功。</b>提交<b>单块消息 m1</b>、标签 t1。验证者看到一块、位置 1，重算 Mac(1‖m1) = t1 ✓ 通过 —— 而“单块 m1”从没查过（Q 里是两块消息）→ <b>伪造成功</b>。根源：标签只绑了位置，没绑“总块数”：截断后位置 1 依然对得上。' },
+        { run: function(){ go('#t5-tabs button[data-t="3"]'); go('#t5-q3 [data-q="1"]'); },
+          say: '<b>第 5 步 · 尝试 3「加总长度」：总块数和位置都绑进去。</b>第 i 块标签算在 enc(d) ‖ enc(i) ‖ m<sub>i</sub> 上，这里 d = 2。查询两条两块消息 a ‖ b 和 a′ ‖ b′，拿到 (t1, t2) 和 (t1′, t2′)。' },
+        { run: function(){ go('#t5-c3 [data-att="0"]'); }, tone: 'ok',
+          say: '<b>第 6 步 · 混搭攻击：还是成功。</b>提交 <b>a ‖ b′</b>，标签 (t1, t2′)：块 1 的内容是 a、位置 1、d=2 → t1 对得上；块 2 的内容是 b′、位置 2、d=2 → t2′ 对得上 → 通过！而 a‖b′ 从未查询过 → 伪造成功。每块标签只认“总长 + 位置 + 内容”，却不知道“属于哪一次消息”。三种自然的修补全被攻破 —— 根源是逐块发标签。真正好用的是 CBC-MAC：整条消息链成一条，只出一个标签。' }
+      ]
+    },
+
+    /* ---------- LAB 9-6 ---------- */
+    lab6: {
+      begin: function(){ go('#c6-restore'); },
+      steps: [
+        { run: function(){ go('#c6-step'); },
+          say: '<b>第 1 步 · 压第一块。</b>CBC-MAC 的规则：初值固定 t<sub>0</sub> = 00，每一步 t<sub>i</sub> = F<sub>k</sub>(t<sub>i−1</sub> ⊕ m<sub>i</sub>)。第一块 m1 = 3A：t0 ⊕ m1 = 00 ⊕ 3A = 3A，送进 F<sub>k</sub> 得到状态 t1。' },
+        { run: function(){ go('#c6-step'); },
+          say: '<b>第 2 步 · 接着压第二块。</b>上一步的状态 t1 先和 m2 = C1 异或，再进 F<sub>k</sub> 得到 t2。链式的好处就在这里：第一块的内容已经“揉进” t2，改前面会牵连后面。' },
+        { run: function(){ go('#c6-step'); }, tone: 'ok',
+          say: '<b>第 3 步 · 压第三块，得到标签。</b>t2 ⊕ m3（07）再进 F<sub>k</sub> 得到 t3 —— 它就是整条消息的<b>标签</b>。注意只输出最后这个状态，中间状态 t1、t2 都不对外公开。' },
+        { run: function(){ setVal('#c6-blocks input[data-bi="1"]', 'C0'); }, tone: 'bad',
+          say: '<b>第 4 步 · 改一块，标签全变。</b>把第 2 块从 C1 改成 C0（只差最低位）：从第 2 步开始状态就变了，最终标签跟着变，Bob 拿原标签验证 → <b>拒绝</b>。链式绑定：一处改动，最终标签就变，这就是 CBC-MAC 能当认证码的原因。' },
+        { run: function(){ go('#c6-add'); },
+          say: '<b>第 5 步 · 添加一块。</b>消息变成 4 块，链又往前走一步，最终标签再变。注意：基本 CBC-MAC 的安全只对<b>固定块数 ℓ</b>成立，块的个数必须写死在规则里 —— 一旦允许变长、验证者又不查长度，就会被下个实验里的攻击击破。' },
+        { run: function(){ go('#c6-restore'); },
+          say: '<b>第 6 步 · 还原，并和 CBC 加密对比。</b>密码学里 CBC 加密也长这样，但有三点不同：① CBC-MAC 初值固定 00，CBC 加密每次用随机 IV；② CBC-MAC 只输出最后一块 t<sub>ℓ</sub>，CBC 加密输出全部密文块；③ 初值不能由敌手控制，否则会被 LAB 9-8 的“初值攻击”抵消。' }
+      ]
+    },
+
+    /* ---------- LAB 9-7 ---------- */
+    lab7: {
+      begin: function(){ setVal('#l7-a', '1A'); },
+      steps: [
+        { run: function(){ go('#l7-query'); },
+          say: '<b>第 1 步 · 查一条单块消息的标签。</b>单块消息 a = 0x1A，标签 t = F<sub>k</sub>(0 ⊕ 1A) = F<sub>k</sub>(1A)。这条 a 记进 Q。现在假设验证者<b>不检查块数</b> —— 我们只用这一个标签去伪造一条两块消息。' },
+        { run: function(){ go('#l7-forge'); }, tone: 'ok',
+          say: '<b>第 2 步 · 构造两块伪造并验证：成功。</b>Eve 提交 m* = <b>a ‖ (a ⊕ t)</b>，标签照抄原来的 t。验证者从 t<sub>0</sub> = 00 重新起链：第一块 a 算出状态 t；第二块是 a ⊕ t，异或之后 t ⊕ (a ⊕ t) = a，又变回了 a！于是第二步算 F<sub>k</sub>(a) = t，和提交的标签一致 → 验证通过。m* 是两块、和查过的单块 a 不同 → 伪造成功。<b>补救</b>：验证者必须检查块数必须等于约定的 ℓ —— 这就是下一个实验里“长度前置 / 独立末层”两种修补要解决的问题。' }
+      ]
+    },
+
+    /* ---------- LAB 9-8 ---------- */
+    lab8: {
+      begin: function(){ setVal('#l8-delta', '1'); },
+      steps: [
+        { run: function(){},
+          say: '<b>第 1 步 · 看这条有效记录。</b>变体里初值 v 随消息一起发，验证者用收到的 v 起链：先算 v ⊕ m<sub>1</sub> → F<sub>k</sub> 得状态 → 再和 m<sub>2</sub> 异或 → F<sub>k</sub> 得标签 t。记录 (v, m<sub>1</sub>, m<sub>2</sub>, t) 是真的，Eve 想改内容但让标签不动。' },
+        { run: function(){ go('#l8-forge'); }, tone: 'ok',
+          say: '<b>第 2 步 · 同时翻 v 和 m<sub>1</sub> 的同一位。</b>取 Δ = 01：v′ = v ⊕ Δ，m<sub>1</sub>′ = m<sub>1</sub> ⊕ Δ，m<sub>2</sub> 和 t 都不动。验证者用 v′ 起链，第一步算的是 v′ ⊕ m<sub>1</sub>′ = (v ⊕ Δ) ⊕ (m<sub>1</sub> ⊕ Δ) = v ⊕ m<sub>1</sub> —— Δ 被抵消，和原来一模一样！所以后面每个状态、最终标签 t 全不变 → 验证通过。Eve 交出了一条全新的记录 (v′, m₁′, m₂, t) 而没改标签。<b>结论</b>：基本 CBC-MAC 必须用<b>固定零初值</b>，初值绝不能由敌手能改的东西（随机 IV）来当。' }
+      ]
+    },
+
+    /* ---------- LAB 9-9 ---------- */
+    lab9: {
+      begin: function(){
+        go('#l9a-len [data-v="2"]');
+        go('#l9b-mode [data-v="indep"]');
+      },
+      steps: [
+        { run: function(){ go('#l9a-attack'); }, tone: 'ok',
+          say: '<b>第 1 步 · 修补 A「长度前置」：截断不再管用。</b>做法是把总长度编码成一个块放在消息<b>最前面</b>，再对 enc(|m|) ‖ m 算 CBC-MAC。看左边：2 块消息 3A C1 先压长度块 10（16 位）。Eve 想用 LAB 9-7 的截断攻击，把消息砍成单块、照抄原标签 —— 但长度块跟着变成 08，作为首块第一个进链，后面全变：重算的标签 ≠ 原标签 → <b>拒绝</b>。长度一旦放进最前面，截断就改不动总块数了。' },
+        { run: function(){ go('#l9b-attack'); }, tone: 'ok',
+          say: '<b>第 2 步 · 修补 B「独立末层密钥」：拼接伪造失败。</b>做法是两步：先用密钥 k1 照常算 CBC 链，得到内部状态 t；再用另一把<b>独立</b>密钥 k2 算 t̂ = F<sub>k2</sub>(t) 当最终标签。LAB 9-7 的拼接攻击要构造第二块 a ⊕ t，前提是知道内部状态 t。现在敌手只看到 t̂，t 被 k2 盖住了 → 算不出该拼什么 → 攻击失败。' },
+        { run: function(){ go('#l9b-mode [data-v="same"]'); go('#l9b-attack'); }, tone: 'bad',
+          say: '<b>第 3 步 · 错误简化：令 k2 = k1。</b>如果两把密钥用同一把，末层就变成普通链上“再走一步零块”：F<sub>k1</sub>(CBC<sub>k1</sub>(m)) = CBC<sub>k1</sub>(m ‖ 0⁸)，内部状态又被暴露出来了，攻击者可继续拼接，安全结论不再成立。记住：修补 B 的关键是 k1、k2 <b>独立</b>。' }
+      ]
+    }
+
+  };
+})();
+</script>
+
+<script>
+/* ================= 自动演示引擎：在每章每个 LAB 顶部插入演示条 ================= */
+(function(){
+  'use strict';
+  const DEMOS = window.__DEMOS__ || {};
+  const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+  Object.keys(DEMOS).forEach(function(id){
+    const lab = document.getElementById(id);
+    if (!lab) return;
+    const body = lab.querySelector('.lab-body') || lab;
+    const def = DEMOS[id];
+    const steps = def.steps || [];
+    if (!steps.length) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'demo-bar';
+    bar.innerHTML =
+      '<div class="demo-ctl">' +
+        '<button type="button" class="btn dark sm demo-auto">▶ 自动演示</button>' +
+        '<button type="button" class="btn sm demo-step">单步演示</button>' +
+        '<span class="demo-idx"></span>' +
+      '</div>' +
+      '<div class="demo-say" aria-live="polite"><span class="ds-tag">讲解</span><div class="ds-txt"></div></div>';
+    body.insertBefore(bar, body.firstChild);
+
+    const bAuto = bar.querySelector('.demo-auto');
+    const bStep = bar.querySelector('.demo-step');
+    const idxEl = bar.querySelector('.demo-idx');
+    const sayEl = bar.querySelector('.demo-say');
+    const txtEl = bar.querySelector('.ds-txt');
+
+    let cur = -1;        // 已完成的最后一步
+    let running = false; // 自动播放中
+    let token = 0;
+    let inStep = false;
+
+    function say(html, tone){
+      sayEl.classList.remove('demo-ok', 'demo-warn', 'demo-bad', 'speaking');
+      if (tone) sayEl.classList.add('demo-' + tone);
+      txtEl.innerHTML = html;
+      void sayEl.offsetWidth;
+      sayEl.classList.add('speaking');
+    }
+    function setIdx(i){
+      idxEl.textContent = (i >= 0 && i < steps.length)
+        ? ('演示进度 ' + (i + 1) + ' / ' + steps.length + ' 步')
+        : ('共 ' + steps.length + ' 步 · 可自动播或单步走');
+    }
+    function stopAuto(){
+      if (!running) return;
+      running = false; token++;
+      bAuto.textContent = '▶ 自动演示';
+      lab.classList.remove('demo-playing');
+    }
+    function waitOf(st){
+      if (st.wait) return st.wait;
+      const n = String(st.say || '').replace(/<[^>]*>/g, '').length;
+      return Math.min(9800, Math.max(3800, 2400 + n * 55));
+    }
+    function runStep(i){
+      const st = steps[i];
+      inStep = true;
+      try { if (typeof st.run === 'function') st.run(); } catch (e) {}
+      inStep = false;
+      say(st.say, st.tone);
+      cur = i;
+      setIdx(i);
+    }
+    function resetAll(){
+      stopAuto();
+      cur = -1;
+      inStep = true;
+      try { if (typeof def.begin === 'function') def.begin(); } catch (e) {}
+      inStep = false;
+      setIdx(-1);
+    }
+
+    bStep.addEventListener('click', function(){
+      stopAuto();
+      if (cur < 0 || cur >= steps.length - 1) resetAll();
+      runStep(cur + 1);
+    });
+
+    bAuto.addEventListener('click', function(){
+      if (running){
+        stopAuto();
+        say('演示已停止。可以点「单步演示」自己一步一步走，或者再点「▶ 自动演示」从头播一遍。', '');
+        return;
+      }
+      resetAll();
+      running = true;
+      const my = ++token;
+      bAuto.textContent = '■ 停止演示';
+      lab.classList.add('demo-playing');
+      (async function(){
+        for (let i = 0; i < steps.length; i++){
+          if (token !== my) return;
+          runStep(i);
+          await sleep(waitOf(steps[i]));
+          if (token !== my) return;
+        }
+        if (token === my){
+          running = false;
+          bAuto.textContent = '▶ 自动演示';
+          lab.classList.remove('demo-playing');
+          sayEl.classList.remove('speaking');
+          idxEl.textContent = '演示完成 ' + steps.length + ' / ' + steps.length + ' 步 · 再点「▶ 自动演示」可重播，或自己动手点按钮';
+        }
+      })();
+    });
+
+    // 用户自己点实验里的按钮时：只停止自动播放（不打断当前状态）
+    lab.addEventListener('click', function(e){
+      if (inStep || running === false) return;
+      if (e.target && e.target.closest && e.target.closest('.demo-bar')) return;
+      stopAuto();
+    }, true);
+
+    setIdx(-1);
+    say('点「▶ 自动演示」，这里会一步一步操作，并配上讲解告诉你每一步在干什么、为什么；也可以点「单步演示」，自己点一下走一步。', '');
+  });
+})();
+</script>
+
+</body>
+</html>
