@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密码学原理讲义 · 第二册</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="第二册章节导航">
+      <header class="sidebar-topbar">
+        <div class="brand"><span class="brand-mark">NJU</span><div><strong>密码学原理复习资料</strong><small>夹夹笔记</small></div></div>
+      </header>
+      <div class="sidebar-heading"><span>CHAPTERS</span><strong>复习目录</strong></div>
+      <nav>
+<div class="book-label">上册</div><button class="chapter-link" type="button" data-pdf="chapter-01.pdf" data-number="01"><span class="chapter-number">01</span><span>密码学的目标与工具</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-02.pdf" data-number="02"><span class="chapter-number">02</span><span>古典密码及其攻击</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-03.pdf" data-number="03"><span class="chapter-number">03</span><span>现代密码学的安全观</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-04.pdf" data-number="04"><span class="chapter-number">04</span><span>完美保密：从概率定义到一次一密</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-05.pdf" data-number="05"><span class="chapter-number">05</span><span>计算安全与伪随机加密</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-06.pdf" data-number="06"><span class="chapter-number">06</span><span>多消息安全、选择明文攻击与伪随机函数</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-07.pdf" data-number="07"><span class="chapter-number">07</span><span>分组密码的使用与内部结构</span></button>
+<button class="chapter-link active" type="button" data-pdf="chapter-08.pdf" data-number="08"><span class="chapter-number">08</span><span>流密码与密钥流</span></button>
+<div class="exam-divider" role="separator"><span>期中考分割线</span></div><div class="book-label">下册</div><button class="chapter-link" type="button" data-pdf="chapter-09.pdf" data-number="09"><span class="chapter-number">09</span><span>从“看不懂”到“改不了”</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-10.pdf" data-number="10"><span class="chapter-number">10</span><span>认证加密：解密接口与主动攻击</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-11.pdf" data-number="11"><span class="chapter-number">11</span><span>哈希函数及其应用</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-12.pdf" data-number="12"><span class="chapter-number">12</span><span>单向函数与硬核谓词</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-13.pdf" data-number="13"><span class="chapter-number">13</span><span>数论基础</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-14.pdf" data-number="14"><span class="chapter-number">14</span><span>密码学困难假设</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-15.pdf" data-number="15"><span class="chapter-number">15</span><span>密钥管理与密钥交换</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-16.pdf" data-number="16"><span class="chapter-number">16</span><span>公钥加密</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-17.pdf" data-number="17"><span class="chapter-number">17</span><span>数字签名机制</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-18.pdf" data-number="18"><span class="chapter-number">18</span><span>承诺与秘密共享（选学）</span></button>
+<button class="chapter-link" type="button" data-pdf="chapter-19.pdf" data-number="19"><span class="chapter-number">19</span><span>不经意传输与安全计算（选学）</span></button>
+      </nav>
+      <div class="sidebar-actions">
+        <div class="download-wrap">
+          <button id="download-toggle" class="sidebar-action" type="button" aria-label="选择下载内容" aria-expanded="false" title="选择下载内容">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18v2h14v-2"/></svg>
+          </button>
+          <div id="download-menu" class="download-menu" hidden>
+            <a id="download-pdf" href="chapter-15.pdf" download><span>下载本章 PDF</span><small>当前章节</small></a>
+            <a href="crypto-notes-full.pdf" download><span>下载全书 PDF</span><small>上册 + 下册完整讲义</small></a>
+          </div>
+        </div>
+        <button id="fullscreen-pdf" class="sidebar-action" type="button" aria-label="全屏预览 PDF" title="全屏预览 PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m16 0v4h-4M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg>
+        </button>
+      </div>
+    </aside>
+    <main class="viewer" aria-label="PDF 预览">
+      <div class="pdf-frame"><iframe id="pdf-viewer" src="chapter-15.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH" title="当前章节 PDF 预览"></iframe></div>
+    </main>
+  </div>
+  <script>
+    const chapters = [{"number":"01","title":"密码学的目标与工具","pdf":"chapter-01.pdf"},{"number":"02","title":"古典密码及其攻击","pdf":"chapter-02.pdf"},{"number":"03","title":"现代密码学的安全观","pdf":"chapter-03.pdf"},{"number":"04","title":"完美保密：从概率定义到一次一密","pdf":"chapter-04.pdf"},{"number":"05","title":"计算安全与伪随机加密","pdf":"chapter-05.pdf"},{"number":"06","title":"多消息安全、选择明文攻击与伪随机函数","pdf":"chapter-06.pdf"},{"number":"07","title":"分组密码的使用与内部结构","pdf":"chapter-07.pdf"},{"number":"08","title":"流密码与密钥流","pdf":"chapter-08.pdf"},{"number":"09","title":"从“看不懂”到“改不了”","pdf":"chapter-09.pdf"},{"number":"10","title":"认证加密：解密接口与主动攻击","pdf":"chapter-10.pdf"},{"number":"11","title":"哈希函数及其应用","pdf":"chapter-11.pdf"},{"number":"12","title":"单向函数与硬核谓词","pdf":"chapter-12.pdf"},{"number":"13","title":"数论基础","pdf":"chapter-13.pdf"},{"number":"14","title":"密码学困难假设","pdf":"chapter-14.pdf"},{"number":"15","title":"密钥管理与密钥交换","pdf":"chapter-15.pdf"},{"number":"16","title":"公钥加密","pdf":"chapter-16.pdf"},{"number":"17","title":"数字签名机制","pdf":"chapter-17.pdf"},{"number":"18","title":"承诺与秘密共享（选学）","pdf":"chapter-18.pdf"},{"number":"19","title":"不经意传输与安全计算（选学）","pdf":"chapter-19.pdf"}];
+    const buttons = document.querySelectorAll('.chapter-link');
+    const viewer = document.querySelector('#pdf-viewer');
+    const download = document.querySelector('#download-pdf');
+    const downloadToggle = document.querySelector('#download-toggle');
+    const downloadMenu = document.querySelector('#download-menu');
+    const fullscreen = document.querySelector('#fullscreen-pdf');
+    function selectChapter(chapter) {
+      viewer.src = `${chapter.pdf}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
+      download.href = chapter.pdf;
+      buttons.forEach(button => button.classList.toggle('active', button.dataset.pdf === chapter.pdf));
+      history.replaceState(null, '', `#chapter-${chapter.number}`);
+    }
+    buttons.forEach(button => button.addEventListener('click', () => selectChapter(chapters.find(chapter => chapter.pdf === button.dataset.pdf))));
+    downloadToggle.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = downloadMenu.hidden;
+      downloadMenu.hidden = !open;
+      downloadToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      downloadMenu.hidden = true;
+      downloadToggle.setAttribute('aria-expanded', 'false');
+    });
+    fullscreen.addEventListener('click', async () => {
+      if (!document.fullscreenElement) await document.querySelector('.pdf-frame').requestFullscreen();
+      else await document.exitFullscreen();
+    });
+  </script>
+</body>
+</html>
